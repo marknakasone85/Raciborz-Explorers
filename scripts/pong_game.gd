@@ -36,6 +36,7 @@ var ball := Vector3.ZERO                   # x, how high, how far
 
 func fresh() -> void:
 	id = "kuba" if friend == 0 else ""
+	free_tips = true
 	mine = 0
 	theirs = 0
 	rally = 0
@@ -254,9 +255,9 @@ func _point(me: bool, en: String, pl: String) -> void:
 	_say(en, pl)
 	var n: int = TO[level - 1]
 	if maxi(mine, theirs) >= n and absi(mine - theirs) >= 2:
-		var line: Variant = [["The longest rally: %d hits. In Poland it's called tenis stołowy, table tennis, and in every second yard there's a concrete table like this one." % longest, "Najdłuższa wymiana: %d odbić. Prawdziwa nazwa to tenis stołowy, a taki betonowy stół stoi prawie na każdym osiedlu." % longest],
-			["The longest rally: %d hits. The ball weighs 2.7 grams: less than a sheet of paper." % longest, "Najdłuższa wymiana: %d odbić. Piłeczka waży 2,7 grama: mniej niż kartka papieru." % longest],
-			["The longest rally: %d hits. A champion's ball spins more than a hundred times a second!" % longest, "Najdłuższa wymiana: %d odbić. Piłka mistrza kręci się ponad sto razy na sekundę!" % longest]][level - 1]
+		var line: Variant = [["The longest rally: %d hits. In Poland it's called tenis stołowy, table tennis, and in every second yard there's a concrete table like this one." % longest, "Odbicia w najdłuższej wymianie: %d. Prawdziwa nazwa to tenis stołowy, a taki betonowy stół stoi prawie na każdym osiedlu." % longest],
+			["The longest rally: %d hits. The ball weighs 2.7 grams: less than a sheet of paper." % longest, "Odbicia w najdłuższej wymianie: %d. Piłeczka waży 2,7 grama: mniej niż kartka papieru." % longest],
+			["The longest rally: %d hits. A champion's ball spins more than a hundred times a second!" % longest, "Odbicia w najdłuższej wymianie: %d. Piłka mistrza kręci się ponad sto razy na sekundę!" % longest]][level - 1]
 		if mine > theirs:
 			if friend != 0:
 				Sfx.near("clap")

@@ -42,8 +42,8 @@ func _listen() -> void:
 	task = ["Listen...", "Słuchaj..."]
 
 
-func again() -> void:
-	_listen()
+func again() -> void:                          # (from the first note, with all four hearts)
+	fresh()
 
 
 func tip() -> void:

@@ -341,7 +341,10 @@ func friends_near(p: Vector3, far: float) -> Array:
 	return people.keys().filter(func(id: int) -> bool: return (people[id] as Node3D).global_position.distance_to(p) < far)
 
 
+var _pong_asked := []                        # [whom I've asked, when]: only their yes counts, and not an hour later
+var _refused := {}                    # who -> when I said no
 func pong_ask(id: int) -> void:
+	_pong_asked = [id, Time.get_ticks_msec()]
 	pong(id, "ask")
 	town.hud.tell("Waiting for %s..." % Net.player_name(id), "Czekamy, co powie %s..." % Net.player_name(id))
 
@@ -380,15 +383,21 @@ func _s_pong(from: int, what: String, q: Array) -> void:
 	var n := Net.player_name(from)
 	match what:
 		"ask":
-			if town.hud.page != "" or game != null:
+			if town.hud.page != "" or game != null or Time.get_ticks_msec() - int(_refused.get(from, -99999)) < 20000:
 				pong(from, "no")
 				return
 			Sfx.near("tick")
 			town.hud.ask(["Ping-pong!", "Ping-pong!"], ["%s wants to play ping-pong with you. First to 7!" % n, "%s chce z tobą zagrać w ping-ponga. Do siedmiu!" % n], [["I'm coming!", "Gram!", func() -> void:
+				if not Net.players.has(from):                             # (gone home meanwhile)
+					return
 				pong(from, "yes")
-				_play(from, false)], ["Not now", "Nie teraz", pong.bind(from, "no")]])
+				_play(from, false)], ["Not now", "Nie teraz", func() -> void:
+				_refused[from] = Time.get_ticks_msec()
+				pong(from, "no")]])
 		"yes":
-			if town.hud.page == "" and game == null:
+			var mine: bool = _pong_asked.size() == 2 and _pong_asked[0] == from and Time.get_ticks_msec() - int(_pong_asked[1]) < 40000
+			_pong_asked = []
+			if mine and town.hud.page == "" and game == null and town.walker.ride == "":
 				_play(from, true)
 			else:
 				pong(from, "bye")

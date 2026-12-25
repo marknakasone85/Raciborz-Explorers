@@ -61,7 +61,8 @@ func answer(i: int) -> void:
 
 func click(p: Vector2, _right: bool) -> void:
 	if picked >= 0:
-		_told_t = minf(_told_t, 0.05)
+		if _told_t < 3.2:                                            # (not with the second half of a double click: there's something to read)
+			_told_t = minf(_told_t, 0.05)
 		return
 	for i in 3:
 		if _spot(i).has_point(p):

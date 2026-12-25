@@ -102,7 +102,7 @@ func step(dt: float) -> void:
 			if round_ < 5:
 				_next()
 			elif right >= 4:
-				win(["You see things in the wax!", "Masz oko do wosku!"], ["Our brain looks for things it knows: faces in the clouds, a man in the Moon. It's a very useful habit, only not for telling the future.", "Nasz mózg wszędzie szuka znanych kształtów: twarzy w chmurach, pana na Księżycu. To bardzo pożyteczne, tylko nie do wróżenia."])
+				win(["You see things in the wax!", "Masz oko do wosku!"], ["Our brain looks for things it knows: faces in the clouds, a man in the Moon. It's a very useful habit, only not for telling the future.", "Nasz mózg wszędzie szuka znanych kształtów: twarzy w chmurach, Pana Twardowskiego na Księżycu. To bardzo pożyteczne, tylko nie do wróżenia."])
 			else:
 				lose(["%d of 5" % right, "%d z 5" % right], ["Four would do. Half close your eyes: that helps!", "Wystarczą cztery. Zmruż oczy, to pomaga!"])
 

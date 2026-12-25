@@ -1,7 +1,5 @@
 extends RefCounted
-## Who's who (asked: the enemies must be easy to tell from your own). Every army has its colours: a wide band on both arms, a flag on the chest and the back, a band round the helmet, and
-## a uniform of its own. Everybody on your side wears white and red. of(kind, army): which colours; NAMES: what the screen says when you point at somebody.
-## (1943 is kept as it was asked: the enemy there is a band and not a nation, so only plain black. No Nazi signs anywhere: 1945 has the army's black cross.)
+## White and red: armbands and small flags for people in old Polish dress (the hussar and others, folk.gd). of(kind): which colours.
 
 ## (alpha 0.75: cloth that throws back what light there is, folk.gdshader: at dusk and at night you still see whose they are)
 const WHITE := Color(0.93, 0.93, 0.90, 0.75)
@@ -11,21 +9,11 @@ const BLACK := Color(0.045, 0.045, 0.05, 0.75)
 const GOLD := Color(0.96, 0.74, 0.10, 0.75)
 const NAVY := Color(0.05, 0.13, 0.52, 0.75)
 ## From the top down
-const COLOURS := {"pl": [WHITE, RED], "ru": [WHITE, BLUE, RED], "de": [BLACK, RED, GOLD], "eu": [NAVY], "red": [RED], "cross": [WHITE], "kaiser": [BLACK, WHITE, RED], "fr": [BLUE, WHITE, RED], "pr": [WHITE, BLACK],
-	"turk": [RED], "sky": [Color(0.20, 0.52, 0.86, 0.75)], "mongol": [GOLD], "haiti": [BLUE, RED], "zomo": [WHITE, NAVY, WHITE], "black": [BLACK],
+const COLOURS := {"pl": [WHITE, RED], "ru": [WHITE, BLUE, RED], "de": [BLACK, RED, GOLD], "eu": [NAVY], 
 	"us": [NAVY, NAVY, NAVY, RED, WHITE, RED], "gb": [NAVY], "jp": [WHITE]}
-const WHO := {"guardsman": "black", "gunman": "black", "bodyguard": "black", "kingpin": "black", "soldier": "", "bolshevik": "red", "soviet": "red", "wehr": "cross", "freikorps": "kaiser", "french": "fr", "frofficer": "fr", "grenadier": "ru", "prussian": "pr", "janissary": "turk", "akinji": "turk",
-	"sipahi": "turk", "pasha": "turk", "cossack": "sky", "musketeer": "sky", "ataman": "sky", "raider": "mongol", "archer": "mongol", "heavy": "mongol", "rider": "mongol", "chief": "mongol", "tatar": "mongol",
-	"zomo": "zomo", "colonel": "zomo", "upa": "black", "kruk": "black",
-	"trooper": "pl", "operator": "pl", "seal": "us", "marine": "gb", "ally": "pl", "guard": "pl", "bowman": "pl", "captain": "pl", "hajduk": "pl", "hussar": "pl", "kosynier": "pl", "polonais": "pl", "legion": "pl", "insurgent": "pl", "partisan": "pl", "striker": "pl", "hero": "pl", "leader": "us", "pmuk": "gb", "pmjp": "jp",
-	"indigene": "haiti", "maroon": "haiti", "capois": "haiti", "player": "pl"}
-## The three armies of 2027 and 2032: [coat, helmet, the flag's name]
-const ARMY := {"ru": [Color(0.24, 0.29, 0.17), Color(0.20, 0.25, 0.14)], "de": [Color(0.42, 0.43, 0.40), Color(0.33, 0.34, 0.32)], "eu": [Color(0.20, 0.29, 0.47), Color(0.13, 0.24, 0.58)]}
-const NAMES := {"soldier/ru": "Russian soldier", "soldier/de": "German soldier", "soldier/eu": "EU soldier", "bolshevik": "Red Army soldier", "soviet": "Soviet soldier", "wehr": "German soldier", "freikorps": "Freikorps soldier",
-	"french": "French soldier", "frofficer": "French officer", "grenadier": "Russian grenadier", "prussian": "Prussian soldier", "janissary": "Janissary", "akinji": "Turkish raider", "sipahi": "Turkish horseman", "pasha": "The Pasha",
-	"cossack": "Cossack", "musketeer": "Cossack with a musket", "ataman": "The ataman", "raider": "Mongol warrior", "archer": "Mongol archer", "heavy": "Mongol in armour", "rider": "Mongol horseman", "chief": "The Mongol chief", "tatar": "Tatar horseman",
-	"zomo": "Riot policeman", "guardsman": "One of the dictator's guards", "gunman": "Kidnapper", "bodyguard": "Bodyguard", "kingpin": "The kidnappers' leader", "upa": "One of the band", "kruk": "The band's leader", "utopek": "Drowned man", "strzyga": "The strzyga", "leszy": "The leszy", "leszyfriend": "The leszy", "bies": "The bies", "smok": "The dragon", "mothman": "The moth man", "witch": "Witch", "babajaga": "Baba Jaga", "bigfoot": "Bigfoot", "bear": "Bear", "wolf": "Wolf", "skrzat": "Cellar goblin", "basilisk": "The basilisk", "poludnica": "The noon lady", "scout": "Armoured car", "armcar": "Armoured car", "tank": "Tank",
-	"drone": "Drone", "robot": "Walking robot", "hydrant": "Water cannon", "ram": "The ram", "fieldgun": "Cannon"}
+const WHO := {"guard": "pl", "bowman": "pl", "captain": "pl", "hajduk": "pl", "hussar": "pl", "kosynier": "pl", "polonais": "pl", "legion": "pl", "insurgent": "pl"}
+## (folk.gd still asks for these: from the game this town comes from, and nobody here wears them)
+const ARMY := {"eu": [Color(0.20, 0.29, 0.47), Color(0.13, 0.24, 0.58)]}
 
 
 static func of(kind: String, army := "") -> String:

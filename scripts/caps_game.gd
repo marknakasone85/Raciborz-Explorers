@@ -7,6 +7,7 @@ var stage := "aim"                          # aim, power, roll
 var swing := 0.0
 var force := 0.0
 var _up := 1.0
+var _held := 0.0                            # how long the bar has been going
 var pos := START
 var vel := Vector2()
 var landed: Array = []                      # where the others lie
@@ -17,6 +18,7 @@ var stones: Array = []
 
 func fresh() -> void:
 	id = "street:" + who
+	free_tips = true
 	points = 0
 	shots = 0
 	landed.clear()
@@ -29,7 +31,7 @@ func fresh() -> void:
 
 
 func need() -> int:
-	return [0, 8, 10, 11][level]
+	return 8                                  # (the rings and the pebbles make it harder; nobody should wait for the third heart for ever)
 
 
 func rings() -> Array:
@@ -52,10 +54,11 @@ func press_() -> void:
 	if stage == "aim":
 		stage = "power"
 		force = 0.0
+		_held = 0.0
 		_up = 1.0
 		Sfx.near("tick")
 		task = ["Now how hard? Space again!", "A teraz jak mocno? Jeszcze raz spacja!"]
-	elif stage == "power":
+	elif stage == "power" and _held > 0.25:     # (a double click isn't a flick)
 		stage = "roll"
 		vel = Vector2.from_angle(angle()) * lerpf(150.0, 860.0, force)
 		shots += 1
@@ -79,7 +82,6 @@ func force_for(far: float) -> float:
 
 func tip() -> void:
 	task = ["The mark on the bar shows how hard is right.", "Kreska na pasku pokazuje, jak mocno pstryknąć."]
-	set_meta("mark", true)
 
 
 func worth_(p: Vector2) -> int:
@@ -91,9 +93,10 @@ func worth_(p: Vector2) -> int:
 
 func step(dt: float) -> void:
 	match stage:
-		"aim": swing += dt * [0.0, 1.5, 1.9, 2.1][level]
+		"aim": swing += dt * [0.0, 1.5, 1.7, 1.8][level]
 		"power":
-			force += _up * dt * [0.0, 0.75, 1.0, 1.1][level]
+			_held += dt
+			force += _up * dt * [0.0, 0.75, 0.85, 0.9][level]
 			if force > 1.0 or force < 0.0:
 				_up = -_up
 				force = clampf(force, 0.0, 1.0)
@@ -154,9 +157,8 @@ func paint(r: Rect2) -> void:
 		var b := Rect2(o + Vector2(wide * 0.5 - 220, high - 66), Vector2(440, 34))
 		draw_style_box(UI.style(Color.WHITE, 14, 0.0, UI.INK, 3), b.grow(4))
 		draw_style_box(UI.style(UI.GREEN.lerp(UI.RED, force), 12, 0.0), Rect2(b.position, Vector2(maxf(14, b.size.x * force), b.size.y)))
-		if has_meta("mark") or level == 1:
-			var x: float = b.position.x + b.size.x * force_for(START.distance_to(target))
-			draw_line(Vector2(x, b.position.y - 10), Vector2(x, b.end.y + 10), UI.INK, 5.0)
+		var x: float = b.position.x + b.size.x * force_for(START.distance_to(target))
+		draw_line(Vector2(x, b.position.y - 10), Vector2(x, b.end.y + 10), UI.INK, 5.0)
 	label(o + Vector2(140, 46), Words.two("Points: %d of %d" % [points, need()], "Punkty: %d z %d" % [points, need()]), 26, UI.INK, 260)
 	label(o + Vector2(wide - 120, 46), Words.two("Caps: %d" % (5 - shots), "Kapsle: %d" % (5 - shots)), 26, UI.INK, 200)
 

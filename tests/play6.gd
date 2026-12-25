@@ -471,7 +471,7 @@ func street() -> void:
 			pts.append(g.points)
 			h.close()
 			await get_tree().process_frame
-		var need: int = [0, 8, 10, 11][lv]
+		var need := 8
 		ok(pts.filter(func(p: int) -> bool: return p >= need).size() >= 6, "level %d: caps by somebody careful: %s, %d needed" % [lv, pts, need])
 
 

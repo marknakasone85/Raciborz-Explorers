@@ -25,7 +25,7 @@ var drew := false                         # you've just taken one that fits: pla
 
 func fresh() -> void:
 	id = ""
-	task = [["", ""], ["Put down a card with the same suit or the same value.", "Połóż kartę w tym samym kolorze albo o tej samej wartości."], ["2 and 3: the next one takes cards. 4: the next one misses a turn.", "2 i 3: następny bierze karty. 4: następny traci kolejkę."], ["J: ask for a value. A: change the suit. 2, 3 and 4 as before.", "J: żądasz wartości. A: zmieniasz kolor. 2, 3 i 4 jak zwykle."]][level]
+	task = [["", ""], ["Put down a card with the same suit or the same value.", "Połóż kartę w tym samym kolorze albo o tej samej wartości."], ["2 and 3: the next one takes cards, or adds one that fits. 4: misses a turn.", "2 i 3: następny bierze karty albo dokłada pasującą 2 lub 3. 4: traci kolejkę."], ["J: ask for a value. A: change the suit. 2, 3 and 4 as before.", "J: żądasz wartości. A: zmieniasz kolor. 2, 3 i 4 jak zwykle."]][level]
 	names = [["You", "Ty"]]
 	for who: String in town.party.guests().slice(0, 2):
 		names.append([town.life.People.LIST[who]["name"], town.life.People.LIST[who]["name"]])
@@ -112,7 +112,7 @@ func _lay(who: int, c: Array) -> void:
 			suit_now = h[0][0] if not h.is_empty() else c[0]
 			line = ["%s asks for %s" % [names[who][0], SUIT_NAMES[suit_now][0]], "%s żąda: %s" % [names[who][1], SUIT_NAMES[suit_now][1]]]
 		else:
-			var plain := h.filter(func(q: Array) -> bool: return not _special(q))
+			var plain := h.filter(func(q: Array) -> bool: return q[1] >= 3 and q[1] <= 8)          # (5 to 10, as for you)
 			value_now = plain[0][1] if not plain.is_empty() else -1
 			_asker = who
 			if value_now >= 0:
@@ -226,16 +226,9 @@ func step(dt: float) -> void:
 	wait_t = maxf(0.0, wait_t - dt)
 	if winner >= 0:
 		if wait_t <= 0.0:
-			var p: Node3D = town.party
 			var mine := winner == 0
 			win(["You've won!", "Wygrana!"] if mine else ["%s has won" % names[winner][0], "Tym razem wygrywa %s" % names[winner][1]], ["All your cards are gone. Another evening they'll want their revenge!", "Wszystkie karty zagrane. Goście będą chcieli rewanżu!"] if mine else ["It was close, and everybody laughed a lot. That's what cards are for.", "Było blisko i dużo śmiechu. Po to się gra w karty."])
 			_page.find_child("More", true, false).visible = false
-			var b: Button = _page.find_child("Bye", true, false)
-			for c: Dictionary in b.pressed.get_connections():
-				b.pressed.disconnect(c["callable"])
-			b.pressed.connect(func() -> void:
-				hud.close()
-				p.done(mine))
 		return
 	if call_t > 0.0:
 		call_t -= dt
@@ -244,6 +237,12 @@ func step(dt: float) -> void:
 			_draw_cards(0, 2)
 	if turn != 0 and wait_t <= 0.0 and call_t <= 0.0 or turn != 0 and wait_t <= 0.0 and called:
 		_other(turn)
+
+
+## However the sheet's closed (the button, Esc, Tab): the evening's over, once
+func _exit_tree() -> void:
+	if over and is_instance_valid(town) and is_instance_valid(town.party) and town.party.evening:
+		town.party.done.call_deferred(winner == 0)
 
 
 func _card(i: int) -> Rect2:
@@ -309,14 +308,14 @@ func paint(r: Rect2) -> void:
 	_face(Rect2(a + Vector2(wide * 0.5 + 10, 170), Vector2(100, 142)), pile[-1])
 	var need := ""
 	if take > 0:
-		need = Words.two("Take %d, or play a 2 or 3" % take, "Weź %d albo zagraj 2 lub 3" % take)
+		need = Words.two("Take %d, or play a 2 or 3 that fits" % take, "Weź %d albo dołóż pasującą 2 lub 3" % take)
 	elif skip > 0:
 		need = Words.two("Miss a turn, or play a 4", "Stracisz kolejkę albo zagraj 4")
 	elif value_now >= 0:
 		need = Words.two("Asked for: %s" % VALUES[value_now], "Żądanie: %s" % VALUES[value_now])
 	elif suit_now >= 0:
 		need = Words.two("Suit: %s" % SUITS[suit_now], "Kolor: %s" % SUITS[suit_now])
-	label(a + Vector2(wide * 0.5 + 250, 200), need, 22, UI.GOLD, 330)
+	label(a + Vector2(wide * 0.5 + 288, 200), need, 22 if need.length() < 27 else 18, UI.GOLD, 330)
 	label(a + Vector2(wide * 0.5 - 330, 250), Words.pick(line), 22, Color.WHITE, 300)
 	var mine := turn == 0 and wait_t <= 0.0
 	label(a + Vector2(wide * 0.5, high - 188), Words.two("Your turn!", "Twój ruch!") if mine and winner < 0 else "", 26, UI.GOLD, 300)

@@ -4,6 +4,8 @@ extends Control
 const Words := preload("res://scripts/data/words.gd")
 const UI := preload("res://scripts/ui.gd")
 const Animals := preload("res://scripts/data/animals.gd")
+## What else may be offered: only what it surely doesn't eat (a rabbit likes hay, too, and a cat likes fish)
+const NEVER := {"hay": ["insects", "fish", "meat"], "greens": ["insects", "fish", "meat"], "grain": ["hay", "fish", "meat"], "nuts": ["hay", "fish", "meat"], "insects": ["hay", "greens", "nuts"], "fish": ["hay", "greens", "nuts"], "meat": ["hay", "greens", "nuts"]}
 var hud: CanvasLayer
 var town: Node3D
 var asked: Array = []
@@ -42,7 +44,7 @@ func _ask() -> void:
 	var k: String = asked[at]
 	var q: Dictionary = Animals.LIST[k]
 	answers = [q["eats"]]
-	var rest: Array = Animals.FOODS.keys().filter(func(f: String) -> bool: return f != q["eats"])
+	var rest: Array = NEVER[q["eats"]].duplicate()
 	rest.shuffle()
 	answers.append_array(rest.slice(0, 2))
 	answers.shuffle()

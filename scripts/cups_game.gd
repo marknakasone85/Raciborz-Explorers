@@ -18,6 +18,7 @@ var joke := 0
 
 func fresh() -> void:
 	id = "street:" + who
+	free_tips = true
 	round_ = 0
 	right = 0
 	_hide()
@@ -111,7 +112,7 @@ func step(dt: float) -> void:
 				elif right >= 2:
 					win(["You've beaten Pan Heniek!", "Pan Heniek pokonany!"], ["The secret: people who play this for money in the street always cheat, and the ball isn't under any cup. So never bet! With a friend it's just fun.", "Sekret: kto gra w to na ulicy za pieniądze, ten zawsze oszukuje, a kulki nie ma pod żadnym kubkiem. Dlatego nigdy się nie zakładaj! Z przyjacielem to po prostu zabawa."])
 				else:
-					lose(["%d of 3" % right, "%d z 3" % right], ["\"Come on, once more! I'll go slower,\" says Pan Heniek.", "„No, jeszcze raz! Zrobię to wolniej” – mówi pan Heniek."])
+					lose(["%d of 3" % right, "%d z 3" % right], ["\"Come on, once more! You'll get it this time,\" says Pan Heniek.", "„No, jeszcze raz! Teraz na pewno się uda” – mówi pan Heniek."])
 
 
 func paint(r: Rect2) -> void:

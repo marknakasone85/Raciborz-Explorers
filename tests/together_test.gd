@@ -26,6 +26,9 @@ func _ready() -> void:
 	l = town.life
 	l.told["letter"] = true
 	l.told["how_all"] = true
+	if not Net.is_host():                                             # (it's winter in the host's town: that once dug over the garden of whoever came)
+		town.garden._all()["beds"][2] = ["carrot", 1, 0]
+		l.today["feast_done"] = l.day
 	l.save()
 	if Net.is_host():
 		await _host()
@@ -117,5 +120,6 @@ func _friend() -> void:
 	say(l.day == 29, "only the host says when it's morning")
 	l.save()
 	say(int(Profile.data["life"]["day"]) == mine and int(Profile.data["life"]["money"]) == 77, "at home it's still day %d, and my money's mine" % mine)
+	say(town.garden.bed(2)[0] == "carrot" and int(Profile.data["life"]["today"].get("feast_done", 0)) == mine, "and my carrots, and what I'd done today")
 	await get_tree().create_timer(0.6).timeout
 	Net.leave(false)

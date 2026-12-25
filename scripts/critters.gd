@@ -389,7 +389,7 @@ func use(what: String) -> void:
 						life.lead([["Pani Magda", "Pani Magda"], life.folk["magda"].global_position])
 					return
 		"hungrycat":
-			town.hud.tell("Thin, and shy. They sell cat food in the food shop on the Rynek.", "Chudy i nieśmiały. Karmę dla kota kupisz w delikatesach przy Rynku.")
+			town.hud.tell("Thin, and shy. They sell cat food in the food shop on the Rynek.", "Chudy i nieśmiały. Karmę dla kotów kupisz w delikatesach przy Rynku.")
 			life.lead([["The food shop", "Delikatesy"], life.shop_at("deli")])
 		"hungry":
 			town.hud.tell("Hungry, and all alone. Pani Magda from the shelter has food for it. She's near the bus stop by the Rynek.", "Głodny i całkiem sam. Pani Magda ze schroniska ma dla niego karmę. Stoi niedaleko przystanku przy Rynku.")
@@ -496,7 +496,7 @@ func talk(who: String) -> void:
 	var s: Array = strays[0]
 	var dog: bool = s[0].kind == "dog"
 	town.hud.say("Pani Magda", ["Here's some food. Somebody's seen a stray %s %s. Go up to it slowly, and bring it here: in the shelter it gets a warm bed and a doctor." % ["dog" if dog else "cat", s[2][2][0]],
-		"Masz tu trochę karmy. Ktoś widział bezpańskiego %s %s. Podejdź powoli i przyprowadź go tutaj: w schronisku dostanie ciepłe posłanie i lekarza." % ["psa" if dog else "kota", s[2][2][1]]])
+		"Masz tu trochę karmy. Ktoś widział bezpańskiego %s %s. Podejdź powoli i przyprowadź go tutaj: w schronisku dostanie ciepłe posłanie i obejrzy go weterynarz." % ["psa" if dog else "kota", s[2][2][1]]])
 	life.lead([["A stray %s" % ("dog" if dog else "cat"), "Bezpański %s" % ("pies" if dog else "kot")], s[0].global_position])
 
 
@@ -616,6 +616,6 @@ func spotted(k: String) -> void:
 	var n: int = life.seen.size()
 	Sfx.near("coin")
 	var q: Dictionary = Animals.LIST[k]
-	town.hud.tell("In your animal book: %s!  +2 zł" % (q["name"][0] as String).to_lower(), "Do książki zwierząt: %s!  +2 zł" % (q["name"][1] as String).to_lower())
+	town.hud.tell("In your animal book: %s!  +2 zł" % (q["name"][0] as String).to_lower(), "Do atlasu zwierząt: %s!  +2 zł" % (q["name"][1] as String).to_lower())
 	life._star("book", 3 if n >= Animals.LIST.size() else (2 if n >= 10 else (1 if n >= 5 else 0)), false)
 	life.save()

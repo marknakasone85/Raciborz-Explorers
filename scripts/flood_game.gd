@@ -16,6 +16,7 @@ var _big := 1.0
 
 func fresh() -> void:
 	id = "adam"
+	free_tips = true
 	task = [["", ""], ["Open and shut the gates: keep the town AND the basin out of the red.", "Otwieraj i zamykaj zasuwy: ani miasto, ani zbiornik nie może dojść do czerwonego."], ["Two waves! Make room in the basin before the second one.", "Dwie fale! Zanim przyjdzie druga, zrób miejsce w zbiorniku."], ["The gates move slowly now: look at the forecast and act in time.", "Zasuwy ruszają się teraz powoli: patrz na prognozę i działaj w porę."]][level]
 	gate = 4.0
 	want = 4
@@ -23,15 +24,16 @@ func fresh() -> void:
 	out = 20.0
 	clock = -1.5
 	danger = 0.0
-	_big = rng.randf_range(0.94, 1.04)
+	_big = rng.randf_range(0.96, 1.03)
 
 
+## (tried out: from the second level on no setting of the gates wins if you leave it alone; looking every three seconds is enough)
 func inflow(at: float) -> float:
 	var w := func(mid: float, wide_: float, tall: float) -> float: return tall * exp(-pow((at - mid) / wide_, 2.0))
 	match level:
 		1: return 20.0 + _big * w.call(25.0, 11.0, 68.0)
-		2: return 20.0 + _big * (w.call(18.0, 8.0, 62.0) + w.call(56.0, 9.0, 70.0))
-	return 20.0 + _big * (w.call(18.0, 7.5, 60.0) + w.call(48.0, 7.0, 48.0) + w.call(70.0, 7.0, 62.0))
+		2: return 20.0 + _big * (w.call(22.0, 11.0, 48.0) + w.call(60.0, 10.0, 88.0))
+	return 20.0 + _big * (w.call(18.0, 8.0, 54.0) + w.call(47.0, 7.0, 54.0) + w.call(72.0, 9.0, 84.0))
 
 
 func turn(by: int) -> void:
@@ -149,8 +151,8 @@ func paint(r: Rect2) -> void:
 	var line := PackedVector2Array()
 	for i in 91:
 		var s: float = LONG[level] * i / 90.0
-		line.append(Vector2(f.position.x + f.size.x * i / 90.0, f.end.y - f.size.y * inflow(s) / 105.0))
-	draw_line(Vector2(f.position.x, f.end.y - f.size.y * SAFE / 105.0), Vector2(f.end.x, f.end.y - f.size.y * SAFE / 105.0), Color("d98a00"), 2.0)
+		line.append(Vector2(f.position.x + f.size.x * i / 90.0, f.end.y - f.size.y * inflow(s) / 115.0))
+	draw_line(Vector2(f.position.x, f.end.y - f.size.y * SAFE / 115.0), Vector2(f.end.x, f.end.y - f.size.y * SAFE / 115.0), Color("d98a00"), 2.0)
 	draw_polyline(line, Color("2f6fb0"), 5.0, true)
 	var nx := f.position.x + f.size.x * clampf(clock / LONG[level], 0.0, 1.0)
 	draw_line(Vector2(nx, f.position.y), Vector2(nx, f.end.y), UI.RED, 4.0)

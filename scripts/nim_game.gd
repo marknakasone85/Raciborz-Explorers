@@ -29,7 +29,7 @@ func take(n: int) -> void:
 		return
 	_off(n)
 	if left == 0:
-		win(["You've taken the last one!", "Ostatnia jest twoja!"], ["The trick: always leave %d, or twice, three times as many. Then whatever he takes, you make it up to %d. Mathematicians call games like this Nim." % [most + 1, most + 1], "Sztuczka: zawsze zostawiaj %d zapałki albo wielokrotność tej liczby. Ile by nie wziął, ty dobierasz do %d. Matematycy nazywają takie gry Nim." % [most + 1, most + 1] if most < 4 else "Sztuczka: zawsze zostawiaj %d zapałek albo wielokrotność tej liczby. Ile by nie wziął, ty dobierasz do %d. Matematycy nazywają takie gry Nim." % [most + 1, most + 1]])
+		win(["You've taken the last one!", "Ostatnia jest twoja!"], ["The trick: always leave %d, or twice, three times as many. Then whatever he takes, you make it up to %d. Mathematicians call games like this Nim." % [most + 1, most + 1], "Sztuczka: zawsze zostawiaj %d zapałki albo wielokrotność tej liczby. Ilekolwiek weźmie, ty dobierasz do %d. Matematycy nazywają takie gry Nim." % [most + 1, most + 1] if most < 4 else "Sztuczka: zawsze zostawiaj %d zapałek albo wielokrotność tej liczby. Ilekolwiek weźmie, ty dobierasz do %d. Matematycy nazywają takie gry Nim." % [most + 1, most + 1]])
 		return
 	yours = false
 	_wait = 1.3

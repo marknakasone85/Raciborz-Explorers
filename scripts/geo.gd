@@ -59,7 +59,7 @@ func build() -> void:
 		"look_old": [Vector2(-4.4, -1.6), ["The old seismographs", "Stare sejsmografy"], ["A heavy iron weight hangs here and stays still when the ground shakes. A needle on it drew what the Earth did, on paper blackened with smoke. Professor Carl Mainka built machines like these in Racibórz nearly a hundred years ago.",
 			"Wisi tu ciężka żelazna bryła. Gdy ziemia drży, ona prawie stoi w miejscu, a igła rysuje drgania na okopconym papierze. Takie aparaty zbudował w Raciborzu profesor Carl Mainka prawie sto lat temu."]],
 		"look_live": [Vector2(1.0, -3.0), ["The floor's listening", "Podłoga słucha"], ["Under this floor there's a sensor. Walk, run, jump: every step is on the screen! The real ones are so sensitive that they feel earthquakes in Japan.",
-			"Pod tą podłogą jest czujnik. Idź, biegnij, skacz: każdy krok widać na ekranie! Prawdziwe czujniki są tak czułe, że czują trzęsienia ziemi w Japonii."]],
+			"Pod tą podłogą jest czujnik. Idź, biegnij, skacz: każdy krok widać na ekranie! Prawdziwe czujniki są tak dokładne, że wyczuwają trzęsienia ziemi w Japonii."]],
 		"look_globe": [Vector2(5.4, -2.2), ["A globe in pieces", "Globus z kawałków"], ["The Earth's crust is cracked into great plates that float about as fast as your fingernails grow. Where they rub against each other, the ground shakes. Poland lies far from the edges, so we're lucky.",
 			"Skorupa Ziemi jest popękana na wielkie płyty. Suną mniej więcej tak szybko, jak rosną ci paznokcie. Tam, gdzie się o siebie ocierają, ziemia drży. Polska leży daleko od brzegów płyt, więc mamy szczęście."]]}
 	_outside()

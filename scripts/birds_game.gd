@@ -17,6 +17,7 @@ var _was := -1
 
 func fresh() -> void:
 	id = "kasia"
+	free_tips = true
 	round_ = 0
 	right = 0
 	_flock()
@@ -45,12 +46,8 @@ func _flock() -> void:
 			number = count.call(func(q: Array) -> bool: return q[2] == w)
 			question = ["How many flew to the RIGHT?", "Ile poleciało w PRAWO?"] if w == 1 else ["How many flew to the LEFT?", "Ile poleciało w LEWO?"]
 	task = [["", ""], ["Count the birds! They're only here for a moment.", "Policz ptaki! Zaraz odlecą."], ["Count only the SWANS. Not the ducks, not the storks.", "Policz tylko ŁABĘDZIE. Bez kaczek i bez bocianów."], ["Count how many fly left and how many fly right.", "Policz, ile leci w lewo, a ile w prawo."]][level]
-	var a := [number]
-	for d: int in [1, -1, 2, -2, 3]:
-		if a.size() < 4 and number + d >= 0:
-			a.append(number + d)
-	a.sort()
-	answers = a
+	var a := number - rng.randi_range(0, mini(3, number))               # (the right one can be any of the four)
+	answers = range(a, a + 4)
 
 
 func answer(i: int) -> void:

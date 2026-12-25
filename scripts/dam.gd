@@ -296,6 +296,12 @@ func start_ride(n: int) -> void:
 	town.life.lead([["The first gate", "Pierwsza bramka"], _gate_at(0)])
 
 
+## Given up: you've gone right away from the dam (it hid what everything else on this map was about)
+func gone_away() -> bool:
+	var p: Vector3 = town.walker.global_position
+	return task > 0 and Vector2(p.x - clampf(p.x, FROM - 40.0, TO + 40.0), p.z - crest(clampf(p.x, FROM, TO))).length() > 160.0
+
+
 func stop_ride() -> void:
 	for a: Node3D in _arches:
 		a.queue_free()
@@ -317,6 +323,11 @@ func _process(dt: float) -> void:
 	for i in _gates.size():
 		_gates[i].position.y = (6.0 if i != 3 else 3.2) + 0.9 * sin(_t * 0.05 + i * 1.7)
 	if task == 0 or town.walker == null or town.hud.paused():
+		return
+	if gone_away():
+		stop_ride()
+		if not town.life.guide.is_empty() and town.life.guide[0][0] in ["The first gate", "The next gate"]:
+			town.life.lead([])
 		return
 	if passed > 0:
 		clock += dt
@@ -342,8 +353,8 @@ func _there() -> void:
 	stop_ride()
 	town.life.lead([])
 	if n > 1 and clock > SECS[n]:
-		town.hud.say("Wiktor", ["%d seconds! You need %d. Hold Shift on the straight: it's all straight here!" % [secs, SECS[n]], "%d sekund! Potrzeba %d. Na prostej trzymaj Shift, a tu wszędzie jest prosto!" % [secs, SECS[n]]])
+		town.hud.say("Wiktor", ["%d seconds! You need %d. Hold Shift on the straight: it's all straight here!" % [secs, SECS[n]], "Twój czas: %d s! Potrzeba %d. Na prostej trzymaj Shift, a tu wszędzie jest prosto!" % [secs, SECS[n]]])
 		return
 	var got: int = town.life.won("wiktor", maxi(int(town.life.stars.get("wiktor", 0)), n), [6, 8, 10][n - 1])
 	Sfx.near("clap")
-	town.hud.say("Wiktor", [["All ten! Have you seen the lakes on the right?", "Wszystkie dziesięć! A widać było jeziorka po prawej?"], ["%d seconds! You flew!" % secs, "%d sekund! Co za tempo!" % secs], ["Like a racing cyclist: %d seconds!" % secs, "Jak zawodowy kolarz: %d sekund!" % secs]][n - 1], got)
+	town.hud.say("Wiktor", [["All ten! Have you seen the lakes on the right?", "Wszystkie dziesięć! A widać było jeziorka po prawej?"], ["%d seconds! You flew!" % secs, "%d s! Co za tempo!" % secs], ["Like a racing cyclist: %d seconds!" % secs, "Jak zawodowy kolarz: %d s!" % secs]][n - 1], got)

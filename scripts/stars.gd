@@ -57,6 +57,13 @@ func stamps() -> Array:
 	return (l as Array).filter(func(s: Variant) -> bool: return s is String and Data.LIST.has(s)) if l is Array else []
 
 
+## The nearest sign you haven't read yet, or null
+func nearest_new(p: Vector3) -> Variant:
+	var l: Array = at_.keys().filter(func(id: String) -> bool: return not id in stamps())
+	l.sort_custom(func(a: String, b: String) -> bool: return (at_[a] as Vector3).distance_squared_to(p) < (at_[b] as Vector3).distance_squared_to(p))
+	return at_[l[0]] if not l.is_empty() else null
+
+
 func offer(p: Vector3) -> Array:
 	for id: String in at_:
 		if (at_[id] as Vector3).distance_to(p) < 1.9:
@@ -146,13 +153,12 @@ func _process(dt: float) -> void:
 		town.life.save()
 		Sfx.near("clap")
 		town.hud.ask(["The whole book's full!", "Cały klaser pełny!"], ["Every single stamp! The mayor shakes your hand, gives you 100 zł and says: \"Whoever knows the town so well should see it from above.\" On the Rynek stands a white and red balloon. For you!", "Masz wszystkie znaczki! Burmistrz podaje ci rękę, wręcza 100 zł i mówi: „Kto tak dobrze zna miasto, powinien zobaczyć je z góry”. Na Rynku stoi biało-czerwony balon. Dla ciebie!"],
-			[["Up we go!", "Lecimy!", fly], ["Later", "Później", func() -> void: pass]])
+			[["Up we go!", "Lecimy!", fly], ["Later", "Później", func() -> void: pass]] if town.map == "centre" else [["I'll be there! (Your stamp book, J)", "Będę! (Klaser, J)", func() -> void: pass]])
 
 
 func fly() -> void:
 	var g: Control = preload("res://scripts/balloon.gd").new()
-	if town.walker.ride != "":
-		town.walker.get_off()
+	town.life.alight()
 	town.hud.play(g, true)
 
 

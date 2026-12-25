@@ -98,6 +98,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT and eye:
 		eye.toggle()
+	elif e is InputEventKey and town.hud.paused():             # (a page or a game is up: whatever it doesn't want isn't meant for the town. F on a sheet used to talk to whoever stood behind it)
+		return
 	elif e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_ESCAPE:
@@ -128,17 +130,22 @@ func _unhandled_input(e: InputEvent) -> void:
 					town.maluch.get_out()
 				elif ride == "horse" and town.ranch:
 					town.ranch.dismount()
-				elif ride == "bike" and town.life.offer().is_empty():
-					town.bikes.get_off()
 				else:
 					town.life.use()
+			KEY_E:
+				if ride == "maluch":
+					town.maluch.get_out()
+				elif ride == "horse" and town.ranch:
+					town.ranch.dismount()
+				elif ride != "car":
+					town.life.use(true)
 			KEY_SPACE:
 				if ride == "bike":
 					town.bikes.bell()
 				elif ride == "maluch":
 					town.maluch.honk()
-			KEY_V:
-				flying = not flying
+			KEY_V:                                      # (for looking at the town while it's being built: a child who found it by accident couldn't get down)
+				flying = not flying and (OS.is_debug_build() or Settings.has_arg("fly"))
 			KEY_H:
 				town.hud.toggle_help()
 
@@ -347,7 +354,7 @@ func _ride(dt: float, move: Vector3, fast: bool, still: bool) -> void:
 	speed = move_toward(speed, want, rate * dt)
 	if ride == "horse":                   # a horse goes where you look; A and D turn him; Space: he jumps
 		rotation.y += steer * dt * clampf(absf(speed) / 2.0, 0.45, 1.0) * lerpf(2.1, 1.5, clampf(absf(speed) / 11.0, 0.0, 1.0))
-		if is_on_floor() and Input.is_physical_key_pressed(KEY_SPACE) and not still:
+		if is_on_floor() and not still and Input.is_physical_key_pressed(KEY_SPACE):
 			velocity.y = 5.2
 		var v := -global_basis.z * speed
 		velocity = Vector3(v.x, velocity.y, v.z)
@@ -435,7 +442,7 @@ func _physics_process(dt: float) -> void:
 	velocity.x = lerpf(velocity.x, want.x, minf(1.0, grip * dt))
 	velocity.z = lerpf(velocity.z, want.z, minf(1.0, grip * dt))
 	velocity.y -= 18.0 * dt
-	if is_on_floor() and Input.is_physical_key_pressed(KEY_SPACE):
+	if is_on_floor() and not still and Input.is_physical_key_pressed(KEY_SPACE):
 		velocity.y = 5.6
 	elif is_on_floor() and want.length() > 0.3:
 		_step_up(want.normalized())

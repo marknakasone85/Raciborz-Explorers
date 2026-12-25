@@ -80,8 +80,8 @@ func _make() -> void:
 func words(c: Array) -> String:
 	var a: Array = people[c[1]]
 	var b: Array = people[c[2]]
-	return {"next": Words.two("%s and %s sit next to each other" % [a[0], b[0]], "%s i %s siedzą obok siebie" % [a[1], b[1]]), "apart": Words.two("%s and %s don't sit next to each other" % [a[0], b[0]], "%s i %s nie siedzą obok siebie" % [a[1], b[1]]),
-		"opposite": Words.two("%s and %s sit opposite each other" % [a[0], b[0]], "%s i %s siedzą naprzeciwko siebie" % [a[1], b[1]]), "right": Words.two("On the right of %s: %s" % [a[0], b[0]], "%s: obok po prawej siedzi %s" % [a[1], b[1]])}[c[0]]
+	return {"next": Words.two("%s and %s sit next to each other" % [a[0], b[0]], "Obok siebie: %s i %s" % [a[1], b[1]]), "apart": Words.two("%s and %s don't sit next to each other" % [a[0], b[0]], "Nie obok siebie: %s i %s" % [a[1], b[1]]),
+		"opposite": Words.two("%s and %s sit opposite each other" % [a[0], b[0]], "Naprzeciwko siebie: %s i %s" % [a[1], b[1]]), "right": Words.two("On the right of %s: %s" % [a[0], b[0]], "%s, a zaraz po prawej: %s" % [a[1], b[1]])}[c[0]]
 
 
 func state(c: Array) -> int:                                       # 1 it's so, -1 it isn't, 0 can't tell yet
@@ -140,13 +140,12 @@ func step(dt: float) -> void:
 		if _done_t < 0.0:
 			win(["Everybody's happy!", "Wszyscy zadowoleni!"], ["Now they're all sitting where they like. Time for stories!", "Każdy siedzi tam, gdzie lubi. Czas na opowieści!"])
 			_page.find_child("More", true, false).visible = false
-			var b: Button = _page.find_child("Bye", true, false)
-			for c: Dictionary in b.pressed.get_connections():
-				b.pressed.disconnect(c["callable"])
-			b.pressed.connect(func() -> void:
-				var p: Node3D = town.party
-				hud.close()
-				p.seated())
+
+
+## However the sheet's closed (the button, Esc, Tab): the evening goes on, once
+func _exit_tree() -> void:
+	if over and is_instance_valid(town) and is_instance_valid(town.party) and town.party.evening:
+		town.party.seated.call_deferred()
 
 
 func _face(c: Vector2, i: int, r: float, on: bool) -> void:

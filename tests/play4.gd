@@ -139,6 +139,12 @@ func pads() -> void:
 		await to_person("hania")
 		await key(KEY_F)
 		await press("Way%d" % lv)
+		if lv == 1:                                                    # just the last pad, from the other bank: that's no crossing
+			w.place(L.pads[L.PADS - 1][0].position + Vector3.UP * 0.3, PI * 0.5)
+			await wait(0.3)
+			w.place(Vector3(-48.6, 4.0, L.PADS_Z), PI * 0.5)
+			await wait(0.3)
+			ok(L.task == 1 and L.far == 0, "the last pad alone doesn't count")
 		for again in 6:
 			await walk_to(Vector3(-20.6, 0, L.PADS_Z), 0.3)
 			for i in L.PADS + 1:

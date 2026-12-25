@@ -16,6 +16,7 @@ var _flash := {}
 
 func fresh() -> void:
 	id = "ex:react"
+	free_tips = true
 	task = [["", ""], ["Hit every light as soon as it goes on!", "Klikaj każde światło, gdy tylko się zapali!"], ["Only the GREEN ones. Leave the red ones alone!", "Tylko ZIELONE. Czerwonych nie ruszaj!"], ["Watch the rule at the top: it changes!", "Patrz na zasadę u góry: będzie się zmieniać!"]][level]
 	clock = -2.0
 	hits = 0
@@ -99,7 +100,7 @@ func _end() -> void:
 	var ms := "%.2f" % mean
 	var n := hits - wrong
 	if n >= NEED[level]:
-		win(["%d points!" % n, "Punkty: %d!" % n], [["", ""], ["You needed %s seconds on average. From the eye to the finger, the signal runs through your nerves at up to 100 metres a second." % ms, "Średnio %s sekundy. Sygnał biegnie nerwami od oka do palca z prędkością nawet 100 metrów na sekundę." % ms.replace(".", ",")], ["%s seconds on average. Stopping yourself is harder than being quick: your brain has to say no!" % ms, "Średnio %s sekundy. Powstrzymać się jest trudniej, niż być szybkim: mózg musi powiedzieć „nie”!" % ms.replace(".", ",")], ["%s seconds on average. Changing the rule in the middle is what trains your brain most." % ms, "Średnio %s sekundy. Zmiana zasad w trakcie gry najlepiej ćwiczy mózg." % ms.replace(".", ",")]][level])
+		win(["%d points!" % n, "Punkty: %d!" % n], [["", ""], ["You needed %s seconds on average. From the eye to the finger, the signal runs through your nerves at up to 100 metres a second." % ms, "Średnio %s sekundy. Sygnał biegnie nerwami od oka do palca z prędkością nawet 100 metrów na sekundę." % ms.replace(".", ",")], ["%s seconds on average. Stopping yourself is harder than being quick: your brain has to say no!" % ms, "Średnio %s sekundy. Powstrzymać się jest trudniej niż szybko kliknąć: mózg musi powiedzieć „nie”!" % ms.replace(".", ",")], ["%s seconds on average. Changing the rule in the middle is what trains your brain most." % ms, "Średnio %s sekundy. Zmiana zasad w trakcie gry najlepiej ćwiczy mózg." % ms.replace(".", ",")]][level])
 	else:
 		lose(["%d points" % n, "Punkty: %d" % n], ["You need %d. Look at the middle of the board, and only click when you're sure." % NEED[level], "Potrzeba %d. Patrz na środek tablicy i klikaj tylko wtedy, gdy masz pewność." % NEED[level]])
 

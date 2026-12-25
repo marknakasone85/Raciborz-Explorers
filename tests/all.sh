@@ -24,9 +24,13 @@ rm -f $O/*.txt(N)
   for p in music chess bike bread2 bread3; do echo "2_$p|--test=play2 --part=$p"; done
   echo "first|--test=play"
   echo "spots|--test=spots"; echo "away|--test=away"; echo "away_e|--test=away --map=east"; echo "busaway|--test=busaway"
+  for m in centre east; do for t in beside sense ideas; do echo "${t}_$m|--test=$t --map=$m"; done; done
+  if [[ -n $ROADS ]]; then          # (ROADS=1: on foot from the Rynek to everybody and everything there is; ten minutes more)
+    for i in {0..15}; do echo "r_$i|--test=roads --part=$i/16"; done; for i in {0..4}; do echo "r_e_$i|--test=roads --map=east --part=$i/5"; done
+  fi
   for p in heniek maria zbyszek; do echo "w_$p|--test=roads --only=$p"; done; echo "w_obs|--test=roads --only=The_obs"
   for p in zenek grzegorz stop: The_ranch; do echo "w_e_$p|--test=roads --map=east --only=$p"; done
-} | grep -E -- "${1:-.}" > $O/jobs.lst
+} | grep -E -- "${1:-.}" | grep -vE -- "${SKIP:-^NONE}" > $O/jobs.lst
 one() {
   local n=${1%%|*} a=(${=1#*|}) o=/tmp/explorers_all
   a=(${a//_obs/ obs}); a=(${a//The_ranch/The ranch})

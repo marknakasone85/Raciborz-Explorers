@@ -484,11 +484,34 @@ func _dear_things() -> void:
 		add_child(pi_)
 
 
+## The cat on your bed, and Burek
+func pet(p: Vector3) -> Array:
+	if not inside(p):
+		return []
+	if _cat and is_instance_valid(_cat) and _cat.global_position.distance_to(p) < 2.0:
+		return ["pet:cat", "Stroke the cat", "Pogłaszcz kota"]
+	if _dog and _dog.global_position.distance_to(p) < 1.7:
+		return ["pet:dog", "Stroke Burek", "Pogłaszcz Burka"]
+	return []
+
+
+func stroke(who: String) -> void:
+	town.walker.hands.work("Give it", 1.2)
+	get_tree().create_timer(1.2).timeout.connect(func() -> void: town.walker.hands.work("", 0.0))
+	Sfx.near("purr" if who == "cat" else "dog", -8.0)
+	var i := randi() % 3
+	if who == "cat":
+		town.hud.tell(["Purrrr. The cat doesn't even open an eye.", "The cat stretches, and takes up a little more of your bed.", "The cat bumps its head against your hand. More!"][i], ["Mrrrr. Kot nawet nie otwiera oka.", "Kot się przeciąga i zajmuje jeszcze więcej twojego łóżka.", "Kot trąca głową twoją rękę. Jeszcze!"][i])
+	else:
+		town.hud.tell(["Burek wags his tail so hard that his whole back wags too.", "Burek gives you his paw. Nobody's taught him that!", "Burek leans against your leg and sighs. He's happy."][i], ["Burek merda ogonem tak mocno, że merda cały Burek.", "Burek podaje ci łapę. Nikt go tego nie uczył!", "Burek opiera się o twoją nogę i wzdycha. Jest szczęśliwy."][i])
+
+
 # ------------------------------------------------------------------ more and more of a home
 func _grow(n: int) -> void:
 	for g in _grown:
 		g.queue_free()
 	_grown.clear()
+	_hands.clear()
 	_cat = null
 	var k := Kit.new()
 	if n >= 1:                                                         # a chair for you
@@ -534,6 +557,43 @@ func _grow(n: int) -> void:
 			k.at_ = Transform3D(Basis(Vector3.RIGHT, PI * 0.5), at(2.62, y, deep - 0.366))
 			k.turn(Vector3.ZERO, [[0.022, 0.0], [0.020, 0.016], [0.0001, 0.017]], Color(0.93, 0.86, 0.70), Kit.GLAZE, 16)
 			k.at_ = Transform3D()
+	if n >= 15:                                                        # garlic, onions and dried mushrooms on the beam
+		for q: Array in [[-1.55, 0], [-1.25, 1], [1.30, 2], [1.60, 0], [1.88, 1]]:
+			var o := at(q[0], 3.30, 7.25 + 0.13)
+			k.tube([o, o - Vector3.UP * 0.86], 0.006, Color(0.80, 0.70, 0.46), Kit.CLOTH, 6)
+			for i in 11 if q[1] < 2 else 15:
+				var a := i * 2.2
+				var y := 0.14 + 0.066 * i if q[1] < 2 else 0.08 + 0.053 * i
+				match int(q[1]):
+					0: k.ball(o + Vector3(cos(a) * 0.035, -y, sin(a) * 0.035), Vector3(0.036, 0.034, 0.036), Color(0.95, 0.92, 0.86).darkened(0.03 * (i % 3)), Kit.SOFT, 12)
+					1: k.ball(o + Vector3(cos(a) * 0.042, -y, sin(a) * 0.042), Vector3(0.044, 0.040, 0.044), Color(0.78, 0.46, 0.18).darkened(0.06 * (i % 3)), Kit.GLAZE, 12)
+					_: k.ball(o + Vector3(cos(a) * 0.012, -y, sin(a) * 0.012), Vector3(0.040, 0.010, 0.032), Color(0.52, 0.36, 0.22).lightened(0.07 * (i % 4)), Kit.CLOTH, 10)
+	if n >= 35:                                                        # a cuckoo clock (_clock_hands())
+		k.at_ = Transform3D(Basis(Vector3.UP, PI), at(CLOCK.x, CLOCK.y, 0.372))
+		k.box(Vector3.ZERO, Vector3(0.26, 0.30, 0.13), OAK.darkened(0.18), Kit.WOOD, 0.012)
+		for e: float in [-1.0, 1.0]:
+			k.tube([Vector3(e * 0.21, 0.27, 0.0), Vector3(0, 0.44, 0.0)], 0.022, OAK.darkened(0.30), Kit.WOOD, 6)
+			k.tube([Vector3(e * 0.21, 0.27, 0.06), Vector3(0, 0.44, 0.06)], 0.022, OAK.darkened(0.30), Kit.WOOD, 6)
+			k.tube([Vector3(e * 0.06, 0.0, 0.03), Vector3(e * 0.06, -0.34 - 0.10 * e, 0.03)], 0.0035, Color(0.85, 0.70, 0.35), Kit.METAL, 5)
+			k.ball(Vector3(e * 0.06, -0.38 - 0.10 * e, 0.03), Vector3(0.020, 0.050, 0.020), Color(0.45, 0.30, 0.18), Kit.WOOD, 12)
+		k.box(Vector3(0, 0.29, 0.055), Vector3(0.085, 0.085, 0.02), Color(0.30, 0.20, 0.13), Kit.WOOD, 0.004)          # his little door, and him
+		k.ball(Vector3(0, 0.325, 0.085), Vector3(0.018, 0.020, 0.030), Color(0.35, 0.55, 0.75), Kit.PAINT, 12)
+		k.ball(Vector3(0, 0.347, 0.103), Vector3(0.013, 0.013, 0.013), Color(0.35, 0.55, 0.75), Kit.PAINT, 10)
+		k.ball(Vector3(0, 0.345, 0.120), Vector3(0.004, 0.004, 0.009), Color(0.95, 0.70, 0.18), Kit.PAINT, 6)
+		k.ball(Vector3(0, 0.145, 0.066), Vector3(0.095, 0.095, 0.006), Color(0.96, 0.93, 0.84), Kit.PAINT, 28)
+		for i in 12:
+			k.box(Vector3(sin(i * TAU / 12.0) * 0.080, 0.145 + cos(i * TAU / 12.0) * 0.080 - 0.005, 0.072), Vector3(0.006, 0.010, 0.003), Color(0.25, 0.15, 0.08), Kit.PAINT, 0.001)
+		k.at_ = Transform3D()
+		_hands.clear()
+		for q: Array in [[0.046, 0.009], [0.070, 0.006]]:
+			var h := Node3D.new()
+			add_child(h)
+			_grown.append(h)
+			h.transform = Transform3D(Basis(Vector3.UP, PI), at(CLOCK.x, CLOCK.y + 0.145, 0.372 + 0.0745))
+			var hk := Kit.new()
+			hk.box(Vector3(0, -0.008, 0), Vector3(q[1], q[0] + 0.008, 0.002), Color(0.15, 0.10, 0.08), Kit.PAINT, 0.0008)
+			hk.put(h)
+			_hands.append(h)
 	var cups := 0                                                         # a golden cup on top of the shelves for every friend whose hardest game you've beaten
 	for who: String in town.life.People.FRIENDS:
 		if int(town.life.stars.get(who, 0)) >= 3:
@@ -622,8 +682,14 @@ func _burek() -> void:
 	_dog.ground = global_position.y + 0.018
 
 
+const CLOCK := Vector2(0.80, 1.95)                                      # on the front wall, between the door and the window
+var _hands: Array[Node3D] = []
 func _process(dt: float) -> void:
 	_t += dt
+	if _hands.size() == 2 and is_instance_valid(_hands[0]):            # the town's own time
+		var m: float = town.life.minute
+		_hands[0].basis = Basis(Vector3.UP, PI) * Basis(Vector3.BACK, -m / 720.0 * TAU)
+		_hands[1].basis = Basis(Vector3.UP, PI) * Basis(Vector3.BACK, -m / 60.0 * TAU)
 	lamps[0].shadow_enabled = int(Settings.of("corners")) > 1 and inside(town.walker.global_position)          # (one lamp with shadows, and only while you're here: about 2 ms on an M3. tests/light.gd)
 	if _cat and is_instance_valid(_cat):                               # it breathes
 		_cat.scale = Vector3(1.0, 1.0 + 0.025 * sin(_t * 1.9), 1.0)
@@ -665,9 +731,10 @@ func offer(p: Vector3) -> Array:
 	var u := -q.z
 	if not town.life.told.has("letter") and Vector2(q.x + 0.35, u - TABLE).length() < 2.1:
 		return ["letter", "Read the letter", "Przeczytaj list"]
-	if not town.life.bag.is_empty() and absf(q.x) > half - 1.9 and u > 2.6:
-		return ["shelf", "Put it on the shelf", "Ustaw na półce"]
-	if absf(q.x + s * (half - 0.62)) < 1.7 and u < BED + 1.5:
+	var by_bed: bool = absf(q.x + s * (half - 0.62)) < 1.7 and u < BED + 1.5
+	if absf(q.x) > half - 1.9 and u > 2.6 and not (by_bed and town.life.bag.is_empty()):
+		return ["shelf", "Put it on the shelf", "Ustaw na półce"] if not town.life.bag.is_empty() else ["larder", "See what's still missing", "Zobacz, czego jeszcze brakuje"]
+	if by_bed:
 		return ["bed", "Go to bed", "Idź spać"]
 	if Vector2(q.x + 0.35, u - TABLE).length() < 1.7:
 		return ["letter", "Read Grandma's letter again", "Przeczytaj jeszcze raz list od babci"]

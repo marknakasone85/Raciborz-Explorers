@@ -85,7 +85,7 @@ func step(dt: float) -> void:
 		if done_ < N:
 			_new()
 		elif good >= 4:
-			win(["%d of 5: you speak bee!" % good, "%d z 5: znasz język pszczół!" % good], ["It took people thousands of years to understand this dance. Karl von Frisch got the Nobel Prize for it in 1973. Bees tell each other where the food is, to within a few steps.", "Ludzie przez tysiące lat nie rozumieli tego tańca. Karl von Frisch dostał za to w 1973 roku Nagrodę Nobla. Pszczoły mówią sobie, gdzie jest jedzenie, prawie co do kroku."])
+			win(["%d of 5: you speak bee!" % good, "%d z 5: znasz język pszczół!" % good], ["It took people thousands of years to understand this dance. Karl von Frisch got the Nobel Prize for it in 1973. Bees tell each other which way the food is, and about how far.", "Ludzie przez tysiące lat nie rozumieli tego tańca. Karl von Frisch dostał za to w 1973 roku Nagrodę Nobla. Pszczoły mówią sobie, w którą stronę jest jedzenie i mniej więcej jak daleko."])
 		else:
 			lose(["%d of 5" % good, "%d z 5" % good], ["Look at the bee, turn your head as far as she leans, and then find the sun.", "Popatrz na pszczołę, przechyl głowę tak jak ona, a potem znajdź słońce."])
 

@@ -33,7 +33,7 @@ func _begin() -> void:
 	hand = -1
 	moves = 0
 	_done_t = -1.0
-	task = ["The calf needs exactly %d litres. Pour from bucket to bucket!" % goal, "Cielę potrzebuje dokładnie %d litrów. Przelewaj z wiadra do wiadra!" % goal] if level == 2 else ["No tap here! Share the 8 litres in half: 4 and 4.", "Tu nie ma kranu! Podziel 8 litrów po równo: 4 i 4."]
+	task = ["The calf needs exactly %d litres. Pour from bucket to bucket!" % goal, "Cielę potrzebuje dokładnie %d %s. Przelewaj z wiadra do wiadra!" % [goal, "litry" if goal < 5 else "litrów"]] if level == 2 else ["No tap here! Share the 8 litres in half: 4 and 4.", "Tu nie ma kranu! Podziel 8 litrów po równo: 4 i 4."]
 
 
 func tap_too() -> bool:

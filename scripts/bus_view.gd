@@ -30,8 +30,8 @@ func _draw() -> void:
 	draw_string(f, Vector2(size.x * 0.5 - w * 0.5, 58), Words.two("This bus goes to", "Kierunek"), HORIZONTAL_ALIGNMENT_CENTER, w, 18, Color(1, 1, 1, 0.8))
 	draw_string(f, Vector2(size.x * 0.5 - w * 0.5, 98), s, HORIZONTAL_ALIGNMENT_CENTER, w, 30, UI.GOLD)
 	if _free:
-		draw_string_outline(f, Vector2(0, 150), Words.two("The driver smiles: \"Today you ride for nothing.\"", "Kierowca się uśmiecha: „Dziś jedziesz za darmo.”"), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, 8, UI.INK)
-		draw_string(f, Vector2(0, 150), Words.two("The driver smiles: \"Today you ride for nothing.\"", "Kierowca się uśmiecha: „Dziś jedziesz za darmo.”"), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Color.WHITE)
+		draw_string_outline(f, Vector2(0, 150), Words.two("The driver smiles: \"Today you ride for free.\"", "Kierowca się uśmiecha: „Dziś jedziesz za darmo”."), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, 8, UI.INK)
+		draw_string(f, Vector2(0, 150), Words.two("The driver smiles: \"Today you ride for free.\"", "Kierowca się uśmiecha: „Dziś jedziesz za darmo”."), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Color.WHITE)
 	var k := Words.two("Space: get there at once", "Spacja: od razu na miejscu")
 	draw_string_outline(f, Vector2(0, size.y - 40), k, HORIZONTAL_ALIGNMENT_CENTER, size.x, 22, 8, UI.INK)
 	draw_string(f, Vector2(0, size.y - 40), k, HORIZONTAL_ALIGNMENT_CENTER, size.x, 22, Color.WHITE)

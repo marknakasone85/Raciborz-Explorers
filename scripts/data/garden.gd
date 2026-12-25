@@ -6,5 +6,5 @@ const LIST := {
 	"strawberry": {"name": ["Strawberries", "Truskawki"], "of": "truskawek", "seed": 3, "days": 5, "from": 3, "to": 5, "pays": 14, "col": Color(0.88, 0.14, 0.16), "say": ["Straw under the plants keeps the berries clean and dry.", "Słoma pod krzaczkami sprawia, że owoce są czyste i suche."]},
 	"potato": {"name": ["Potatoes", "Ziemniaki"], "of": "ziemniaków", "seed": 2, "days": 6, "from": 4, "to": 6, "pays": 14, "col": Color(0.78, 0.62, 0.38), "say": ["You put one in the ground and take ten out.", "Wkładasz do ziemi jeden, a wyjmujesz dziesięć."]},
 	"sunflower": {"name": ["Sunflowers", "Słoneczniki"], "of": "słoneczników", "seed": 2, "days": 6, "from": 4, "to": 6, "pays": 13, "col": Color(0.98, 0.78, 0.14), "say": ["When they're young, sunflowers turn their heads after the sun.", "Młode słoneczniki obracają głowy za słońcem."]},
-	"pumpkin": {"name": ["Pumpkins", "Dynie"], "of": "dyń", "seed": 4, "days": 8, "from": 5, "to": 7, "pays": 22, "col": Color(0.94, 0.52, 0.10), "say": ["A pumpkin is thirsty: it's nearly all water.", "Dynia lubi pić, bo prawie cała jest z wody."]},
+	"pumpkin": {"name": ["Pumpkins", "Dynie"], "of": "dyń", "seed": 4, "days": 6, "from": 5, "to": 7, "pays": 22, "col": Color(0.94, 0.52, 0.10), "say": ["A pumpkin is thirsty: it's nearly all water.", "Dynia lubi pić, bo prawie cała jest z wody."]},
 }

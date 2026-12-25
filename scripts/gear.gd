@@ -45,7 +45,7 @@ func buy(id: String) -> bool:
 	_all()[id] = "back"
 	if not q.has("in") and id != "rucksack" and taken() > room():      # no room: somebody sends it to your flat
 		_all()[id] = "home"
-		town.hud.tell("Your back's full: it'll wait in the chest in your flat.", "Plecak jest pełny: poczeka w skrzyni w twoim mieszkaniu.")
+		town.hud.tell("Your back's full: it'll wait in the chest in your flat.", "Plecak jest pełny: ta rzecz poczeka w skrzyni w twoim mieszkaniu.")
 	if id == "camera":
 		life.told["camera"] = true
 	Sfx.near("coin")

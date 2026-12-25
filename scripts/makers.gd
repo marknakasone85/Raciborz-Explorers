@@ -363,7 +363,7 @@ func plates() -> int:
 
 
 ## Pani Jadzia's: as many as the level, no more than six a day; the first of a kind for your shelf as well
-func jars_made(kind: String, n: int) -> void:
+func jars_made(kind: String, n: int) -> int:
 	var life: Node = town.life
 	var got := mini(n, 6 - int(life.today.get("jars", 0)))
 	if got > 0:
@@ -372,15 +372,18 @@ func jars_made(kind: String, n: int) -> void:
 	if life.Foods.LIST.has(kind) and not life.has(kind):
 		life.bag.append(kind)
 	life.save()
+	return maxi(0, got)
 
 
-func plates_made(n: int) -> void:
+## Pani Róża's: a plate for every contest you win, no more than four a day. Both say how many it came to
+func plates_made(n: int) -> int:
 	var life: Node = town.life
 	var got := mini(n, 4 - int(life.today.get("plates", 0)))
 	if got > 0:
 		life.today["plates"] = int(life.today.get("plates", 0)) + got
 		life.told["plates"] = plates() + got
 	life.save()
+	return maxi(0, got)
 
 
 ## Take so many out of the pantry, of whatever there's most of

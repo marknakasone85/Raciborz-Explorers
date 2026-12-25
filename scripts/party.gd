@@ -115,7 +115,7 @@ func offer(p: Vector3) -> Array:
 		if plan().get("cooked", false) and guests().size() >= GUESTS:
 			return ["party:begin", "Ask your guests to the table", "Poproś gości do stołu"]
 		return ["party:list", "Look at the recipe", "Zajrzyj do przepisu"]
-	if not plan().is_empty() and not plan().get("cooked", false) and u > town.flat.deep - 2.4 and absf(q.x) < 1.9:
+	if not plan().is_empty() and missing().is_empty() and not plan().get("cooked", false) and u > town.flat.deep - 2.4 and absf(q.x) < 1.9:
 		return ["party:cook", "Cook the dinner", "Ugotuj obiad"]
 	return []
 
@@ -149,6 +149,10 @@ func use(what: String) -> void:
 
 
 func _game(which: String, level: int) -> void:
+	town.hud.how(which, _start_game.bind(which, level))
+
+
+func _start_game(which: String, level: int) -> void:
 	var g: Control = load("res://scripts/%s_game.gd" % which).new()
 	g.level = level
 	town.hud.play(g, true)

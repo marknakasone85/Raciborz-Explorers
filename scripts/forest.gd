@@ -27,6 +27,8 @@ var carried: Node3D
 var task := ""                         # feed, rabbits; maze1, maze2, maze3
 var count := 0
 var clock := 0.0
+var _within := 0.0                      # how long you've been between the hedges (right through means through, not round the outside)
+var _told_round := false
 var flags: Array = []                  # [where, the node, had]
 var caps: Array = []                   # [kind, where, node]
 var basket: Array = []                 # kinds of mushroom you've picked, to be shown to Pani Hela
@@ -305,6 +307,9 @@ func offer(p: Vector3) -> Array:
 	for f: Array in PATCHES:
 		if q.distance_to(f[1]) < 2.6 and ripe(f[0]) and not has_food(f[0]):
 			return ["forest:patch", f[2], f[3]]
+	for f: Array in PATCHES:                                          # (what you still need isn't ripe: when, then?)
+		if q.distance_to(f[1]) < 2.6 and not ripe(f[0]) and not has_food(f[0]):
+			return ["forest:bush", "Look at the bush", "Obejrzyj krzew"]
 	return []
 
 
@@ -392,6 +397,14 @@ func use(what: String) -> void:
 					Sfx.near("step_grass")
 					town.hud.refresh()
 					town.hud.tell("In the basket: %d. Pani Hela looks at every one." % basket.size(), "W koszyku: %d. Pani Hela obejrzy każdy." % basket.size())
+					return
+		"bush":
+			for f: Array in PATCHES:
+				if Vector2(p.x, p.z).distance_to(f[1]) < 2.9 and not ripe(f[0]):
+					if f[0] == "hazelnuts":
+						town.hud.tell("Nothing to pick just now. The hazelnuts are ripe from 15 August to 31 October.", "Teraz nic tu nie ma. Orzechy laskowe są dojrzałe od 15 sierpnia do 31 października.")
+					else:
+						town.hud.tell("Nothing to pick just now. Bilberries and wild strawberries are ripe from 15 June to 31 August.", "Teraz nic tu nie ma. Jagody i poziomki są dojrzałe od 15 czerwca do 31 sierpnia.")
 					return
 		"patch":
 			for f: Array in PATCHES:
@@ -539,6 +552,8 @@ func maze(n: int) -> void:
 	_maze_over()
 	task = "maze%d" % n
 	clock = 0.0
+	_within = 0.0
+	_told_round = false
 	count = 0
 	var A := preload("res://scripts/arboretum.gd")
 	var spots: Array = [[A.MIDDLE + Vector2(1.6, 0)], A.far_ends(3), [A.cell(A.N - 1, A.N / 2) + Vector2(3.4, 0)]][n - 1]
@@ -599,8 +614,17 @@ func _process(dt: float) -> void:
 				a.come(a._inside(p + (a.global_position - p).normalized() * 1.1))
 	if task.begins_with("maze") and not town.hud.paused():
 		clock += dt
+		var A := preload("res://scripts/arboretum.gd")
+		var half := A.N * A.CELL * 0.5 - 1.0
+		if absf(p.x - A.MIDDLE.x) < half and absf(p.z - A.MIDDLE.y) < half:
+			_within += dt
 		for f: Array in flags.duplicate():
 			if Vector2(f[0].x - p.x, f[0].z - p.z).length() < 1.7:
+				if task == "maze3" and _within < 5.0:
+					if not _told_round:
+						_told_round = true
+						town.hud.tell("That's round the outside! In through the hedges, please: the seconds are still running.", "To droga dookoła! Trzeba przejść między żywopłotami. Czas wciąż biegnie.")
+					continue
 				f[1].queue_free()
 				flags.erase(f)
 				count += 1
@@ -611,7 +635,7 @@ func _process(dt: float) -> void:
 			var n := int(task.right(1))
 			var secs := int(clock)
 			if n < 3 or clock <= 90.0:
-				_done("stefan", n, [6, 8, 10][n - 1], "Well done! %d seconds." % secs, "Brawo! %d sekund." % secs)
+				_done("stefan", n, [6, 8, 10][n - 1], "Well done! %d seconds." % secs, "Brawo! Twój czas: %d s." % secs)
 			else:
 				task = ""
-				town.hud.say("Pan Stefan", ["You're through! %d seconds. For the star it has to be 90." % secs, "Jesteś po drugiej stronie! %d sekund. Na gwiazdkę trzeba zmieścić się w 90." % secs])
+				town.hud.say("Pan Stefan", ["You're through! %d seconds. For the star it has to be 90." % secs, "Jesteś po drugiej stronie! Twój czas: %d s. Na gwiazdkę trzeba zmieścić się w 90." % secs])

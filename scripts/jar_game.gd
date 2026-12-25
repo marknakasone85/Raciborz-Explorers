@@ -41,6 +41,7 @@ static func of_month(m: int) -> String:
 
 func fresh() -> void:
 	id = "jadzia"
+	free_tips = true
 	kind = of_month(int(preload("res://scripts/data/year.gd").at(town.life.day)[0])) if town else "applejam"
 	stage = 0
 	jars = range(JARS[level - 1]).map(func(_i: int) -> int: return 0)
@@ -188,10 +189,11 @@ func answer(i: int) -> void:
 		_say("Count again: one jar after another.", "Policz jeszcze raz, słoik po słoiku.")
 		return
 	stage = 2
-	town.makers.jars_made(kind, level)
+	var got: int = town.makers.jars_made(kind, level)
 	var n: Array = KINDS[kind]["name"]
-	win(["%d jars: %s!" % [jars.size(), n[0]], "Słoiki gotowe: %s!" % n[1]], ["Pani Jadzia does the boiling water. When the jars cool, the lids go \"click\": the air inside shrinks and pulls them shut. %d for you, for your pantry: swap them at the market!" % level if level > 1 else "Pani Jadzia does the boiling water. When the jars cool, the lids go \"click\": the air inside shrinks and pulls them shut. One's for you: jars can be swapped at the market!",
-		"Wrzątkiem zajmuje się pani Jadzia. Gdy słoiki stygną, wieczka robią „klik”: powietrze w środku się kurczy i je przyciąga. Dla ciebie do spiżarni: %d. Słoiki można wymienić na targu!" % level])
+	var mine: Array = ["%d for you, for your pantry: swap them at the market!" % got, "Dla ciebie do spiżarni: %d. Słoiki można wymienić na targu!" % got] if got > 1 else (["One's for you: jars can be swapped at the market!", "Dla ciebie do spiżarni: 1. Słoiki można wymienić na targu!"] if got == 1 else ["Your pantry's had six jars today already: these are for the neighbours.", "Sześć słoików na dziś już masz, więc te są dla sąsiadów."])
+	win(["%d jars: %s!" % [jars.size(), n[0]], "Słoiki gotowe: %s!" % n[1]], ["Pani Jadzia does the boiling water. When the jars cool, the lids go \"click\": the air inside shrinks and pulls them shut. " + mine[0],
+		"Wrzątkiem zajmuje się pani Jadzia. Gdy słoiki stygną, wieczka robią „klik”: powietrze w środku się kurczy i je przyciąga. " + mine[1]])
 
 
 func tip() -> void:

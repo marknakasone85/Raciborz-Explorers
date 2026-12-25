@@ -7,6 +7,7 @@ const Foods := preload("res://scripts/data/foods.gd")
 const Places := preload("res://scripts/data/places.gd")
 const Keys := preload("res://scripts/keys.gd")
 const UI := preload("res://scripts/ui.gd")
+const Larder := preload("res://scripts/larder.gd")
 const How := preload("res://scripts/data/how.gd")
 const Photos := preload("res://scripts/photo_pages.gd")
 const DAYS := [["Monday", "poniedziałek"], ["Tuesday", "wtorek"], ["Wednesday", "środa"], ["Thursday", "czwartek"], ["Friday", "piątek"], ["Saturday", "sobota"], ["Sunday", "niedziela"]]
@@ -24,6 +25,7 @@ var _bar := Control.new()
 var _aim := Control.new()            # where to: the arrow at the top
 var _prompt := Control.new()
 var _prompt_text := ""
+var _prompt_too := ""             # the second line: what E does
 var _tell := PanelContainer.new()
 var _tell_text := Label.new()
 var _tell_t := 0.0
@@ -169,10 +171,15 @@ func _process(dt: float) -> void:
 	_where.text = nm
 	var h: Array = l.offer()
 	var say := Words.two(h[1], h[2]) if not h.is_empty() else ""
+	if not h.is_empty() and h[0] == "bike:off":                 # (not in your way for the whole ride: it's among the keys)
+		say = ""
 	if town.walker.boxed > 1.0:
 		say = Words.two("Get out of here", "Wyjdź stąd")
-	if say != _prompt_text:
+	var h2: Array = l.other()
+	var too := Words.two(h2[1], h2[2]) if not h2.is_empty() and h2 != h and town.walker.boxed <= 1.0 else ""
+	if say != _prompt_text or too != _prompt_too:
 		_prompt_text = say
+		_prompt_too = too
 		_prompt.queue_redraw()
 	_aim.queue_redraw()
 	_keys.queue_redraw()
@@ -201,9 +208,11 @@ func _draw_bar() -> void:
 
 func _draw_aim() -> void:
 	var g: Array = town.life.guide
-	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else (town.lido.status() if town.lido.task > 0 else (town.critters.status() if town.critters.status() != "" else town.party.status()))          # what's being done: "fed: 3 of 5", the maze's clock
+	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else (town.lido.status() if town.lido.task > 0 else town.critters.status())          # what's being done: "fed: 3 of 5", the maze's clock
 	if doing_ == "" and town.feasts:
 		doing_ = town.feasts.status()
+	if doing_ == "" and town.party:                          # (last: it's there all day, and it hid St Nicholas's riddles)
+		doing_ = town.party.status()
 	if doing_ != "":
 		var y := 0.0 if g.is_empty() else 54.0
 		var w2 := _font().get_string_size(doing_, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 40.0
@@ -251,17 +260,23 @@ func _draw_prompt() -> void:
 	_prompt.draw_style_box(UI.style(Color(UI.PAPER, 0.95), 20, 0.0, UI.RED, 4), Rect2(-w * 0.5 - 20, 116, w + 40, 64))
 	Keys.paint(_prompt, _font(), Vector2(-w * 0.5, 128), ["F"], 40.0)
 	_prompt.draw_string(_font(), Vector2(-w * 0.5 + kw + 16, 158), _prompt_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, UI.INK)
+	if _prompt_too != "":
+		var kw2 := Keys.wide(_font(), ["E"], 34.0)
+		var w2 := kw2 + 14.0 + _font().get_string_size(_prompt_too, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+		_prompt.draw_style_box(UI.style(Color(UI.PAPER, 0.90), 18, 0.0, Color(UI.INK, 0.35), 3), Rect2(-w2 * 0.5 - 18, 190, w2 + 36, 54))
+		Keys.paint(_prompt, _font(), Vector2(-w2 * 0.5, 200), ["E"], 34.0)
+		_prompt.draw_string(_font(), Vector2(-w2 * 0.5 + kw2 + 14, 226), _prompt_too, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UI.INK)
 
 
 func rows() -> Array:
 	var t := Words.lang() == "pl"
 	if town.walker.ride == "bike":
 		return [[["N"], "Co teraz?" if t else "What now?", true], [["W"], "Pedałuj" if t else "Pedal", false], [["Shift"], "Szybciej" if t else "Faster", false], [["S"], "Hamuj" if t else "Brake", false], [["A", "D"], "Skręcaj" if t else "Turn", false],
-			[["Space"], "Dzwonek" if t else "Ring the bell", false], [["F"], "Zsiądź" if t else "Get off", false], [["M"], "Mapa" if t else "Map", false], [["Esc"], "Menu", false]]
+			[["Space"], "Dzwonek" if t else "Ring the bell", false], [["E"], "Zsiądź" if t else "Get off", false], [["M"], "Mapa" if t else "Map", false], [["Esc"], "Menu", false]]
 	if town.walker.ride == "maluch":
 		return [[["N"], "Co teraz?" if t else "What now?", true], [["W"], "Jedź" if t else "Drive", false], [["A", "D"], "Skręcaj" if t else "Steer", false], [["S"], "Hamuj i cofaj" if t else "Brake, back up", false],
 			[["Shift"], "Szybciej" if t else "Faster", false], [["Space"], "Klakson" if t else "Honk", false], [["F"], "Wysiądź" if t else "Get out", false], [["M"], "Mapa" if t else "Map", false], [["Esc"], "Menu", false]]
-	var out: Array = [[["N"], "Co teraz?" if t else "What now?", true], [["M"], "Mapa" if t else "Map", false], [["B"], "Koszyk" if t else "Basket", false], [["K"], "Książka zwierząt" if t else "Animal book", false], [["J"], "Klaser" if t else "Stamp book", false], [["C"], "Aparat" if t else "Camera", false], [["P"], "Album" if t else "Photos", false], [["W", "A", "S", "D"], "Chodzenie" if t else "Walk", false],
+	var out: Array = [[["N"], "Co teraz?" if t else "What now?", true], [["M"], "Mapa" if t else "Map", false], [["B"], "Koszyk" if t else "Basket", false], [["K"], "Atlas zwierząt" if t else "Animal book", false], [["J"], "Klaser" if t else "Stamp book", false], [["C"], "Aparat" if t else "Camera", false], [["P"], "Album" if t else "Photos", false], [["W", "A", "S", "D"], "Chodzenie" if t else "Walk", false],
 		[["Shift"], "Bieganie" if t else "Run", false], [["Space"], "Skok" if t else "Jump", false], [["H"], "Schowaj klawisze" if t else "Hide the keys", false], [["Esc"], "Menu", false]]
 	if Net.is_online():
 		out.insert(out.size() - 2, [["G"], "Pomachaj" if t else "Wave", false])
@@ -360,6 +375,8 @@ func open(what: String, arg := "") -> void:
 		"decorshop": town.makers.shop(self, arg)
 		"swap": town.makers.swaps(self)
 		"history": town.stars.page(self)
+		"larder": Larder.page(self)
+		"full": Larder.the_end(self)
 		"seeds": town.garden.seeds(self)
 		"fishbook": town.fishing.page(self)
 
@@ -401,7 +418,7 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		start_it()
 		return
-	if k in [KEY_ESCAPE, KEY_TAB] or (k == KEY_M and page == "map") or (k == KEY_N and page == "now") or (k == KEY_B and page == "bag") or (k == KEY_K and page == "book") or (k == KEY_J and page == "history") or (k == KEY_P and page == "album") or (k in [KEY_F, KEY_SPACE, KEY_ENTER] and page in ["card", "bag", "shop"]):
+	if k in [KEY_ESCAPE, KEY_TAB] or (k == KEY_M and page == "map") or (k == KEY_N and page == "now") or (k == KEY_B and page == "bag") or (k == KEY_K and page == "book") or (k == KEY_J and page == "history") or (k == KEY_P and page == "album") or (k in [KEY_F, KEY_SPACE, KEY_ENTER] and page in ["card", "bag", "shop", "full"]):
 		get_viewport().set_input_as_handled()
 		close()
 	elif page == "now" and k >= KEY_1 and k <= KEY_3:
@@ -480,6 +497,13 @@ func _now() -> void:
 			var far := Vector2(q[2].x - town.walker.global_position.x, q[2].z - town.walker.global_position.z).length()
 			h.add_child(UI.text("%d m" % int(far), 24, UI.SKY))
 		v.add_child(b)
+	if town.map == "centre" and town.life.told.has("letter"):
+		var m := UI.button(Words.two("What's still missing on my shelves?", "Czego jeszcze brakuje na półkach?"), func() -> void:
+			_clear()
+			page = ""
+			open("larder"), UI.SKY, 22, 52)
+		m.name = "Larder"
+		v.add_child(m)
 	v.add_child(UI.text(Words.two("Click one, or press 1, 2 or 3. The golden light shows you the way.", "Kliknij albo naciśnij 1, 2 lub 3. Złote światło pokaże ci drogę."), 20, Color(UI.INK, 0.7)))
 	Sfx.read(Words.two("What now?", "Co teraz?") + " " + ". ".join(_ideas.map(func(q: Array) -> String: return Words.pick(q[0]))))
 
@@ -491,13 +515,15 @@ func _follow(i: int) -> void:
 	close()
 	if q[2] != null:
 		town.life.lead([q[0], q[2]])
+	elif town.feasts and town.feasts.step().get("do", "") == "riddle":
+		town.feasts._read_riddle()
 
 
 # ---- the basket
 func _bag() -> void:
 	var l: Node = town.life
 	var v := _sheet(Words.two("Your basket", "Twój koszyk"), 820)
-	v.add_child(UI.text(Words.two("%d of %d places taken" % [l.bag.size(), l.room()], "Miejsca w koszyku: %d z %d zajęte" % [l.bag.size(), l.room()]), 20, Color(UI.INK, 0.65)))
+	v.add_child(UI.text(Words.two("%d of %d places taken" % [l.bag.size(), l.room()], "Zajęte miejsca w koszyku: %d z %d" % [l.bag.size(), l.room()]), 20, Color(UI.INK, 0.65)))
 	if l.bag.is_empty() and l.job == "":
 		v.add_child(UI.text(Words.two("It's empty. There are good things to eat in the shops on the Rynek!", "Jest pusty. W sklepach przy Rynku jest mnóstwo pyszności!"), 26, UI.INK, 740))
 	var g := GridContainer.new()
@@ -552,7 +578,7 @@ func _friends() -> void:
 		b.name = "How_" + who
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(b)
-	v.add_child(UI.text(Words.two("Warm loaves so far: %d. More friends are on their way!" % l.hot, "Ciepłe bochenki: %d. Wkrótce poznasz więcej przyjaciół!" % l.hot), 20, Color(UI.INK, 0.7), 780))
+	v.add_child(UI.text(Words.two("Warm loaves so far: %d." % l.hot, "Ciepłe bochenki: %d." % l.hot), 20, Color(UI.INK, 0.7), 780))
 
 
 ## The spotter's book (asked: "spotting animals is also really cool"): fifteen animals, each with a line once you've seen it; until then only where to look
@@ -560,7 +586,7 @@ func _book(about := "") -> void:
 	const Animals := preload("res://scripts/data/animals.gd")
 	var l: Node = town.life
 	_clear()
-	var v := _sheet(Words.two("Your animal book: %d of %d" % [l.seen.size(), Animals.LIST.size()], "Książka zwierząt: %d z %d" % [l.seen.size(), Animals.LIST.size()]), 1420)
+	var v := _sheet(Words.two("Your animal book: %d of %d" % [l.seen.size(), Animals.LIST.size()], "Atlas zwierząt: %d z %d" % [l.seen.size(), Animals.LIST.size()]), 1420)
 	var g := GridContainer.new()
 	g.columns = 11
 	g.add_theme_constant_override("h_separation", 8)
@@ -591,7 +617,7 @@ func _book(about := "") -> void:
 	var c2 := UI.column(2)
 	box.add_child(c2)
 	if q.is_empty():
-		c2.add_child(UI.text(Words.two("Look at an animal quietly for a moment, and it's in your book. Some run away from people who run!", "Popatrz chwilę cichutko na zwierzę, a trafi do książki. Niektóre uciekają przed kimś, kto biegnie!"), 24, UI.INK, 1080))
+		c2.add_child(UI.text(Words.two("Look at an animal quietly for a moment, and it's in your book. Some run away from people who run!", "Popatrz chwilę cichutko na zwierzę, a trafi do atlasu. Niektóre uciekają przed kimś, kto biegnie!"), 24, UI.INK, 1080))
 	elif l.seen.has(about):
 		c2.add_child(UI.text("%s  (%s)" % [Words.pick(q["name"]), Words.other(q["name"])], 26, UI.GREEN))
 		c2.add_child(UI.text(Words.pick(q["say"]), 23, UI.INK, 1080))
@@ -815,7 +841,7 @@ func _draw_shop(k: String) -> void:
 		fb.name = "Fried"
 		v.add_child(fb)
 	if k == "deli":
-		var cf := UI.button(Words.two("Cat food: 2 zł   (you've got %d)" % int(l.pocket.get("catfood", 0)), "Karma dla kota: 2 zł   (masz %d)" % int(l.pocket.get("catfood", 0))), func() -> void:
+		var cf := UI.button(Words.two("Cat food: 2 zł   (you've got %d)" % int(l.pocket.get("catfood", 0)), "Karma dla kotów: 2 zł   (masz %d)" % int(l.pocket.get("catfood", 0))), func() -> void:
 			l.money -= 2
 			l.pocket["catfood"] = int(l.pocket.get("catfood", 0)) + 1
 			l.save()
@@ -873,7 +899,7 @@ func _show_food(ids: Array, up: bool) -> void:
 	if ids.is_empty():
 		if up:
 			var lv := Foods.home(town.life.home.size())
-			card(["Your home has grown: %s!" % Foods.HOMES[lv][1], "Twój dom urósł: %s!" % Foods.HOMES[lv][2]], ["Look round! The stove's warm, and there are flowers on the table.", "Rozejrzyj się! Piec jest ciepły, a na stole stoją kwiaty."] if lv == 1 else ["Look round!", "Rozejrzyj się!"], "")
+			card(["Your home has grown: %s!" % Foods.HOMES[lv][1], "Twój dom urósł: %s!" % Foods.HOMES[lv][2]], [["", ""], ["Look round! The stove's warm, and there are flowers on the table.", "Rozejrzyj się! Piec jest ciepły, a na stole stoją kwiaty."], ["It smells like a real pantry: garlic, onions and dried mushrooms are hanging from the beam.", "Pachnie jak w prawdziwej spiżarni: na belce wiszą czosnek, cebula i suszone grzyby."], ["There's a cuckoo clock on the wall now. And it's right!", "Na ścianie wisi zegar z kukułką. I dobrze chodzi!"], ["The last place on the last shelf is taken! And listen: there's somebody at the door...", "Ostatnie miejsce na ostatniej półce jest zajęte! Cicho... Ktoś stoi za drzwiami..."]][lv], "", town.feasts.grandma if lv == 4 else Callable())
 		return
 	var f: String = ids.pop_front()
 	var q: Dictionary = Foods.LIST[f]
@@ -882,6 +908,9 @@ func _show_food(ids: Array, up: bool) -> void:
 
 ## A friend's game (accordion_game.gd, chess_game.gd): it takes over the screen. seen: with the town still in view
 func play(game: Control, seen := false) -> void:
+	if page == "play":                                       # (one after another: open() would only shut it)
+		_clear()
+		page = ""
 	open("play")
 	game.hud = self
 	game.town = town
@@ -900,7 +929,7 @@ func offer_bike(price: int) -> void:
 	var yes := UI.button(Words.two("Yes, please!", "Biorę!"), func() -> void:
 		close()
 		town.life.buy_bike()
-		tell("Your own bicycle! Press F beside it, and off you go.", "Twój własny rower! Podejdź i naciśnij F."), UI.GREEN, 28, 70)
+		tell("Your own bicycle! Press E beside it, and off you go.", "Twój własny rower! Podejdź i naciśnij E."), UI.GREEN, 28, 70)
 	yes.name = "Yes"
 	h.add_child(UI.stretch(yes))
 	h.add_child(UI.stretch(UI.button(Words.two("Not today", "Nie dzisiaj"), close, UI.SKY, 28, 70)))
@@ -940,7 +969,11 @@ func _menu() -> void:
 func go_home() -> void:
 	close()
 	if town.flat:
-		town.walker.get_off()
+		town.life.alight()
+		if town.bikes.own_now:                                      # (your own comes home with you)
+			town.bikes._gone()
+			town.bikes.own_now = false
+		town.bikes.bring_home()
 		town.walker.flying = false
 		town.walker.place(town.flat.start(), town.flat.start_way())
 	else:
@@ -959,6 +992,36 @@ func _settings() -> void:
 		_clear()
 		_settings()
 		refresh())
+
+
+## Whose work is in it: the map's makers, and Godot, whose licence has to come with every copy
+static func thanks_into(v: VBoxContainer, again: Callable) -> void:
+	for c in v.get_children():
+		v.remove_child(c)
+		c.queue_free()
+	v.add_child(UI.text(Words.two("Thank you", "Podziękowania"), 36))
+	v.add_child(UI.text(Words.two("The town was built from open data of GUGiK, the Polish national mapping agency (geoportal.gov.pl).", "Miasto powstało z otwartych danych GUGiK, Głównego Urzędu Geodezji i Kartografii (geoportal.gov.pl)."), 20, UI.INK, 640))
+	v.add_child(UI.text(Words.two("The outline of the pools: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).", "Zarys basenów: © autorzy OpenStreetMap, ODbL (openstreetmap.org/copyright)."), 20, UI.INK, 640))
+	v.add_child(UI.text(Words.two("Racibórz Explorers is free, under the MIT licence. The people in it are made up, except the famous ones on the stamps.", "Odkrywcy Raciborza to darmowa gra na licencji MIT. Postacie są zmyślone, oprócz sławnych ludzi na znaczkach."), 20, UI.INK, 640))
+	v.add_child(UI.text(Words.two("Made with Godot Engine:", "Zrobione w silniku Godot:"), 20, UI.SKY))
+	var q := ScrollContainer.new()
+	q.custom_minimum_size = Vector2(640, 250)
+	q.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var all := Engine.get_license_text() + "\n\n"
+	for c: Dictionary in Engine.get_copyright_info():
+		all += "%s\n" % c["name"]
+		for p: Dictionary in c["parts"]:
+			all += "   © %s (%s)\n" % [", ".join(p["copyright"]), p["license"]]
+	var names: Dictionary = Engine.get_license_info()
+	for n: String in names:
+		all += "\n\n%s\n%s" % [n, names[n]]
+	var t := UI.text(all, 13, Color(UI.INK, 0.75), 610)
+	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	q.add_child(t)
+	v.add_child(q)
+	var b := UI.button(Words.two("Back to the settings", "Wróć do ustawień"), again, UI.GREEN, 26, 62)
+	b.name = "Settings"
+	v.add_child(b)
 
 
 static func settings_into(v: VBoxContainer, again: Callable) -> void:
@@ -1011,6 +1074,9 @@ static func settings_into(v: VBoxContainer, again: Callable) -> void:
 			Settings.apply())
 		s.drag_ended.connect(func(_c: bool) -> void: Profile.save())
 		h.add_child(s)
+	var b := UI.button(Words.two("Thank you, and licences", "Podziękowania i licencje"), func() -> void: thanks_into(v, again), UI.SOFT, 18, 44)
+	b.name = "Thanks"
+	v.add_child(b)
 
 
 func _map() -> void:

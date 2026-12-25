@@ -388,7 +388,7 @@ func _done() -> void:
 ## Easter Monday (feasts.gd): five gates, at a walk, round "the fields"
 func procession() -> void:
 	set_meta("feast", true)
-	town.hud.card(["The procession on horseback", "Procesja konna"], ["Kasztan has ribbons in his mane today. Ride through the five gates, one after another, slowly and with dignity. We're asking for a good harvest!", "Kasztan ma dziś wstążki w grzywie. Przejedź przez pięć bramek, jedna po drugiej, powoli i z godnością. Prosimy o dobre plony!"], "", start.bind(1, [["poles", 2, 3, 0], ["poles", 5, 4, 0], ["poles", 7, 2, 1], ["poles", 5, 1, 0], ["poles", 2, 1, 0]]))
+	town.hud.card(["The procession on horseback", "Procesja konna"], ["Kasztan has ribbons in his mane today. Ride through the five gates, one after another, slowly and with dignity. We're asking for a good harvest!", "Kasztan ma dziś wstążki w grzywie. Przejedź przez pięć bramek, po kolei, powoli i z godnością. Prosimy o dobre plony!"], "", start.bind(1, [["poles", 2, 3, 0], ["poles", 5, 4, 0], ["poles", 7, 2, 1], ["poles", 5, 1, 0], ["poles", 2, 1, 0]]))
 
 
 func again(lv: int) -> void:
@@ -403,7 +403,7 @@ func talk(_who: String) -> void:
 	for i in 3:
 		var mark := "★  " if s > i else "☆  "
 		ways.append([mark + ["The barrel race", "Lay out your own track", "A long track, clean and quick"][i], mark + ["Wyścig wokół beczek", "Ułóż własny tor", "Długi tor, bezbłędnie i na czas"][i], town.hud.how.bind("ranch%d" % (i + 1), start.bind(1, CLOVER) if i == 0 else _page.bind(i + 1))])
-	town.hud.ask(["Pani Ruta's ranch", "Rancho pani Ruty"], ["Howdy, partner! This is Kasztan. He's gentle as a lamb and jumps like a frog. What'll it be?", "Witaj na rancho! To jest Kasztan. Łagodny jak baranek, a skacze jak żaba. Co robimy?"], ways)
+	town.hud.ask(["Pani Ruta's ranch", "Ranczo pani Ruty"], ["Howdy, partner! This is Kasztan. He's gentle as a lamb and jumps like a frog. What'll it be?", "Witaj na ranczu! To jest Kasztan. Łagodny jak baranek, a skacze jak żaba. Co robimy?"], ways)
 
 
 func _page(lv: int) -> void:

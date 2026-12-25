@@ -11,7 +11,7 @@ const HOW := [[], ["Goes one step forward, two from the start. Takes to the side
 	["Runs on the slant, as far as it likes.", "Biega na ukos, jak daleko chce."], ["Goes straight, as far as it likes.", "Jeździ prosto, jak daleko chce."], ["The strongest: straight and on the slant.", "Najsilniejszy: prosto i na ukos."],
 	["One step, any way. Look after him!", "Jeden krok w każdą stronę. Pilnuj go!"]]
 const OOPS := [["Oh! I'd forgotten about that one!", "Oj! Zupełnie o niej zapomniałem!"], ["Now, is that a good move? We'll see, we'll see.", "Czy to dobry ruch? Zobaczymy, zobaczymy."], ["My glasses! Where are my glasses?", "Okulary! Gdzie ja mam okulary?"], ["I go here. Nobody will notice.", "Pójdę tutaj. Nikt nie zauważy."]]
-const HM := [["Hm, hm, hm.", "Hm, hm, hm."], ["Lovely weather for chess.", "Ładna dziś pogoda na szachy."], ["I once beat the postman, you know.", "A wiesz, że kiedyś ograłem listonosza?"], ["Your move, champion!", "Twój ruch, mistrzu!"]]
+const HM := [["Hm, hm, hm.", "Hm, hm, hm."], ["Lovely weather for chess.", "Ładna dziś pogoda na szachy."], ["I once beat the postman, you know.", "A wiesz, że kiedyś ograłem listonosza?"], ["Your move, champion!", "Twój ruch, mądra głowo!"]]
 const OW := [["Ouch! Well seen!", "Auć! Dobrze widzisz!"], ["My favourite! Never mind.", "Moja ulubiona! No trudno."], ["You've got sharp eyes!", "Masz oko!"]]
 var hud: CanvasLayer
 var town: Node3D
@@ -23,7 +23,7 @@ var _to: Array = []                       # where the chosen one can go
 var _last: Array = []
 var _show: Array = []                     # "help me"
 var _said: Array = HM[3]
-var _tip: Array = ["Click one of the pale men.", "Kliknij jedną z jasnych figur."]
+var _tip: Array = ["Click one of the white pieces.", "Kliknij jedną z jasnych figur."]
 var _busy := false
 var _over := ""
 var _g := RandomNumberGenerator.new()
@@ -188,6 +188,9 @@ func _finished() -> bool:
 	var end: String = game.over()
 	if end == "" and (game.worth(1) - game.worth(-1) >= [8, 14, 30][level] or game.worth(-1) == 0):
 		end = "gives up"
+	var ahead: int = game.worth(1) - game.worth(-1)
+	if end == "" and (_back.size() >= 60 and ahead >= 5 or _back.size() >= 90):          # (two kings chasing each other for ever is no fun: he wants his soup)
+		end = "gives up" if ahead > 0 else "draw"
 	if end == "":
 		return false
 	_over = end
@@ -197,7 +200,7 @@ func _finished() -> bool:
 	else:
 		Sfx.near("clap")
 		var pay: int = town.life.won("bolek", maxi(int(town.life.stars.get("bolek", 0)), level + 1), [10, 12, 15][level])
-		_say((["Checkmate! Bravo! I didn't see that at all. You've won %d zł!" % pay, "Szach-mat! Brawo! Zupełnie tego nie widziałem. Wygrywasz %d zł!" % pay]) if end == "mate" else ["That's enough, I give up! You've won %d zł. What a player!" % pay, "Dosyć, poddaję się! Wygrywasz %d zł. Co za gracz!" % pay])
+		_say((["Checkmate! Bravo! I didn't see that at all. You've won %d zł!" % pay, "Szach-mat! Brawo! Zupełnie tego nie widziałem. Wygrywasz %d zł!" % pay]) if end == "mate" else ["That's enough, I give up! You've won %d zł. What a player!" % pay, "Dosyć, poddaję się! Wygrywasz %d zł. Co za gra!" % pay])
 	return true
 
 

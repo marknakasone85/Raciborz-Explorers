@@ -2,8 +2,8 @@ extends "res://scripts/puzzle.gd"
 ## Secret signs, in the museum (asked): a word written in hieroglyphs, and a key. Every sign stands for a sound, as the Egyptians really used them. 1: the whole key. 2: some of it is worn away: guess. 3: two words, more worn away.
 
 const LETTERS := "ABDFGIKLMNOPRSTU"
-const WORDS_PL := [["NIL", "KOT", "LIS", "ROSA", "TRON", "PALMA", "SMOK", "MAPA"], ["MUMIA", "FARAON", "KORONA", "SKARB", "PAPIRUS", "LAMPA", "SFINKS", "KROKODYL"], ["STARA MAPA", "KORONA FARAONA", "KOT I MUMIA", "PIRAMIDA", "SKARB NAD NILUM", "DUMNA PANI"]]
-const WORDS_EN := [["SUN", "LION", "GOLD", "SAND", "KING", "PALM", "MAP", "BOAT"], ["PAPIRUS", "ISLAND", "RABBIT", "SPIRIT", "SKARAB", "PIRAT", "ROMAN", "DRAGON"], ["GOLD MASK", "SUN AND SAND", "MAP OF GOLD", "KING AND LION", "STAR IN SAND", "SALT AND BRONS"]]
+const WORDS_PL := [["NIL", "KOT", "LIS", "ROSA", "TRON", "PALMA", "SMOK", "MAPA"], ["MUMIA", "FARAON", "KORONA", "SKARB", "SULTAN", "LAMPA", "SFINKS", "KROKODYL"], ["STARA MAPA", "KORONA FARAONA", "KOT I MUMIA", "PIRAMIDA", "SKARB FARAONA", "DUMNA PANI"]]
+const WORDS_EN := [["SUN", "LION", "GOLD", "SAND", "KING", "PALM", "MAP", "BOAT"], ["SULTAN", "ISLAND", "RABBIT", "SPIRIT", "DIAMOND", "TOMBS", "ROMAN", "DRAGON"], ["GOLD MASK", "SUN AND SAND", "MAP OF GOLD", "KING AND LION", "STAR IN SAND", "GOLD AND SALT"]]
 var word := ""
 var typed: Array = []                     # a letter for each place, or ""
 var worn: Array = []                    # letters the key doesn't show

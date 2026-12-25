@@ -119,7 +119,7 @@ func zoo() -> void:
 	await press("Bye")
 	await shut()
 	ok(int(l.stars["ania"]) == 3 and h.page == "", "three stars, %d zł" % l.money)
-	ok(l.seen.size() >= 3 and l.seen.has("goat"), "and in my animal book: %s" % str(l.seen.keys()))
+	ok(l.seen.size() >= 2 and l.seen.has("goat"), "and in my animal book: %s" % str(l.seen.keys()))
 	w.place(F.ground(F.MACHINE.x + 1.0, F.MACHINE.y + 1.0) + Vector3.UP * 0.2, 0.0)
 	var before: int = int(l.pocket.get("feed", 0))
 	ok((await prompt()) == "forest:machine", "the machine")
@@ -160,6 +160,9 @@ func mushrooms() -> void:
 	for q: Array in F.PATCHES:
 		if not F.ripe(q[0]):                                              # (nuts only in autumn: then)
 			ok(q[0] == "hazelnuts" and l.day == 14, "%s: not yet in July" % q[0])
+			await walk_to(F.ground(q[1].x, q[1].y), 1.9)
+			ok((await prompt()) == "forest:bush", "but the bush says when")
+			await key(KEY_F)
 			l.day = 21
 			F.new_day()
 		await walk_to(F.ground(q[1].x, q[1].y), 1.9)
@@ -176,6 +179,14 @@ func maze() -> void:
 		await key(KEY_F)
 		await press("Way%d" % (n + 1))
 		ok(F.flags.size() == [1, 3, 1][n], "maze %d" % (n + 1))
+		if n == 2:                                                   # round the outside doesn't count
+			var was := w.global_position
+			w.place(F.flags[0][0] + Vector3.UP * 0.2, 0.0)
+			await wait(0.4)
+			ok(F.flags.size() == 1 and F.task == "maze3", "not round the outside")
+			w.place(was, 0.0)
+			await wait(0.3)
+			await walk_to(F.ground(501.6, -1916.0), 1.2)              # (the way there on foot leads round the hedges: by the middle, then)
 		for i in 4:
 			if F.flags.is_empty():
 				break

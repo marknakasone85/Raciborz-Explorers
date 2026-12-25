@@ -477,19 +477,8 @@ static func _ball(st: SurfaceTool, at: Vector3, r: Vector3, c: Color, sides := 1
 	_loft(st, rings, sides, false)
 
 
-const KINDS := preload("res://scripts/data/kinds.gd")
-
 static func _key(k: String, n: int, army_: String) -> String:
 	return "%s%s%d%s" % [k, army_, n % 5, "" if k != "ally" else str(n % 3)]
-
-
-## Everybody a level will need, made while the town loads: a wave of new faces made the game stutter (December 2026). One after another, on the main thread: made on several threads at once
-## it was quicker, and once in fifty games it crashed (Godot 4.8 runs the same script on two threads badly the first time).
-static func ahead(level_: String, armies: Array) -> void:
-	for k: String in ["player"] + KINDS.OF.get(level_, []):
-		for a: String in (armies if k == "soldier" and not armies.is_empty() else [""]):
-			for n in (15 if k == "ally" else 5):
-				parts(k, n + (n * 5 if k in ["today", "today_w"] else 0), a)
 
 
 static func parts(k: String, n: int, army_ := "") -> Dictionary:

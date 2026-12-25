@@ -24,18 +24,18 @@ const WHO := {
 		["They've given me a comb. I'd forgotten which end you hold!", "Dostałem grzebień. Zapomniałem, z której strony się go trzyma!"],
 		["Good morning! I keep watch in the museum now. The mummy's very quiet company. I've you to thank for it!", "Dzień dobry! Pilnuję teraz muzeum. Mumia to bardzo spokojne towarzystwo. To dzięki tobie!"]]},
 	"lucyna": {"game": "fib", "then": Vector2(-27.0, 27.0), "way": 90.0, "job": ["reads to children outside the bookshop", "czyta dzieciom przed księgarnią"], "say": [
-		["Lucyna! I know a thousand stories, and one of them's always a fib. Can you tell which?", "Lucyna! Znam tysiąc historii i zawsze jedna to bujda. Zgadniesz która?"],
+		["Lucyna! I know a thousand stories, and one of them's always a fib. Can you tell which?", "Lucyna! Znam tysiąc historii i zawsze jedna to bujda. Zgadniesz, która?"],
 		["I taught at a school for twenty years. The children called me the Owl. I liked that.", "Dwadzieścia lat uczyłam w szkole. Dzieci mówiły na mnie Sowa. Lubiłam to."],
 		["My glasses are broken, so I tell stories instead of reading them. Come again, will you?", "Stłukły mi się okulary, więc zamiast czytać, opowiadam. Przyjdziesz jeszcze?"],
 		["Here's one more: \"It's too late for Lucyna.\" Is that true, or is it a fib?", "To jeszcze jedno: „Dla Lucyny jest już za późno”. Prawda czy bujda?"],
-		["A fib, you said! Sister Maria's looking for a pair of glasses for me.", "Bujda, tak to było! Siostra Maria szuka dla mnie okularów."],
+		["A fib, you said! Sister Maria's looking for a pair of glasses for me.", "Bujda! I to była dobra odpowiedź. Siostra Maria szuka dla mnie okularów."],
 		["New glasses! I read to children here every day. And the best story is the one about you. Thank you, dear!", "Mam nowe okulary! Codziennie czytam tu dzieciom. A najlepsza historia jest o tobie. Dziękuję ci, kochanie!"]]},
 	"rudi": {"game": "caps", "then": Vector2(30.6, -11.0), "way": 200.0, "job": ["helps at the fish stall", "pomaga na straganie z rybami"], "say": [
 		["Rudi, champion of the world in bottle caps! The world's this pavement. Do you dare?", "Rudi, mistrz świata w kapsle! Świat to ten chodnik. Masz odwagę?"],
 		["Everybody walks past quickly. You stopped. Your shoes have good manners.", "Wszyscy szybko mijają. A ty stoisz. Twoje buty są dobrze wychowane."],
 		["I had a boat once. A small one. It sank, but it sank beautifully.", "Miałem kiedyś łódkę. Małą. Zatonęła, ale zatonęła pięknie."],
 		["Beaten! The world has a new champion. And the old one's cold and hungry. Any ideas, champion?", "Pokonany! Świat ma nowego mistrza. A stary mistrz jest głodny i zmarznięty. Masz jakiś pomysł?"],
-		["Hot soup, and a bath! The water went as black as the Oder at night.", "Gorąca zupa i kąpiel! Woda zrobiła się czarna jak Odra nocą."],
+		["Hot soup, and a bath! I sang so loudly that they heard me in the church.", "Gorąca zupa i kąpiel! Śpiewałem tak głośno, że było mnie słychać w kościele."],
 		["I work here at the stall! I smell of fish, but it's honest fish. All because you stopped. Thank you!", "Pracuję tu na straganie! Pachnę rybą, ale uczciwą. A wszystko dlatego, że ktoś się przy mnie zatrzymał. Dziękuję ci!"]]},
 }
 var town: Node3D
@@ -113,7 +113,7 @@ func _things(id: String) -> Node3D:
 func _dress_all() -> void:
 	for id: String in WHO:
 		var s := state(id)
-		if s == 4 and int(town.life.told["street"].get("day_" + id, 0)) < town.life.day:
+		if s == 4 and int(town.life.told["street"].get("day_" + id, 0)) != town.life.stamp():
 			s = 5
 			keep_state(id, 5)
 		var f: Node3D = town.life.folk[id]
@@ -234,7 +234,7 @@ func beaten(id: String, level: int) -> void:
 
 func _to_church(id: String) -> void:
 	keep_state(id, 4)
-	town.life.told["street"]["day_" + id] = town.life.day
+	town.life.told["street"]["day_" + id] = town.life.stamp()
 	var n := helped()
 	var got: int = town.life.won("street", 3 if n >= 4 else (2 if n >= 2 else 1), 14)
 	var nm: String = town.life.People.LIST[id]["name"]

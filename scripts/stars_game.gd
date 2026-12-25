@@ -65,6 +65,8 @@ func click(p: Vector2, _right: bool) -> void:
 		return
 	if best == path[at_]:
 		at_ += 1
+		while at_ < path.size() and path[at_] in path.slice(0, at_):          # (back to one that's been clicked: that line draws itself)
+			at_ += 1
 		Sfx.near("tick")
 		if at_ >= path.size():
 			_done_t = 1.6
@@ -122,6 +124,6 @@ func paint(r: Rect2) -> void:
 			draw_circle(c + p * 80, 6 if i != at_ else 9, UI.INK if i != at_ else UI.RED)
 			if not said.has(p):
 				said[p] = true
-				label(c + p * 80 + Vector2(13, -11), str(i + 1), 15, UI.INK, 30)
+				label(c + p * 80 + Vector2(13, -11), str(said.size()), 15, UI.INK, 30)
 	if (_bad > 0.0 or has_meta("show") and float(get_meta("show")) > t) and at_ < path.size() and has_meta("show"):
 		draw_arc(o + stars[path[at_]][0], 26 + 4 * sin(t * 9.0), 0, TAU, 30, UI.GREEN, 4.0, true)

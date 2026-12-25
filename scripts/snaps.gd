@@ -229,6 +229,7 @@ func handle(e: InputEvent) -> bool:
 		match e.physical_keycode:
 			KEY_C, KEY_ESCAPE: lower()
 			KEY_SPACE, KEY_F, KEY_ENTER: snap()
+			KEY_E, KEY_Q: pass                                    # (nearer, further: _process(); not E in the town)
 			_:
 				if e.physical_keycode in [KEY_TAB, KEY_M, KEY_N, KEY_B, KEY_K, KEY_P]:
 					lower()

@@ -85,7 +85,7 @@ func step(dt: float) -> void:
 		if at_ < list.size():
 			_ask()
 		elif right >= 4:
-			win(["%d of 5: the hall claps!" % right, "%d z 5: sala bije brawo!" % right], ["The signs with the golden star know all the answers. J opens your Racibórz book.", "Tablice ze złotą gwiazdą znają wszystkie odpowiedzi. Klawisz J otwiera książkę o Raciborzu."])
+			win(["%d of 5: the hall claps!" % right, "%d z 5: sala bije brawo!" % right], ["The signs with the golden star know all the answers. J opens your stamp book.", "Tablice ze złotą gwiazdą znają wszystkie odpowiedzi. Klawisz J otwiera klaser."])
 		else:
 			lose(["%d of 5" % right, "%d z 5" % right], ["Four would do. Look for the signs with the golden star: it's all written there!", "Wystarczą cztery. Szukaj tablic ze złotą gwiazdą: tam jest wszystko napisane!"])
 

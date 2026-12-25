@@ -102,11 +102,11 @@ func take(i: int) -> void:
 			_wait = 1.5
 			Sfx.near("coin")
 		else:
+			var straw: bool = word() == "masło" and "".join(l.map(func(q: Array) -> String: return q[0])) == "słoma"
 			for q: Array in tiles:
 				q[1] = -1
-			tips += 1
 			Sfx.near("thunk")
-			task = ["Not a word yet. Say it slowly, and try once more!", "To jeszcze nie słowo. Powiedz je powoli i spróbuj znów!"]
+			task = ["Not a word yet. Say it slowly, and try once more!", "To jeszcze nie słowo. Powiedz je powoli i spróbuj znów!"] if not straw else ["Clever! That's a word, too: straw. But look at the picture!", "Sprytnie! Słoma to też słowo. Ale popatrz na obrazek!"]
 
 
 func tip() -> void:
@@ -135,7 +135,7 @@ func step(dt: float) -> void:
 			return
 		var need := list.size() - 1
 		if right >= need:
-			win(["%d of %d!" % [right, list.size()], "%d z %d!" % [right, list.size()]], [["Ó and u sound the same. There's a trick: miód, miodu. If it turns into an o, it's written ó.", "Ó i u brzmią tak samo. Jest sposób: miód, bo miodu. Jeśli wymienia się na o, piszemy ó."], ["Ż and rz sound the same, too. Rz often turns into r: orzech, but orzeszek stays... Polish likes exceptions!", "Ż i rz też brzmią tak samo. Rz często wymienia się na r: morze, bo morski. A wyjątki trzeba zapamiętać!"], ["The Polish alphabet has 32 letters: nine more than Latin had, and each of them is needed.", "Polski alfabet ma 32 litery. Dziewięć z nich ma ogonek, kreskę albo kropkę: ą, ć, ę, ł, ń, ó, ś, ź, ż."]][level - 1])
+			win(["%d of %d!" % [right, list.size()], "%d z %d!" % [right, list.size()]], [["Ó and u sound the same. There's a trick: miód, miodu. If it turns into an o, it's written ó.", "Ó i u brzmią tak samo. Jest sposób: miód, bo miodu. Jeśli wymienia się na o, piszemy ó."], ["Ż and rz sound the same, too. Rz often turns into r: morze (sea), morski. The exceptions you have to remember!", "Ż i rz też brzmią tak samo. Rz często wymienia się na r: morze, bo morski. A wyjątki trzeba zapamiętać!"], ["The Polish alphabet has 32 letters: nine more than Latin had, and each of them is needed.", "Polski alfabet ma 32 litery. Dziewięć z nich ma ogonek, kreskę albo kropkę: ą, ć, ę, ł, ń, ó, ś, ź, ż."]][level - 1])
 		else:
 			lose(["%d of %d" % [right, list.size()], "%d z %d" % [right, list.size()]], ["Even grown-ups look these up. Once more!", "Nawet dorośli sprawdzają je w słowniku. Jeszcze raz!"])
 

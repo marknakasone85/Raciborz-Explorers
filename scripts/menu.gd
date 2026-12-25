@@ -104,6 +104,7 @@ func _sure() -> void:
 	v.add_child(UI.text(Words.two("Everything in your flat will be gone.", "Wszystko z twojego mieszkania zniknie."), 24, UI.INK, 480))
 	v.add_child(UI.button(Words.two("No, keep it", "Nie, zostaw"), _first, UI.GREEN, 28, 76))
 	v.add_child(UI.button(Words.two("Yes, begin again", "Tak, od nowa"), func() -> void:
+		load("res://scripts/snaps.gd").forget_all()
 		Profile.data["life"] = {}
 		Profile.save()
 		_first(), UI.RED, 22, 54))
@@ -215,6 +216,8 @@ func _say(t: String) -> void:
 	var out := t
 	for q: Array in [["Connecting", "Connecting...", "Łączę..."], ["No answer yet", "No answer yet, trying again...", "Jeszcze nie ma odpowiedzi, próbuję dalej..."], ["Connected", "There! Just a moment...", "Jest! Jeszcze chwilka..."], ["No answer from", "No answer from that town. Are you on the same Wi-Fi? A grown-up can look here: System Settings, Privacy & Security, Local Network (Mac), or the firewall (Windows).", "Tamto miasto nie odpowiada. Czy to na pewno ta sama sieć Wi-Fi? Dorosły może zajrzeć tu: Ustawienia systemowe, Prywatność i ochrona, Sieć lokalna (Mac) albo do zapory (Windows)."],
 			["This Mac is keeping", "This Mac keeps the game off the Wi-Fi. A grown-up can allow it: System Settings, Privacy & Security, Local Network.", "Ten Mac nie wpuszcza gry do Wi-Fi. Dorosły może na to pozwolić: Ustawienia systemowe, Prywatność i ochrona, Sieć lokalna."], ["This computer isn't on", "This computer isn't on a Wi-Fi.", "Ten komputer nie jest połączony z Wi-Fi."], ["The Wi-Fi is working", "The Wi-Fi's working again.", "Wi-Fi znów działa."],
+			["Too many wrong codes", "Too many wrong codes. Wait a minute, then try again.", "Za dużo błędnych kodów. Poczekaj minutę i spróbuj jeszcze raz."], ["That town is full", "That town is full.", "W tamtym mieście nie ma już miejsca."], ["That game is a different version", "They have another version of the game. Put the newest one on both computers.", "Tam jest inna wersja gry. Zainstalujcie najnowszą na obu komputerach."],
+			["This computer is keeping", "This computer keeps the game off the Wi-Fi. A grown-up can allow it in the firewall.", "Ten komputer nie wpuszcza gry do Wi-Fi. Dorosły może na to pozwolić w zaporze."], ["This computer can HEAR", "I can see that town, but I can't get in. Ask a grown-up to look at the firewall.", "Widzę to miasto, ale nie mogę wejść. Poproś dorosłego, żeby sprawdził zaporę."], ["Couldn't start connecting", "Couldn't connect. Try again!", "Nie udało się połączyć. Spróbuj jeszcze raz!"],
 			["Wrong code", "That's not the code. Look at your friend's screen.", "To nie ten kod. Popatrz na ekran w tamtym mieście."], ["Lost the connection", "The connection broke. Your things are safe: go in again!", "Połączenie się zerwało. Twoje rzeczy są bezpieczne: wejdź jeszcze raz!"], ["The host", "That town's closed now. Your things are safe.", "Tamto miasto jest już zamknięte. Twoje rzeczy są bezpieczne."], ["Couldn't host", "The game's already open on this computer.", "Gra jest już otwarta na tym komputerze."]]:
 		if t.begins_with(q[0]):
 			out = Words.two(q[1], q[2])

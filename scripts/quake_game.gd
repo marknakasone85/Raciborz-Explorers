@@ -98,7 +98,7 @@ func guess(p: Vector2) -> void:
 		return
 	guesses.append(p)
 	Sfx.near("tick")
-	if p.distance_to(spot) < 26.0:
+	if p.distance_to(spot) < 26.0 or stations.all(func(s: Array) -> bool: return _fits(s, p)):          # (all three green: that's what the card promises)
 		picked = 1
 		right += 1
 		Sfx.near("coin")
@@ -107,6 +107,11 @@ func guess(p: Vector2) -> void:
 		picked = 0
 		Sfx.near("thunk")
 		_told_t = 2.4
+
+
+## Is this place as far from the station as it says? (written in green then)
+func _fits(s: Array, p: Vector2) -> bool:
+	return absi(roundi(p.distance_to(s[1]) * KM) - int(s[2])) <= 8
 
 
 func _spot(i: int) -> Rect2:
@@ -226,5 +231,5 @@ func _map(a: Vector2) -> void:
 		label(Vector2(a.x + 863, y + 28), "%d km" % s[2], 27, UI.RED, 180)
 		if last != Vector2.INF:
 			var d := roundi(last.distance_to(s[1]) * KM)
-			label(Vector2(a.x + 863, y + 60), Words.two("yours: %d" % d, "twoje: %d" % d), 21, UI.GREEN if absi(d - int(s[2])) <= 8 else UI.INK, 180)
+			label(Vector2(a.x + 863, y + 60), Words.two("yours: %d" % d, "twoje: %d" % d), 21, UI.GREEN if _fits(s, last) else UI.INK, 180)
 	label(a + Vector2(863, 480), Words.two("Tries left: %d" % (TRIES - guesses.size()), "Zostało prób: %d" % (TRIES - guesses.size())), 20, UI.INK, 200)

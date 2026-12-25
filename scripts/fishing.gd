@@ -348,18 +348,27 @@ func talk(who: String) -> void:
 	var book := func() -> void: town.hud.open("fishbook")
 	match who:
 		"zenek":
-			town.hud.ask(["Pan Zenek", "Pan Zenek"], ["Taking the bait this morning, they are! Under fourteen you fish beside a grown-up with a fishing card. I've got one, so stay on my jetty.", "Biorą dziś jak szalone! Do czternastego roku życia łowi się przy dorosłym z kartą wędkarską. Ja mam kartę, więc trzymaj się mojego pomostu."],
-				[["Look round the shop", "Zobacz, co jest w sklepie", func() -> void: town.hud.open("gearshop", "tackle")], ["My fish book: %d of %d" % [kinds().size(), Fish.LIST.size()], "Moja książka ryb: %d z %d" % [kinds().size(), Fish.LIST.size()], book], ["How do I fish?", "Jak się łowi?", func() -> void: town.hud.how("fish", Callable(), true)]])
+			life.today["zenek"] = 1
+			town.hud.ask(["Pan Zenek", "Pan Zenek"], ["They're biting like mad today! Under fourteen you fish beside a grown-up with a fishing card. I've got one, so stay on my jetty.", "Biorą dziś jak szalone! Do czternastego roku życia łowi się przy dorosłym z kartą wędkarską. Ja mam kartę, więc trzymaj się mojego pomostu."],
+				[["Look round the shop", "Zobacz, co jest w sklepie", func() -> void: town.hud.open("gearshop", "tackle")], ["My fish book: %d of %d" % [kinds().size(), Fish.LIST.size()], "Mój atlas ryb: %d z %d" % [kinds().size(), Fish.LIST.size()], book], ["How do I fish?", "Jak się łowi?", func() -> void: town.hud.how("fish", Callable(), true)]])
 		"gienek":
+			life.today["gienek"] = 1
+			if not life.is_open("river"):
+				town.hud.say("Pan Gienek", ["I only come to look at her in winter, the Oder. Nobody fishes from here now: it's too slippery. Pan Zenek cuts holes in the ice, over on the canal.", "Zimą tylko przychodzę popatrzeć na Odrę. Teraz nikt tu nie łowi, bo jest za ślisko. Pan Zenek wierci przeręble na kanale."])
+				return
 			town.hud.say("Pan Gienek", ["The Oder's deep here. Zander at the bottom, if you've a twister. And I once saw a catfish as long as my boat!", "Tu Odra jest głęboka. Przy dnie bierze sandacz, jeśli masz twistera. A raz widziałem suma długiego jak moja łódka!"])
 		"halina":
 			var v := value()
 			if bucket().is_empty():
-				town.hud.ask(["Pani Halina's fish stall", "Stragan rybny pani Haliny"], ["Fresh fish, fresh fish! If you catch any, bring them to me: I pay well.", "Świeże ryby, świeże ryby! Jak coś złowisz, przynieś do mnie. Dobrze płacę."], [["Where can I fish?", "Gdzie można łowić?", func() -> void: life.lead([["The jetty on the Oder", "Pomost nad Odrą"], end()])], ["My fish book", "Moja książka ryb", book]])
+				town.hud.ask(["Pani Halina's fish stall", "Stragan rybny pani Haliny"], ["Fresh fish, fresh fish! If you catch any, bring them to me: I pay well.", "Świeże ryby, świeże ryby! Jak coś złowisz, przynieś do mnie. Dobrze płacę."], [["Where can I fish?", "Gdzie można łowić?", func() -> void:
+					if life.is_open("river"):
+						life.lead([["The jetty on the Oder", "Pomost nad Odrą"], end()])
+					else:
+						town.hud.say("Pani Halina", life.Year.SAYS["river"])], ["My fish book", "Mój atlas ryb", book]])
 				return
 			var d := deal()
 			if (d[0] as Array).is_empty():
-				town.hud.ask(["Pani Halina's fish stall", "Stragan rybny pani Haliny"], ["I've fish up to my ears today! Come back tomorrow, or bring me a kind I haven't got yet.", "Mam dziś ryb po uszy! Przyjdź jutro albo przynieś gatunek, którego jeszcze nie mam."], [["I'll fry them at home", "Usmażę je w domu", func() -> void: life.lead([["Your stove", "Twoja kuchenka"], town.flat.to_global(town.flat.at(0.0, 0.0, town.flat.deep - 1.3))])], ["My fish book", "Moja książka ryb", book]])
+				town.hud.ask(["Pani Halina's fish stall", "Stragan rybny pani Haliny"], ["I've fish up to my ears today! Come back tomorrow, or bring me a kind I haven't got yet.", "Mam dziś ryb po uszy! Przyjdź jutro albo przynieś gatunek, którego jeszcze nie mam."], [["I'll fry them at home", "Usmażę je w domu", func() -> void: life.lead([["Your stove", "Twoja kuchenka"], town.flat.to_global(town.flat.at(0.0, 0.0, town.flat.deep - 1.3))])], ["My fish book", "Mój atlas ryb", book]])
 				return
 			var names := ", ".join((d[0] as Array).map(func(q: Array) -> String: return "%s %d cm" % [Words.pick(Fish.LIST[q[0]]["name"]), int(q[1])]))
 			var some: bool = d[0].size() < bucket().size()
@@ -373,13 +382,13 @@ func talk(who: String) -> void:
 				life.money += int(d[1])
 				Sfx.near("coin")
 				life.save()
-				town.hud.say("Pani Halina", ["What beauties! Different kinds are best, then everybody finds something.", "Ale piękne! Najlepiej różne gatunki, wtedy każdy coś dla siebie znajdzie."], int(d[1]))], ["I'll fry them at home", "Usmażę je w domu", func() -> void: life.lead([["Your stove", "Twoja kuchenka"], town.flat.to_global(town.flat.at(0.0, 0.0, town.flat.deep - 1.3))])], ["My fish book", "Moja książka ryb", book]])
+				town.hud.say("Pani Halina", ["What beauties! Different kinds are best, then everybody finds something.", "Ale piękne! Najlepiej różne gatunki, wtedy każdy coś dla siebie znajdzie."], int(d[1]))], ["I'll fry them at home", "Usmażę je w domu", func() -> void: life.lead([["Your stove", "Twoja kuchenka"], town.flat.to_global(town.flat.at(0.0, 0.0, town.flat.deep - 1.3))])], ["My fish book", "Mój atlas ryb", book]])
 
 
 ## The page with all of them (hud.gd "fishbook")
 func page(hud: CanvasLayer) -> void:
 	var d := kinds()
-	var v: VBoxContainer = hud._sheet(Words.two("Your fish book: %d of %d" % [d.size(), Fish.LIST.size()], "Książka ryb: %d z %d" % [d.size(), Fish.LIST.size()]), 1180)
+	var v: VBoxContainer = hud._sheet(Words.two("Your fish book: %d of %d" % [d.size(), Fish.LIST.size()], "Atlas ryb: %d z %d" % [d.size(), Fish.LIST.size()]), 1180)
 	var g := GridContainer.new()
 	g.columns = 5
 	g.add_theme_constant_override("h_separation", 12)

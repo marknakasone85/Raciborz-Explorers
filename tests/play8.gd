@@ -118,7 +118,7 @@ func dough() -> void:
 		idle.step(1.0 / 60.0)
 	ok(idle.over and idle.now == 0, "whoever does nothing loses")
 	await shut_(idle)
-	ok(int(l.stars.get("roza", 0)) == 3 and town.makers.plates() == 0, "three stars (%d plates)" % town.makers.plates())
+	ok(int(l.stars.get("roza", 0)) == 3 and town.makers.plates() == 4, "three stars, and four plates a day, no more (%d)" % town.makers.plates())
 
 
 func catch_() -> void:

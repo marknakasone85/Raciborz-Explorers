@@ -144,13 +144,16 @@ func _cart(k: Kit) -> void:
 func show_beds() -> void:
 	if town.map != "centre":
 		return
-	if not growing():                                                    # dug over for the winter
+	if not growing() and not town.life.guest():                          # dug over for the winter
 		for i in N:
 			if bed(i)[0] != "":
+				if ripe(i):                                              # (nothing's lost if you forget it)
+					crops()[bed(i)[0]] = int(crops().get(bed(i)[0], 0)) + 1
+					get_tree().create_timer(6.0).timeout.connect(town.hud.tell.bind("Pan Antoni picked what was ripe on your plot. It's waiting for Pani Bronia at the yard market.", "Pan Antoni zebrał z twojej działki to, co było dojrzałe. Pani Bronia z targu w podwórku chętnie to kupi."))
 				_all()["beds"][i] = ["", 0, 0]
 	for i in N:
 		var b := bed(i)
-		var key := "" if b[0] == "" else "%s%d%s" % [b[0], mini(4, int(4.0 * float(b[1]) / float(Data.LIST[b[0]]["days"]))), int(b[2]) == town.life.day]
+		var key := "" if b[0] == "" else "%s%d%s" % [b[0], mini(4, int(4.0 * float(b[1]) / float(Data.LIST[b[0]]["days"]))), int(b[2]) == town.life.stamp()]
 		if _plants[i][1] == key:
 			continue
 		if _plants[i][0] and is_instance_valid(_plants[i][0]):
@@ -162,7 +165,7 @@ func show_beds() -> void:
 		add_child(n)
 		n.global_position = _y(bed_at(i)) + Vector3.UP * 0.20
 		var k := Kit.new()
-		if int(b[2]) == town.life.day:                                     # wet earth is darker
+		if int(b[2]) == town.life.stamp():                                     # wet earth is darker
 			k.box(Vector3(0, -0.012, 0), Vector3(1.22, 0.016, 1.52), Color(0.15, 0.10, 0.07), Kit.GLAZE, 0.004)
 		plant(k, b[0], clampf(float(b[1]) / float(Data.LIST[b[0]]["days"]), 0.0, 1.0))
 		k.put(n)
@@ -234,7 +237,7 @@ func offer(p: Vector3) -> Array:
 	var n: Array = Data.LIST[b[0]]["name"]
 	if ripe(best):
 		return ["garden:pick%d" % best, "Pick them: %s" % (n[0] as String).to_lower(), "Zbierz: %s" % (n[1] as String).to_lower()]
-	if int(b[2]) == town.life.day:
+	if int(b[2]) == town.life.stamp():
 		return []
 	return ["garden:water%d" % best, "Water them: %s" % (n[0] as String).to_lower(), "Podlej: %s" % (n[1] as String).to_lower()]
 
@@ -260,13 +263,13 @@ func use(what: String) -> void:
 			return
 		_all()["can"] = int(_all()["can"]) - 1
 		b[1] = int(b[1]) + 1
-		b[2] = life.day
+		b[2] = life.stamp()
 		life.save()
 		_work("Give it", 0.9)
 		Sfx.near("splash", -14.0)
 		show_beds()
 		var left := int(Data.LIST[b[0]]["days"]) - int(b[1])
-		town.hud.tell("Ripe tomorrow... no, look: ripe now!" if left <= 0 else "They'll want water on %d more days." % left, "Już dojrzałe, można zbierać!" if left <= 0 else ("Jeszcze jedno podlewanie, innego dnia." if left == 1 else "Trzeba je podlać jeszcze %d razy, za każdym razem innego dnia." % left))
+		town.hud.tell("Ripe already: you can pick them!" if left <= 0 else ("They'll want water on one more day." if left == 1 else "They'll want water on %d more days." % left), "Już dojrzałe, można zbierać!" if left <= 0 else ("Jeszcze jedno podlewanie, innego dnia." if left == 1 else "Trzeba je podlać jeszcze %d razy, za każdym razem innego dnia." % left))
 	elif what.begins_with("pick"):
 		crops()[b[0]] = int(crops().get(b[0], 0)) + 1
 		var n: Dictionary = Data.LIST[b[0]]
@@ -342,6 +345,7 @@ func talk(who: String) -> void:
 	var life: Node = town.life
 	if who == "antoni":
 		if not growing():
+			life.today["antoni"] = 1
 			town.hud.say("Pan Antoni", ["Everything's asleep under the snow. Come in March, and your plot will be waiting for you.", "Wszystko śpi. Przyjdź w marcu, działka będzie na ciebie czekać."])
 		else:
 			town.hud.how("garden", func() -> void: town.hud.say("Pan Antoni", ["This plot beside mine is yours! Go to an empty bed and press F: I've got seeds for everything. And don't forget the water.", "Działka obok mojej jest twoja! Podejdź do pustej grządki i naciśnij F: mam nasiona na wszystko. I nie zapomnij o wodzie."]))

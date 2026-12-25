@@ -1,7 +1,7 @@
 extends "res://scripts/puzzle.gd"
 ## Laying out a track for the horse (asked: "you're designing a track"), seen from above: choose a thing on the left, click a square; the numbers say in which order you'll ride. Click it again to turn it, the right button takes it away. Then: ride!
 
-const THINGS := {"barrel": ["Barrel: ride right round it", "Beczka: objedź ją dookoła"], "poles": ["Two poles: ride between them", "Dwa słupki: przejedź między nimi"], "jump": ["A low fence: jump!", "Niska przeszkoda: skacz!"], "bales": ["Hay bales: jump high!", "Bele słomy: skacz wysoko!"], "water": ["Water: jump across", "Rów z wodą: przeskocz"]}
+const THINGS := {"barrel": ["Barrel: ride right round it", "Beczka: objedź ją dookoła"], "poles": ["Two poles: ride between them", "Dwa słupki: przejedź między nimi"], "jump": ["A low fence: jump!", "Niska przeszkoda: skacz!"], "bales": ["Straw bales: jump high!", "Bele słomy: skacz wysoko!"], "water": ["Water: jump across", "Rów z wodą: przeskocz"]}
 const JUMPS := ["jump", "bales", "water"]
 const COLS := 9
 const ROWS := 6

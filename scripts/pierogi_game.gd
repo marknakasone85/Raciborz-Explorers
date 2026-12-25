@@ -157,7 +157,7 @@ func tip() -> void:
 			click(p, false)
 	else:
 		clock = maxf(0.0, clock - 6.0)
-		task = ["Pani Róża stops for a sip of tea. Hurry!", "Pani Róża robi łyk herbaty. Teraz szybko!"]
+		task = ["Pani Róża stops for a sip of tea. Hurry!", "Pani Róża popija herbatę. Teraz szybko!"]
 
 
 func hers() -> float:                                                  # how many she's closed
@@ -175,7 +175,9 @@ func step(dt: float) -> void:
 			now += 1
 			if now >= need:
 				var f: Array = FILL[level - 1]
-				win(["%d pierogi, and not one leaks!" % need, "Pierogi zlepione: %d. Żaden nie przecieka!" % need], ["Pani Róża bows to you. You take a plate of them home: with %s. In the pot they sink at first, and float up when they're done." % f[1], "Pani Róża kłania ci się w pas. Dostajesz talerz na wynos: pierogi %s. We wrzątku najpierw toną, a gdy są gotowe, wypływają." % f[2]])
+				var plate: bool = town.makers.plates_made(1) > 0                 # (Pan Alojzy swaps for it; four a day)
+				win(["%d pierogi, and not one leaks!" % need, "Pierogi zlepione: %d. Żaden nie przecieka!" % need], ["Pani Róża bows to you. " + ("You take a plate of them home: with %s." if plate else "You've four plates at home from today already, so these are for the neighbours: with %s.") % f[1] + " In the pot they sink at first, and float up when they're done.",
+					"Pani Róża kłania ci się w pas. " + ("Dostajesz talerz na wynos: pierogi %s." if plate else "Cztery talerze na dziś już masz, więc te zjedzą sąsiedzi: pierogi %s.") % f[2] + " We wrzątku najpierw toną, a gdy są gotowe, wypływają."])
 				return
 			_new()
 	elif miss > 0.0:

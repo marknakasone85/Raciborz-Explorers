@@ -77,7 +77,7 @@ func _judge() -> void:
 
 
 func tip() -> void:
-	task = ["The jam goes on running for a moment, so let go just before the line.", "Puść klawisz tuż przed kreską, a będzie w sam raz."]
+	task = ["Watch the green stripe: let go as soon as the jam is in it.", "Patrz na zielony pasek: puść, gdy tylko nadzienie do niego dojdzie."]
 
 
 func paint(r: Rect2) -> void:

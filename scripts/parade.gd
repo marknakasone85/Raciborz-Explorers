@@ -358,11 +358,22 @@ func _process(dt: float) -> void:
 				town.feasts.step_done()
 
 
+## What you've done so far (larder.gd shows it too)
+static func tally(town: Node3D) -> Array:
+	var life: Node = town.life
+	var stars: int = life.stars.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
+	var d: Variant = life.told.get("feasts")
+	var parade: int = int(town.feasts.step().get("scene", "") == "parade" and not (d is Dictionary and d.has("parade")))
+	var helped: int = (d.size() if d is Dictionary else 0) + parade
+	return [["Feasts you helped with: %d of %d" % [helped, 19], "Święta z twoją pomocą: %d z %d" % [helped, 19]], ["On your shelves: %d of %d" % [life.home.size(), life.Foods.LIST.size()], "Na twoich półkach: %d z %d" % [life.home.size(), life.Foods.LIST.size()]],
+		["Stars from your friends: %d" % stars, "Gwiazdki od przyjaciół: %d" % stars], ["Places you know: %d" % life.been.size(), "Znane miejsca: %d" % life.been.size()], ["Animals in your book: %d     Kinds of fish: %d" % [life.seen.size(), town.fishing.kinds().size()], "Zwierzęta w atlasie: %d     Gatunki ryb: %d" % [life.seen.size(), town.fishing.kinds().size()]],
+		["Animals brought to safety: %d" % (int(life.told.get("rescued", 0)) + town.critters.saved_cats()), "Uratowane zwierzęta: %d" % (int(life.told.get("rescued", 0)) + town.critters.saved_cats())], ["People who are on their feet again: %d" % town.wanderers.helped(), "Ludzie, którzy stanęli na nogi: %d" % town.wanderers.helped()]]
+
+
 ## What your year was
 func _book() -> void:
 	over = true
 	var life: Node = town.life
-	var stars: int = life.stars.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
 	var v := UI.column(12)
 	var c := CenterContainer.new()
 	c.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -373,10 +384,7 @@ func _book() -> void:
 	c.add_child(p)
 	p.add_child(v)
 	v.add_child(UI.text(Words.two("Your year in Racibórz", "Twój rok w Raciborzu"), 44, UI.RED))
-	var d: Variant = life.told.get("feasts")
-	for q: Array in [["Feasts you helped with: %d of %d" % [(d.size() if d is Dictionary else 0) + 1, 19], "Święta z twoją pomocą: %d z %d" % [(d.size() if d is Dictionary else 0) + 1, 19]], ["On your shelves: %d of %d" % [life.home.size(), life.Foods.LIST.size()], "Na twoich półkach: %d z %d" % [life.home.size(), life.Foods.LIST.size()]],
-		["Stars from your friends: %d" % stars, "Gwiazdki od przyjaciół: %d" % stars], ["Places you know: %d" % life.been.size(), "Znane miejsca: %d" % life.been.size()], ["Animals in your book: %d     Kinds of fish: %d" % [life.seen.size(), town.fishing.kinds().size()], "Zwierzęta w książce: %d     Gatunki ryb: %d" % [life.seen.size(), town.fishing.kinds().size()]],
-		["Animals brought to safety: %d" % (int(life.told.get("rescued", 0)) + town.critters.saved_cats()), "Uratowane zwierzęta: %d" % (int(life.told.get("rescued", 0)) + town.critters.saved_cats())], ["People who are on their feet again: %d" % town.wanderers.helped(), "Ludzie, którzy stanęli na nogi: %d" % town.wanderers.helped()]]:
+	for q: Array in tally(town):
 		v.add_child(UI.text(Words.pick(q), 27, UI.INK))
 	v.add_child(UI.text(Words.two("Thank you for playing. And now: a new year!", "Dziękujemy za wspólny rok. A teraz: nowy!"), 24, UI.SKY))
 	var b := UI.button(Words.two("On we go!", "Gramy dalej!"), func() -> void:

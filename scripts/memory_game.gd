@@ -12,12 +12,15 @@ var lit := -1
 var lit_t := 0.0
 var shaky := 0.0
 var lives := 3
+var _hit := -1                            # the last one you got right, and when
+var _hit_t := 0.0
 var _ear: AudioStreamPlayer
 var _notes := {}
 
 
 func fresh() -> void:
 	id = "ex:memory"
+	free_tips = true
 	task = [["", ""], ["Watch, listen, then click the owls in the same order.", "Patrz i słuchaj, a potem klikaj sowy w tej samej kolejności."], ["The same, but longer: up to six.", "Tak samo, ale dłużej: aż do sześciu."], ["Now repeat it BACKWARDS: the last one first!", "Teraz powtórz OD KOŃCA: najpierw ostatnia!"]][level]
 	row = []
 	lives = 3
@@ -70,7 +73,11 @@ func wanted() -> int:
 func press(i: int) -> void:
 	if say_i >= 0:
 		return
+	if i == _hit and t - _hit_t < 0.35 and i != wanted():          # (a double click: the same owl never comes twice running)
+		return
 	if i == wanted():
+		_hit = i
+		_hit_t = t
 		_light(i, 0.3)
 		mine += 1
 		if mine >= row.size():

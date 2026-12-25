@@ -175,6 +175,7 @@ func flood() -> void:
 
 
 func birds() -> void:
+	var where := {}                                                 # which button is right: not always the same one
 	for lv: int in [1, 2, 3]:
 		var g: Control = await puzzle("birds", lv)
 		var t := 0.0
@@ -182,10 +183,12 @@ func birds() -> void:
 			await get_tree().process_frame
 			t += 1.0 / 60.0
 			if g.phase == "ask":
+				where[g.answers.find(g.number)] = true
 				await key((KEY_1 + g.answers.find(g.number)) as Key)
 		ok(g.over and g.right == 4 and int(l.stars.get("kasia", 0)) == lv, "birds %d: all right" % lv)
 		await press("Bye")
 		await shut()
+	ok(where.size() > 1, "the right button moves about: %s" % str(where.keys()))
 
 
 ## The dam: by bus, everybody, the bridge, the animals
@@ -357,7 +360,10 @@ func party() -> void:
 		await key(KEY_F)
 		ok(h.page == "play", "cards")
 		await cards(h._page)
-		await press("Bye")
+		if lv == 1:                                                 # (closed with Esc: the evening ends just the same)
+			await key(KEY_ESCAPE)
+		else:
+			await press("Bye")
 		await wait(0.3)
 		ok(int(l.stars.get("party", 0)) == lv and P.plan().is_empty() and not P.evening, "dinner %d is over, %d stars, %d zł" % [lv, int(l.stars.get("party", 0)), l.money])
 		for f: String in D.DISHES[lv - 1]["foods"]:
@@ -412,7 +418,10 @@ func seats(g: Control) -> void:
 		await tap(g, g._chair(i))
 	await until_over(g)
 	ok(g.over, "everybody's in their place")
-	await press("Bye")
+	if g.level == 3:
+		await key(KEY_ESCAPE)
+	else:
+		await press("Bye")
 	ok(h.page == "card", "and the first story begins")
 
 

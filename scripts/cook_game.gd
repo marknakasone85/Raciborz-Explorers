@@ -68,6 +68,9 @@ func _sheet_done() -> void:
 func again() -> void:
 	if stage == 0:
 		have = have.map(func(_q: int) -> int: return 0)
+	elif stage < 3:                            # (this step from the beginning: what's measured stays measured)
+		stage -= 1
+		_next_stage()
 
 
 func tip() -> void:

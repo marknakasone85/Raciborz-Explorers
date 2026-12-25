@@ -121,7 +121,7 @@ func _input(e: InputEvent) -> void:
 func strike() -> void:
 	if under > 0.0:
 		stage = "reel"
-		strain = 0.35
+		strain = 0.1
 		slack = 0.0
 		way = 1.0
 		pulls = false
@@ -178,7 +178,7 @@ func _landed() -> void:
 	Sfx.near("clap")
 	var q: Dictionary = Fish.LIST[catch_[0]]
 	var new_: bool = town.fishing.caught(catch_[0], catch_[1])
-	task = [("New in your fish book! " if new_ else "") + "%s, %d cm. Keep it, or let it go?" % [q["name"][0], catch_[1]], ("Nowa ryba w twojej książce! " if new_ else "") + "%s, %d cm. Zabierasz czy wypuszczasz?" % [q["name"][1], catch_[1]]]
+	task = [("New in your fish book! " if new_ else "") + "%s, %d cm. Keep it, or let it go?" % [q["name"][0], catch_[1]], ("Nowa ryba w twoim atlasie! " if new_ else "") + "%s, %d cm. Zabierasz czy wypuszczasz?" % [q["name"][1], catch_[1]]]
 	said = q["say"]
 	_one_more()
 
@@ -191,7 +191,7 @@ func keep(yes: bool) -> void:
 	var q: Dictionary = Fish.LIST[catch_[0]]
 	stage = "choose"
 	if yes and not Fish.ok(catch_[0], catch_[1]):
-		task = ["This one's protected. Back it goes, carefully!", "Ta ryba jest pod opieką. Wypuszczamy ją ostrożnie!"] if q.get("safe", false) else ["Too short: it has to be %d cm. It goes back to grow!" % q["min"], "Za krótka: musi mieć %d cm. Wraca do wody, niech rośnie!" % q["min"]]
+		task = ["This one's protected. Back it goes, carefully!", "Ta ryba jest pod ochroną. Wypuszczamy ją ostrożnie!"] if q.get("safe", false) else ["Too short: it has to be %d cm. It goes back to grow!" % q["min"], "Za krótka: musi mieć %d cm. Wraca do wody, niech rośnie!" % q["min"]]
 		Sfx.near("splash")
 	elif yes and not town.fishing.keep(catch_[0], catch_[1]):
 		task = ["Your bucket's full! Five fish are enough for a day. This one swims on.", "Wiaderko jest pełne! Pięć ryb na dzień wystarczy. Ta płynie dalej."]
@@ -299,7 +299,7 @@ func _reel(dt: float) -> void:
 		_pull_t = rng.randf_range(0.7, 1.3) if pulls else rng.randf_range(1.0, 2.0)
 	var on := _held()
 	if on:
-		strain += dt * (0.24 + (1.35 * force + 0.25 if pulls else 0.0))
+		strain += dt * (0.24 + (0.8 * force + 0.15 if pulls else 0.0))
 		f[1] = f[1].move_toward(_end(), dt * (95.0 if not pulls else 18.0) * (1.25 - 0.5 * force))
 	else:
 		strain -= dt * 0.85
@@ -440,7 +440,7 @@ func paint(r: Rect2) -> void:
 		draw_style_box(UI.style(Color.WHITE, 12, 0.0, UI.INK, 3), b.grow(4))
 		draw_style_box(UI.style(UI.GREEN if strain < 0.6 else (UI.GOLD if strain < 0.82 else UI.RED), 10, 0.0), Rect2(b.position, Vector2(maxf(12.0, b.size.x * minf(1.0, strain)), b.size.y)))
 		label(b.get_center(), Words.two("The line", "Żyłka"), 19, UI.INK)
-		if pulls:
+		if pulls or _pull_t < 0.3:                                    # (a moment before it does: time enough to let go)
 			label(a + shoal[who][1] + Vector2(0, -46), Words.two("It's pulling!", "Ciągnie!"), 30, Color.WHITE, 260)
 	elif stage == "net":
 		var c := a + Vector2(wide * 0.5, TOP + 130)

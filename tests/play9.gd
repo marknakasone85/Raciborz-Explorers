@@ -78,6 +78,21 @@ func notes() -> void:
 
 
 func words() -> void:
+	for many: int in [6, 3]:                                       # six tips: the star waits; three are all right
+		var g: Control = await open_game("letters", 1)
+		var n := 0
+		var guard := 0
+		while not g.over and guard < 900:
+			guard += 1
+			if g.shown < 0:
+				if n < many:
+					n += 1
+					g._tip()
+				else:
+					g.choose(g.picks.find(g.word().substr(g.list[g.at_][2], g.list[g.at_][3])))
+			g.step(0.2)
+		ok(g.over and int(l.stars.get("alicja", 0)) == int(many == 3), "%d tips: %d stars" % [many, int(l.stars.get("alicja", 0))])
+		await shut_(g)
 	for lv: int in [1, 2, 3]:
 		for n in 12:
 			var g: Control = await open_game("letters", lv)
@@ -299,3 +314,40 @@ func aloft() -> void:
 	g.set_process(true)
 	await wait(1.0)
 	ok(h.page == "" and not w.frozen and w.cam.current, "landed by itself")
+
+
+## Pictures of the pages where the words matter (a window: tests/game.pl 60 --path . --resolution 1600x900 --position 3200,2200 -- --test=play9 --part=looks) -> shots/look_w_*.jpg
+func looks() -> void:
+	for q: Array in [["order", 2], ["stars", 2], ["cards", 2], ["fish", 1], ["flood", 3], ["pierogi", 1], ["letters", 1]]:
+		var g: Control = await open_game(q[0], q[1])
+		match q[0]:
+			"order": g.answer(0)
+			"stars":
+				while g.which != "swan":
+					g._new("swan")
+				for i in 3:
+					g.click(g.stars[g.path[g.at_]][0], false)
+			"cards":
+				g.pile.append([1, 0])
+				g.take = 2
+			"pierogi":
+				g.stage = 1
+				g.now = g.need - 1
+				g._shut_t = 0.1
+				g.step(0.2)
+			"letters":
+				for i in 4:
+					g._tip()
+					g.step(2.0)
+				g._tip()
+		if q[0] != "pierogi":
+			g.set_process(true)
+		await wait(0.5)
+		get_viewport().get_texture().get_image().save_jpg("res://shots/look_w_%s.jpg" % q[0], 0.85)
+		await shut_(g)
+	for id: String in ["cook", "egg", "makao2"]:
+		h.how(id, Callable(), true)
+		await wait(0.6)
+		get_viewport().get_texture().get_image().save_jpg("res://shots/look_w_how_%s.jpg" % id, 0.85)
+		h.close()
+	ok(true, "pictures in shots/")

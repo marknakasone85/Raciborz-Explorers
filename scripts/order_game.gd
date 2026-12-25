@@ -3,9 +3,9 @@ extends "res://scripts/puzzle.gd"
 ## and how do you pay it with a tip?
 
 const TALK := [
-	[["Good evening! A table for how many?", "Dobry wieczór! Stolik dla ilu osób?"], [["Good evening! For three, please.", "Dobry wieczór! Poproszę dla trzech."], ["Three!", "Trzy!"], ["What's it to you?", "A co to panią obchodzi?"]]],
+	[["Good evening! A table for how many?", "Dobry wieczór! Stolik na ile osób?"], [["Good evening! For three, please.", "Dobry wieczór! Poproszę na trzy osoby."], ["Three!", "Trzy!"], ["What's it to you?", "A co to panią obchodzi?"]]],
 	[["Here's the menu. What would you like to drink?", "Proszę, oto karta. Co podać do picia?"], [["Kompot, please.", "Poproszę kompot."], ["Bring me kompot, and quickly.", "Przynieś kompot, tylko szybko."], ["I want to drink.", "Chcę pić."]]],
-	[["Have you chosen?", "Czy mogę już przyjąć zamówienie?"], [["Not yet. May we have another minute, please?", "Jeszcze nie. Czy możemy prosić o chwilę?"], ["Go away.", "Proszę odejść."], ["Dunno.", "Nie wiem."]]],
+	[["Have you chosen?", "Czy mogę już przyjąć zamówienie?"], [["Not yet. May we have another minute, please?", "Jeszcze nie. Czy możemy prosić o chwilę?"], ["Go away.", "Niech pani idzie."], ["Dunno.", "Nie wiem."]]],
 	[["Dumplings with meat or with cabbage?", "Pierogi z mięsem czy z kapustą?"], [["With cabbage, please.", "Z kapustą, poproszę."], ["All the same to me.", "Wszystko mi jedno."], ["Cabbage. Now!", "Kapusta. Już!"]]],
 	[["Is everything all right?", "Czy wszystko smakuje?"], [["Yes, thank you, it's delicious!", "Tak, dziękuję, pyszne!"], ["Mhm.", "Mhm."], ["I've eaten better.", "Jadło się lepsze."]]],
 	[["Oh dear, I've brought you the wrong soup!", "Ojej, to nie ta zupa!"], [["No harm done, it can happen to anybody.", "Nic nie szkodzi, każdemu może się zdarzyć."], ["How can anyone be so silly?", "Jak można się tak pomylić?"], ["I won't pay for that!", "Nie zapłacę za to!"]]],
@@ -31,6 +31,7 @@ var paid := 0
 
 func fresh() -> void:
 	id = "dorota"
+	free_tips = true
 	round_ = 0
 	right = 0
 	said = range(TALK.size())
@@ -47,7 +48,7 @@ func _next() -> void:
 	match level:
 		1:
 			var q: Array = TALK[said[round_]]
-			task = ["What do you answer? Choose the politest!", "Co odpowiesz? Wybierz najgrzeczniej!"]
+			task = ["What do you answer? Choose the politest!", "Co odpowiesz? Wybierz najgrzeczniejszą odpowiedź!"]
 			ways = [[q[1][0], true], [q[1][1], false], [q[1][2], false]]
 			mix(ways)
 			Sfx.read(Words.pick(q[0]))
@@ -197,6 +198,7 @@ func paint(r: Rect2) -> void:
 					draw_circle(c, 19, UI.GREEN if by > 0 else UI.RED)
 					label(c, "+" if by > 0 else "–", 26, Color.WHITE, 40)
 				label(a + (_more(i, 1) + _more(i, -1)) * 0.5, str(order[i]), 28, UI.INK, 60)
+			label(a + Vector2(wide * 0.5, 492), Words.two("%s You have %d zł." % [wish[0], budget], "%s Masz %d zł." % [wish[1], budget]), 21, UI.SKY, wide - 100)          # (always there, whatever she says at the top)
 			label(a + Vector2(160, high - 54), Words.two("Together: %d zł" % cost(), "Razem: %d zł" % cost()), 27, UI.GREEN if cost() <= budget else UI.RED, 260)
 			var q := _spot(0)
 			q.position += a

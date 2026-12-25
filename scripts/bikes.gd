@@ -152,6 +152,16 @@ func stands() -> Array:
 	return RACKS[town.map].map(func(r: Array) -> Array: return [r[0], Vector3(r[1], town.floor_at(r[1], r[2]), r[2]) + Vector3(0, 0, -0.4).rotated(Vector3.UP, r[3])])
 
 
+## The nearest rack
+func rack(p: Vector3) -> Vector3:
+	var best := Vector3.INF
+	for r: Array in RACKS[town.map]:
+		var q := Vector3(r[1], p.y, r[2])
+		if best == Vector3.INF or q.distance_to(p) < best.distance_to(p):
+			best = q
+	return best
+
+
 ## [what, English, Polish] for the button, or []
 func offer(p: Vector3) -> Array:
 	if left and left.global_position.distance_to(p) < 2.4:

@@ -18,6 +18,8 @@ var task: Array = ["", ""]                # what to do, [en, pl]
 var t := 0.0
 var rng := RandomNumberGenerator.new()
 var tips := 0
+const TIPS := 3                            # so many are free; after that the star waits (a game that's solved by tips alone isn't won)
+var free_tips := false                    # this game's tips only say how, they never do it: they don't count
 var _page: Control
 var _buttons: HBoxContainer
 
@@ -30,7 +32,7 @@ func _ready() -> void:
 		rng.seed = int(Settings.arg("seed"))
 	_buttons = UI.row(14)
 	add_child(_buttons)
-	for q: Array in [["Again", "Begin again", "Od nowa", again, UI.SKY], ["Tip", "A tip", "Podpowiedź", _tip, UI.GOLD], ["Leave", "Leave", "Wyjdź", func() -> void: hud.close(), UI.RED]]:
+	for q: Array in [["Again", "Begin again", "Od nowa", _again, UI.SKY], ["Tip", "A tip", "Podpowiedź", _tip, UI.GOLD], ["Leave", "Leave", "Wyjdź", func() -> void: hud.close(), UI.RED]]:
 		var b := UI.button(Words.two(q[1], q[2]), q[3], q[4], 24, 60)
 		b.name = q[0]
 		_buttons.add_child(b)
@@ -56,6 +58,12 @@ func again() -> void:
 	fresh()
 
 
+func _again() -> void:
+	tips = 0
+	_tip_left()
+	again()
+
+
 func tip() -> void:
 	pass
 
@@ -63,7 +71,19 @@ func tip() -> void:
 func _tip() -> void:
 	if not over:
 		tips += 1
+		_tip_left()
 		tip()
+
+
+## Is there a star to lose? (a feast, a dinner and a match with a friend go on whatever happens)
+func _counts() -> bool:
+	return not free_tips and id != "" and not has_meta("feast") and not id.begins_with("feast:")
+
+
+## The button says when the next tip would cost the star
+func _tip_left() -> void:
+	var b: Button = _buttons.get_node("Tip")
+	b.text = Words.two("A tip", "Podpowiedź") if not _counts() or tips < TIPS else (Words.two("A tip (then no star)", "Podpowiedź (już bez gwiazdki)") if tips == TIPS else Words.two("A tip (no star)", "Podpowiedź (bez gwiazdki)"))
 
 
 func paint(_r: Rect2) -> void:
@@ -131,7 +151,12 @@ func _sheet(title: Array, line: Array, good: bool) -> void:
 	over = true
 	var life: Node = town.life
 	var got := 0
-	if has_meta("feast"):                                             # (played for a feast: feasts.gd says what it's worth)
+	var helped := good and _counts() and tips > TIPS                  # (too much of it was the tips' work: a little money, and the star another time)
+	if helped:
+		var whose: String = {"ex": "iga", "mus": "klara", "street": "", "jerzy_sky": "sky"}.get(id.get_slice(":", 0), id)
+		if whose != "":
+			got = life.won(whose, int(life.stars.get(whose, 0)), 3)
+	elif has_meta("feast"):                                             # (played for a feast: feasts.gd says what it's worth)
 		if good:
 			town.feasts.game_won()
 	elif id.begins_with("ex:"):
@@ -164,13 +189,16 @@ func _sheet(title: Array, line: Array, good: bool) -> void:
 	v.add_child(UI.text(Words.pick(title), 40, UI.GREEN if good else UI.SKY))
 	v.add_child(UI.text(Words.pick(line), 25, UI.INK, 720))
 	v.add_child(UI.text(Words.other(line), 16, Color(UI.INK, 0.5), 720))
+	if helped:
+		v.add_child(UI.text(Words.two("There were a lot of tips this time, so the star waits for you. Three are always all right. Once more?", "Tym razem było dużo podpowiedzi, więc gwiazdka jeszcze poczeka. Trzy zawsze wolno wziąć. Jeszcze raz?") if not id.begins_with("street:") else Words.two("There were a lot of tips this time, so the heart waits for you. Three are always all right. Once more?", "Tym razem było dużo podpowiedzi, więc serduszko jeszcze poczeka. Trzy zawsze wolno wziąć. Jeszcze raz?"), 23, UI.SKY, 720))
 	if got > 0:
 		v.add_child(UI.text("+ %d zł" % got, 32, UI.GREEN))
 	var r := UI.row(14)
 	v.add_child(r)
-	var more := level < 3 and good
+	var more := level < 3 and good and not helped
 	var b := UI.button(Words.two("Harder!", "Trudniejsze!") if more else Words.two("Once more", "Jeszcze raz"), _go_on.bind(level + int(more)), UI.SKY, 28, 68)
 	b.name = "More"
+	b.visible = not (good and (has_meta("feast") or id.begins_with("feast:")))          # (a feast has one of each: nothing harder comes after it)
 	r.add_child(UI.stretch(b))
 	var bye := UI.button(Words.two("All right!", "Dobrze!"), func() -> void: hud.close(), UI.GREEN, 28, 68)
 	bye.name = "Bye"
@@ -182,6 +210,7 @@ func _go_on(lv: int) -> void:
 	level = lv
 	over = false
 	tips = 0
+	_tip_left()
 	if _page:
 		_page.queue_free()
 		_page = null

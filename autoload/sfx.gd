@@ -211,6 +211,18 @@ func quiet() -> void:
 
 # ------------------------------------------------------------------ reading out loud (asked: for children who can't read yet), with the computer's own voice for the language
 var _voice := {}
+## 1 złoty, 3 złote, 5 złotych
+func _money(text: String, l: String) -> String:
+	var out := text
+	var all := RegEx.create_from_string("(\\d+) zł(?![a-ząćęłńóśźż])").search_all(text)
+	all.reverse()                                                        # (from the end, so that the places stay right)
+	for m in all:
+		var n := int(m.get_string(1))
+		var w := "zloty" if l != "pl" else ("złoty" if n == 1 else ("złote" if n % 10 in [2, 3, 4] and not n % 100 in [12, 13, 14] else "złotych"))
+		out = out.substr(0, m.get_start()) + "%d %s" % [n, w] + out.substr(m.get_end())
+	return out
+
+
 func read(text: String) -> void:
 	if not on or not bool(Profile.data["read"]) or not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		return
@@ -220,7 +232,7 @@ func read(text: String) -> void:
 		_voice[l] = v[0] if v.size() > 0 else ""
 	if _voice[l] == "":                                   # (no voice for that language on this computer: better silent than Polish read by an English voice)
 		return
-	DisplayServer.tts_speak(text.replace(" zł", " złotych" if l == "pl" else " zloty").replace("×", ""), _voice[l], int(90.0 * float(Profile.data["voices"])), 1.0, 0.92, 0, true)
+	DisplayServer.tts_speak(_money(text, l).replace("×", ""), _voice[l], int(90.0 * float(Profile.data["voices"])), 1.0, 0.92, 0, true)
 
 
 ## A word in both languages (asked: "both languages out loud"): Polish first, then English, or the other way round when you play in English. [English, Polish]

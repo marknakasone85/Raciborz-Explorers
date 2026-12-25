@@ -28,13 +28,13 @@ const LIST := [
 	["centre", ["St Nicholas's church", "Kościół św. Mikołaja"], -664.0, -618.0, -43.0, ["Red brick and one tall tower, from 1902, in Stara Wieś.", "Czerwona cegła i jedna wysoka wieża, z 1902 roku. Stara Wieś."]],
 	["centre", ["St John the Baptist's church", "Kościół św. Jana Chrzciciela"], 296.0, -616.0, -41.0, ["The big church over the river, in Ostróg, from the 1860s.", "Duży kościół za rzeką, na Ostrogu, z lat sześćdziesiątych XIX wieku."]],
 	["centre", ["The Sacred Heart church", "Kościół Najświętszego Serca"], -826.0, 994.0, -122.0, ["A round church with a dome, from 1935.", "Okrągły kościół z kopułą, z 1935 roku."]],
-	["east", ["The bridge over the Ulga canal", "Most nad Kanałem Ulga"], -545.0, -1265.0, 99.0, ["The canal leads the Oder's floods round the town.", "Kanał odprowadza powodziową wodę z Odry obok miasta."]],
+	["east", ["The bridge over the Ulga canal", "Most nad Kanałem Ulga"], -545.0, -1265.0, 99.0, ["The canal leads the Oder's floods round the town.", "Kanał prowadzi wodę powodziową bokiem, żeby omijała miasto."]],
 	["east", ["Obora", "Obora"], -155.5, -1141.0, 120.0, ["The forest quarter: this way to the arboretum.", "Leśna dzielnica. Tędy idzie się do arboretum."]],
 	["east", ["The canal allotments", "Działki nad kanałem"], -500.0, 280.0, -135.0, ["Little huts, beans and flowers.", "Altanki, fasola i kwiaty."]],
 	["east", ["The gravel lakes", "Zalane żwirownie"], -560.0, 560.0, 100.0, ["Lakes where people used to dig gravel.", "Jeziorka w miejscu, gdzie kiedyś kopano żwir."]],
 	["east", ["The church in Brzezie", "Kościół w Brzeziu"], 388.0, 778.0, 153.0, ["The brick church on the hill, with the village round it.", "Ceglany kościół na wzgórzu, a wokół niego domy."]],
 	["east", ["The Widok hill", "Wzgórze Widok"], 1752.0, 1664.0, -58.0, ["Widok means view. Climb up, and you'll see why.", "Stąd widać całe miasto."]],
-	["east", ["The ranch", "Rancho"], 1893.0, 74.5, 0.0, ["A sand arena, barrels and a horse called Kasztan. Lay out your own track!", "Ujeżdżalnia, beczki i koń Kasztan. Ułóż tu własny tor!"]],
+	["east", ["The ranch", "Ranczo"], 1893.0, 74.5, 0.0, ["A sand arena, barrels and a horse called Kasztan. Lay out your own track!", "Ujeżdżalnia, beczki i koń Kasztan. Ułóż tu własny tor!"]],
 	["east", ["The village shop by the canal", "Sklep nad Kanałem Ulga"], -377.5, -1201.0, 90.0, ["Fishing rods, worms and good advice. The jetty is just below.", "Wędki, robaki i dobre rady. Pomost jest tuż obok."]],
 	["east", ["The bison farm", "Zagroda żubrów"], 1889.0, 83.5, -90.0, ["Real bison, in the woods of Brzezie. Don't feed them!", "Prawdziwe żubry w lesie w Brzeziu. Nie karm ich!"]],
 	["east", ["The great dam", "Wielka zapora"], -1092.0, 1603.0, -80.0, ["The Racibórz Dolny reservoir. In September 2024 it held back the great flood on the Oder.", "Zbiornik Racibórz Dolny. We wrześniu 2024 roku zatrzymał wielką powódź na Odrze."]],
@@ -53,7 +53,7 @@ const BOOK := [
 static var arrive: Array = []             # where to stand when the other map has loaded
 
 
-static func near(map: String, p: Vector3, been: Array, n: int) -> Array:
-	var l: Array = LIST.filter(func(q: Array) -> bool: return q[0] == map and not q[1][0] in been)
+static func near(map: String, p: Vector3, been: Array, n: int, summer := true) -> Array:
+	var l: Array = LIST.filter(func(q: Array) -> bool: return q[0] == map and not q[1][0] in been and (summer or not "H2O" in str(q[1][0])))
 	l.sort_custom(func(a: Array, b: Array) -> bool: return Vector2(a[2] - p.x, a[3] - p.z).length() < Vector2(b[2] - p.x, b[3] - p.z).length())
 	return l.slice(0, n)

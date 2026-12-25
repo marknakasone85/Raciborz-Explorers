@@ -47,7 +47,7 @@ func done(id: String) -> int:
 
 
 func done_today() -> bool:
-	return town.life.today.has("feast_done")
+	return int(town.life.today.get("feast_done", 0)) == town.life.day
 
 
 func step() -> Dictionary:
@@ -120,7 +120,7 @@ func _finish() -> void:
 		life.told["feasts"] = {}
 	life.told["feasts"][id] = done(id) + 1
 	life.told["feast"] = {}
-	life.today["feast_done"] = 1
+	life.today["feast_done"] = life.day
 	life.money += int(f["pay"])
 	for k: String in f["food"]:
 		if not life.has(k):
@@ -198,7 +198,7 @@ func idea() -> Array:
 	if f.is_empty() or done_today():
 		return []
 	var t := target()
-	return [["Today: %s!" % f["name"][0], "Dziś: %s!" % f["name"][1]], [(step().get("label", ["Somebody needs your help.", ""]) as Array)[0], (step().get("label", ["", "Ktoś potrzebuje twojej pomocy."]) as Array)[1]], t[1] if not t.is_empty() else null, ""]
+	return [["Today: %s!" % (f["name"][0] as String).trim_suffix("!"), "Dziś: %s!" % (f["name"][1] as String).trim_suffix("!")], [(step().get("label", ["Somebody needs your help.", ""]) as Array)[0], (step().get("label", ["", "Ktoś potrzebuje twojej pomocy."]) as Array)[1]], t[1] if not t.is_empty() else null, ""]
 
 
 func status() -> String:
@@ -267,8 +267,8 @@ func talk(who: String) -> bool:
 				_take(left()[0])
 				if step().get("do", "") == "riddle":
 					get_tree().create_timer(1.6).timeout.connect(_read_riddle)
-			else:
-				town.hud.say(n, s["no"])
+			else:                                                    # (not their parcel: but everything else goes on as ever)
+				town.hud.ask([n, n], s["no"], [["Read the riddle again", "Przeczytaj zagadkę jeszcze raz", _read_riddle], ["Something else", "Coś innego", town.life._talk.bind(who, true)]])
 		"game": _game()
 		"ride": town.ranch.procession()
 	return true
@@ -287,7 +287,12 @@ func _hand() -> void:
 	get_tree().create_timer(1.0).timeout.connect(func() -> void: w.hands.work("", 0.0))
 
 
-func _game() -> void:
+func _game() -> void:                                          # (how it goes first: feast games had no card)
+	var s := step()
+	town.hud.how("firststar" if int(s["level"]) == 0 else ("circuit" if s["script"] == "pipes_game" else str(s["script"]).trim_suffix("_game")), _start_game)
+
+
+func _start_game() -> void:
 	var s := step()
 	var g: Control = load("res://scripts/%s.gd" % s["script"]).new()
 	g.level = maxi(1, int(s["level"]))
@@ -311,6 +316,8 @@ func rode() -> void:                                          # ranch.gd: round 
 
 # ------------------------------------------------------------------ F
 func offer(p: Vector3) -> Array:
+	if town.flat and str(town.life.told.get("grandma", "")) == "coming" and town.flat.inside(p):
+		return ["feast:grandma", "Dinner with Grandma!", "Obiad z babcią!"]
 	var s := step()
 	if not s.is_empty() and town.map == str(s.get("map", "centre")):
 		for q: Array in _spots():
@@ -328,6 +335,7 @@ func use(what: String) -> void:
 		"window": _game()
 		"show": call("_show_" + str(step()["scene"]))
 		"nap": nap()
+		"grandma": grandma()
 		_:
 			_hand()
 			var i := int(what)
@@ -347,8 +355,10 @@ func bench(p: Vector3) -> Array:
 
 func nap() -> void:
 	var life: Node = town.life
-	life.day += 1
-	life.minute = life.MORNING
+	if life.guest():                                                 # (their town, their day)
+		life.to_bed()
+		return
+	life.next_day()
 	life.new_morning()
 	var paid := mini(FINE, life.money)
 	life.money -= paid
@@ -359,8 +369,8 @@ func nap() -> void:
 	life.save()
 	life.paint_sky()
 	Sfx.near("whistle")
-	town.hud.card(["Good morning... in the police cell!", "Dzień dobry... w areszcie!"], ["Constable Nowak found you on a park bench. \"People sleep in beds here, not on benches! It's cold, and somebody's surely worried.\" You got a blanket, hot tea and a roll. " + ("The fine: %d zł." % paid if paid >= FINE else "You had only %d zł, so you swept the yard as well." % paid) + " Off you go!",
-		"Posterunkowy Nowak znalazł cię na ławce w parku. „U nas śpi się w łóżku, nie na ławce! Jest zimno, a ktoś na pewno się martwi”. Był koc, gorąca herbata i bułka. " + ("Mandat: %d zł." % paid if paid >= FINE else "W kieszeni było tylko %d zł, więc doszło jeszcze zamiatanie podwórka." % paid) + " A teraz do domu!"], "", life.morning)
+	town.hud.card(["Good morning... at the police station!", "Dzień dobry... na komisariacie!"], ["Constable Nowak found you on a park bench. \"A bench is no bed! It's cold, and somebody's surely worried.\" You got a blanket, hot tea and a roll. " + ("The fine: %d zł." % paid if paid >= FINE else "You had only %d zł, so you swept the yard as well." % paid) + " Off you go!",
+		"Posterunkowy Nowak znalazł cię na ławce w parku. „Ławka to nie łóżko! Jest zimno, a ktoś na pewno się martwi”. Był koc, gorąca herbata i bułka. " + ("Mandat: %d zł." % paid if paid >= FINE else "W kieszeni było tylko %d zł, więc doszło jeszcze zamiatanie podwórka." % paid) + " A teraz do domu!"], "", life.morning)
 
 
 # ------------------------------------------------------------------ things you see
@@ -534,8 +544,8 @@ func build() -> void:
 		var g := _at(YARD + Vector2(e, 10))
 		k.box(g, Vector3(0.45, 2.1, 0.45), Color(0.58, 0.36, 0.28), Kit.BAKED, 0.02)
 	k.put(self)
-	var l := Label3D.new()                                         # your grandparents
-	l.text = "Stanisław i Anna\ndziadkowie"
+	var l := Label3D.new()                                         # Grandpa (Grandma writes letters, and comes to dinner)
+	l.text = "Stanisław\nnasz dziadek"
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	l.font_size = 48
 	l.pixel_size = 0.0022
@@ -589,7 +599,7 @@ func _show_ghost() -> void:
 	_say_all([[who, ["Don't be afraid, it's only me, Grandpa Staszek! Look how you've grown. Thank you for the light. It's so nice when somebody remembers.", "Nie bój się, to tylko ja, dziadek Staszek! Ależ ty rośniesz. Dziękuję za światełko. To takie miłe, gdy ktoś pamięta."]],
 		[who, ["I've only got a minute, so listen. Be good. Help people: a bag's half as heavy when two carry it. And help animals, because they can't ask.", "Mam tylko chwilkę, więc posłuchaj. Bądź dobrym człowiekiem. Pomagaj ludziom: torba jest o połowę lżejsza, gdy niosą ją dwie osoby. I pomagaj zwierzętom, bo one nie umieją poprosić."]],
 		[who, ["Go to church now and then, and sit there quietly. And when you're grown up: not too much vodka! I know what I'm talking about, ask Grandma.", "Zajrzyj czasem do kościoła i posiedź tam w ciszy. A kiedy dorośniesz: nie za dużo wódki! Wiem, co mówię, spytaj babcię."]],
-		[who, ["And eat pierogi! With butter and onion. Up here they're good, but Grandma's were better. ...I'm proud of you. Now run along, it's getting cold.", "I jedz pierogi! Z masełkiem i cebulką. Tu na górze też są dobre, ale babcine były lepsze. ...Jestem z ciebie dumny. A teraz zmykaj, bo robi się zimno."]]], func() -> void:
+		[who, ["And eat pierogi! With butter and onion. Up here they're good, but Grandma's are better. ...I'm proud of you. Now run along, it's getting cold.", "I jedz pierogi! Z masełkiem i cebulką. Tu na górze też są dobre, ale babcine są lepsze. ...Jestem z ciebie dumny. A teraz zmykaj, bo robi się zimno."]]], func() -> void:
 			var g2 := _ghost
 			_ghost = null
 			var t := create_tween()
@@ -655,12 +665,73 @@ func _show_supper() -> void:
 	Sfx.near("bikebell")
 	var z := ["Pani Zofia", "Pani Zofia"]
 	_say_all([[["Christmas Eve", "Wigilia"], ["The first star's out! Everybody breaks a piece off everybody else's wafer, and wishes them something good. Then twelve dishes: a spoonful of each brings a good month.", "Jest pierwsza gwiazdka! Wszyscy łamią się opłatkiem i życzą sobie czegoś dobrego. A potem dwanaście potraw: łyżka każdej to jeden dobry miesiąc."]],
-		[z, ["In Silesia we have makówki and moczka on this table, and in the east of Poland kutia. My husband came from there. So we have three puddings, and nobody's cross about it.", "Na Śląsku jest na tym stole moczka i makówki, a na wschodzie kutia. Mój mąż był stamtąd. Dlatego mamy trzy desery i nikt się nie gniewa."]],
+		[z, ["In Silesia we have makówki and moczka on this table, and in the east of Poland kutia. My husband came from there. So we have three puddings, and nobody's cross about it.", "Na Śląsku na wigilijnym stole są makówki i moczka, a na wschodzie kutia. Mój mąż był stamtąd. Dlatego mamy trzy desery i nikt się nie gniewa."]],
 		[["Pani Wanda", "Pani Wanda"], ["I was going to sit alone with the cats tonight. And here I am in the empty place, and it isn't empty any more. Thank you, my dear.", "Miałam dziś siedzieć sama z kotami. A siedzę na pustym miejscu i już nie jest puste. Dziękuję ci, kochanie."]],
 		[["Under the little tree", "Pod choinką"], ["A parcel with your name on it: a woolly scarf from Pani Zofia, and 20 zł from Grandma's letter. And outside, very quietly, it's snowing.", "Leży paczka z twoim imieniem: wełniany szalik od pani Zofii i 20 zł z listu od babci. A na dworze, cichutko, pada śnieg."]]], func() -> void:
 			town.life.money += 20
 			_clean()
 			step_done())
+
+
+# ------------------------------------------------------------------ all sixty: Grandma comes to dinner, as her letter promised
+const SEATS := [[-1.28, 0.0, -PI * 0.5, true], [1.28, 0.0, PI * 0.5, true], [-1.15, 1.45, PI - 0.45, false], [1.15, 1.45, PI + 0.45, false], [-2.0, 0.95, -PI * 0.5 - 0.7, false], [2.0, 0.95, PI * 0.5 + 0.7, false]]
+const THEIRS := [["I only came for the pierogi. ...That's not true. I came because of you.", "Ja tylko na pierogi. ...Nieprawda. Dla ciebie."], ["I remember the first day: a new face on the Rynek. And now? The town wouldn't be the same without you.", "Pamiętam ten pierwszy dzień: nowa twarz na Rynku. A dziś? Bez ciebie to już nie byłoby to samo miasto."], ["If there were a star for every good deed, we'd soon run out of sky.", "Gdyby za każdy dobry uczynek była gwiazda, zabrakłoby nieba."]]
+func grandma() -> void:
+	var F: Node3D = town.flat
+	var life: Node = town.life
+	if F == null or str(life.told.get("grandma", "")) != "coming" or not _own.is_empty():
+		return
+	if town.party and town.party.evening:
+		town.hud.tell("First your guests! Then Grandma.", "Najpierw twoi goście! Potem babcia.")
+		return
+	life.alight()
+	town.walker.place(F._w(0.0, F.TABLE - 1.9) + Vector3.UP * 0.1, F.start_way())
+	town.walker._pitch = -0.05
+	town.walker.cam.rotation.x = -0.05
+	var on := Node3D.new()
+	F.add_child(on)
+	_own.append(on)
+	var who: Array = life.People.LIST.keys().filter(func(k: String) -> bool: return not life.People.LIST[k].has("summer") and life.People.LIST[k].has("kind") and k in life.People.FRIENDS)
+	who.sort_custom(func(a: String, b: String) -> bool: return int(life.stars.get(a, 0)) > int(life.stars.get(b, 0)))          # (your best friends)
+	_seat(F, "today_w", 97, "old", [0.0, 0.86, PI, true])
+	for i in mini(SEATS.size(), who.size()):
+		var q: Dictionary = life.People.LIST[who[i]]
+		_seat(F, q["kind"], q["n"], str(q.get("age", "")), SEATS[i])
+	var i := 0
+	for id: String in ["rolada", "kluski", "modra", "pierogi", "barszcz", "bigos", "golabki", "applecake"]:
+		if Food.has(id):
+			var m: Node3D = Food.model(id)
+			m.position = F.at(-0.66 + (i % 4) * 0.44, 0.785, F.TABLE - 0.26 + 0.46 * float(i / 4))
+			on.add_child(m)
+			i += 1
+	Sfx.near("bikebell")
+	Sfx.near("clap", -8.0)
+	var g := ["Grandma", "Babcia"]
+	var cards: Array = [[g, ["Here I am, and I've brought everybody! Look at that: sixty good things on the shelves. And I was going to bring jars...", "Jestem, i przywiozłam wszystkich! No proszę: sześćdziesiąt pyszności na półkach. A ja chciałam przywieźć słoiki..."]]]
+	for j in mini(3, who.size()):
+		cards.append([life.People.name_of(who[j]), THEIRS[j]])
+	cards.append([g, ["You know, I left you an empty flat on purpose. Shelves can be filled in a shop. But a table full of friends: that's something nobody sells.", "Wiesz, to mieszkanie było puste specjalnie. Półki można zapełnić w sklepie. Ale stołu pełnego przyjaciół nikt nie sprzedaje."]])
+	cards.append([g, ["And now eat, all of you, before it gets cold! Enjoy it! ...And who's going to play the accordion?", "A teraz jedzcie wszyscy, bo stygnie! Smacznego! ...A kto zagra na akordeonie?"]])
+	_say_all(cards, func() -> void:
+		life.told["grandma"] = "came"
+		life.money += 100
+		life.save()
+		_clean()
+		town.hud.open("full"))
+
+
+func _seat(F: Node3D, kind: String, n: int, age: String, s: Array) -> void:
+	var f := Folk.new()
+	f.process_mode = Node.PROCESS_MODE_ALWAYS                        # (they go on moving while you read)
+	f.setup(kind, n, age)
+	f.hold("")
+	F.add_child(f)
+	_own.append(f)
+	f.position = F.at(s[0], 0.018, F.TABLE + float(s[1]))
+	f.rotation.y = s[2]
+	f.state = "talk"
+	if s[3]:
+		f.sit_at(0.475)
 
 
 func _clean() -> void:
@@ -683,6 +754,7 @@ func _show_parade() -> void:
 
 
 # ------------------------------------------------------------------ all the time
+var _again := 0.0
 func _process(dt: float) -> void:
 	_t += dt
 	if town.life == null or town.walker == null:
@@ -691,6 +763,11 @@ func _process(dt: float) -> void:
 		_day = town.life.day
 		_clean()
 		_dress()
+		_again = 1.0 if step().get("do", "") in ["dusk", "show", "riddle"] and not step().has("at") else 0.0
+	if _again > 0.0 and town.hud.page == "" and not Settings.has_arg("nofeast"):          # (the game was closed in the middle of a scene: here it is again)
+		_again -= dt
+		if _again <= 0.0:
+			_begin_step(int(_now()["step"])) if step().get("do", "") != "riddle" else _read_riddle()
 	if has_meta("won") and town.hud.page == "":
 		remove_meta("won")
 		step_done()

@@ -109,7 +109,7 @@ var walker: Walker
 var hud: Hud
 var sun: DirectionalLight3D
 var halinka := Vector2.ZERO
-var together := Together.new()
+var together: Variant = Together.new()
 var _books := {}                 # map file -> [its bytes, where the numbers start]
 var _env: WorldEnvironment
 var _old_pic := -1

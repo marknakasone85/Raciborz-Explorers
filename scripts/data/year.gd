@@ -24,9 +24,10 @@ static func round_(day: int) -> int:                               # which year 
 	return (day - 1) / DAYS.size()
 
 
+## (always the same year: only in 2027 is Fat Thursday a Thursday)
 static func unix(day: int) -> int:
 	var d := at(day)
-	return int(Time.get_unix_time_from_datetime_dict({"year": YEAR + round_(day) + int(posmod(day - 1, DAYS.size()) == DAYS.size() - 1), "month": d[0], "day": d[1], "hour": 12, "minute": 0, "second": 0}))
+	return int(Time.get_unix_time_from_datetime_dict({"year": YEAR + int(posmod(day - 1, DAYS.size()) == DAYS.size() - 1), "month": d[0], "day": d[1], "hour": 12, "minute": 0, "second": 0}))
 
 
 static func weekday(day: int) -> int:                               # 0 is Sunday

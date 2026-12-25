@@ -795,7 +795,7 @@ func _run_pads(dt: float) -> void:
 		if task == 3:
 			o.z += 0.75 * sin(clock * 0.9 + i * 1.3)
 		b.position = Vector3(o.x, o.y - q[3] + 0.012 * sin(_t * 1.7 + i), o.z)
-		if on and task > 0 and i + 1 > far:
+		if on and task > 0 and i + 1 > far and i <= far + 1:          # (one after another, one may be jumped over: not just the last, from the other bank)
 			far = i + 1
 			Sfx.near("tick")
 	if task == 0:
@@ -811,14 +811,14 @@ func _run_pads(dt: float) -> void:
 		if n == 3 and clock > 25.0:
 			far = 0
 			clock = 0.0
-			town.hud.say("Hania", ["Across! But that was %d seconds. For the star it has to be 25." % secs, "Jesteś po drugiej stronie! Ale to było %d sekund. Na gwiazdkę trzeba zmieścić się w 25." % secs])
+			town.hud.say("Hania", ["Across! But that was %d seconds. For the star it has to be 25." % secs, "Jesteś po drugiej stronie! Ale twój czas to %d s. Na gwiazdkę trzeba zmieścić się w 25." % secs])
 			town.life.lead([["The first lily pad", "Pierwszy liść"], Vector3(-21.0, Y, PADS_Z)])
 			return
 		task = 0
 		town.life.lead([])
 		var got: int = town.life.won("hania", maxi(int(town.life.stars.get("hania", 0)), n), [6, 8, 10][n - 1])
 		Sfx.near("clap")
-		town.hud.say("Hania", [["Dry as a frog! Well, almost.", "All the way, and not one of them sank with you!", "%d seconds! Nobody's quicker than you." % secs][n - 1], ["Suchą stopą! No, prawie.", "Cała trasa, i ani jeden liść z tobą nie zatonął!", "%d sekund! Nikt nie jest szybszy od ciebie." % secs][n - 1]], got)
+		town.hud.say("Hania", [["Dry as a frog! Well, almost.", "All the way, and not one of them sank with you!", "%d seconds! Nobody's quicker than you." % secs][n - 1], ["Suchą stopą! No, prawie.", "Cała trasa, i ani jeden liść z tobą nie zatonął!", "Twój czas: %d s! Nikt nie jest szybszy od ciebie." % secs][n - 1]], got)
 
 
 # ------------------------------------------------------------------ others in the water
@@ -902,7 +902,7 @@ func swim(w: CharacterBody3D, want: Vector3, fast: bool, dt: float) -> bool:
 
 # ------------------------------------------------------------------ what F does
 func offer(p: Vector3) -> Array:
-	if not inside(p) or wet(p):
+	if not inside(p) or wet(p) or not town.life.is_open("pools"):
 		return []
 	var q := Vector2(p.x, p.z)
 	if q.distance_to(FOOT) < 2.4:
