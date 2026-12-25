@@ -1,0 +1,38 @@
+# Odkrywcy Raciborza · Racibórz Explorers
+
+<img src="icon.svg" width="120" align="right" alt="R">
+
+**Pobierz / Download: [Mac](https://github.com/marknakasone85/Raciborz-Explorers/releases/latest/download/Raciborz-Explorers-macOS.zip) · [Windows](https://github.com/marknakasone85/Raciborz-Explorers/releases/latest/download/Raciborz-Explorers-Windows.zip) · [Linux](https://github.com/marknakasone85/Raciborz-Explorers/releases/latest/download/Raciborz-Explorers-Linux.zip)**
+
+**Po polsku.** Spokojna gra dla dzieci w prawdziwym Raciborzu. Masz puste mieszkanie przy Rynku: zapełnij je polskimi pysznościami, poznaj ludzi i całe miasto. Nikt tu z nikim nie walczy i nie da się przegrać.
+Cały rok, od zimy do zimy: tłusty czwartek, Wielkanoc, wakacje na basenach, dożynki, Wszystkich Świętych, Wigilia, sylwester i wielka parada na koniec.
+
+**In English.** A peaceful game for children in the real town of Racibórz, Poland. You've an empty flat on the market square: fill it with good Polish food, meet people, learn things, and get to know the town. Nobody fights and you can't lose.
+It takes you through a whole year, winter to winter, to a great parade at the end: about five hours, or as long as you like. In Polish or English, read out loud if you wish.
+
+![The parade](previews/parade.jpg)
+
+| | |
+|---|---|
+| ![Winter on the Rynek](previews/winter.jpg) | ![Your flat](previews/flat.jpg) |
+| ![The little red car](previews/maluch.jpg) | ![Your own allotment](previews/allotment.jpg) |
+| ![Stamps of famous Poles](previews/stamps.jpg) | ![Racibórz from a balloon](previews/balloon.jpg) |
+| ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
+
+## What there is to do
+- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, fishing (through the ice, too), riding, swimming, slides and surfing.
+- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools.
+- **A stamp book:** 38 stamps of Racibórz and of famous Poles, and a big surprise when it's full.
+- **Things of your own:** clothes and folk costumes, furniture, a bicycle, a little red car, an allotment to sow in spring and harvest in summer.
+- **Play together** on the same Wi-Fi: up to four in one town.
+
+## To start it
+**Mac:** unzip, open it, and the first time go to System Settings > Privacy & Security > Open Anyway (it isn't signed by Apple). Allow *Local Network* if you want to play together.
+**Windows:** unzip, start `RaciborzExplorers.exe`; if Windows warns you, choose *More info > Run anyway*. **Linux:** unzip and start the `.x86_64` file.
+The Windows and Linux versions are built the same way as the Mac one, but have not been tried on real computers yet.
+
+Or with [Godot](https://godotengine.org) 4.8: open the folder, or double-click `Play Explorers.command` on a Mac.
+
+## Thanks and licence
+Code and pictures: [MIT](LICENSE). The town is built from open data of **GUGiK**, the Polish national mapping agency; the outline of the swimming pools comes from **© OpenStreetMap contributors** (ODbL). The people in it are made up, except the famous ones on the stamps.
+What's planned: [PLAN.md](PLAN.md).

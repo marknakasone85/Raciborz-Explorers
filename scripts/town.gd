@@ -1,0 +1,1453 @@
+extends Node3D
+## Builds the real Racibórz out of data/centre.bin (made by tools/build_map.py) and puts you in it.
+## Metres everywhere: the Rynek is 0,0, x = east, z = south.
+
+const Look := preload("res://scripts/battle/look.gd")
+const Trees := preload("res://scripts/battle/props_trees.gd")
+const Walker := preload("res://scripts/walker.gd")
+const Hud := preload("res://scripts/hud.gd")
+const Life := preload("res://scripts/life.gd")
+const Flat := preload("res://scripts/flat.gd")
+const Ways := preload("res://scripts/ways.gd")
+const Bikes := preload("res://scripts/bikes.gd")
+const Bus := preload("res://scripts/bus.gd")
+const Critters := preload("res://scripts/critters.gd")
+const Lido := preload("res://scripts/lido.gd")
+const Party := preload("res://scripts/party.gd")
+const Sowa := preload("res://scripts/sowa.gd")
+const Dam := preload("res://scripts/dam.gd")
+const Museum := preload("res://scripts/museum.gd")
+const Geo := preload("res://scripts/geo.gd")
+const Bison := preload("res://scripts/bison.gd")
+const Fishing := preload("res://scripts/fishing.gd")
+const Ranch := preload("res://scripts/ranch.gd")
+const Feasts := preload("res://scripts/feasts.gd")
+const Seasons := preload("res://scripts/seasons.gd")
+const Gear := preload("res://scripts/gear.gd")
+const Wanderers := preload("res://scripts/wanderers.gd")
+const Wardrobe := preload("res://scripts/wardrobe.gd")
+const Decor := preload("res://scripts/decor.gd")
+const Makers := preload("res://scripts/makers.gd")
+const Maluch := preload("res://scripts/maluch.gd")
+const House := preload("res://scripts/house.gd")
+const Stars := preload("res://scripts/stars.gd")
+const Garden := preload("res://scripts/garden.gd")
+const Snaps := preload("res://scripts/snaps.gd")
+const Forest := preload("res://scripts/forest.gd")
+const Together := preload("res://scripts/together.gd")
+const Station := preload("res://scripts/station.gd")
+const Prison := preload("res://scripts/prison.gd")
+const Landmarks := preload("res://scripts/landmarks.gd")
+const Ambience := preload("res://scripts/ambience.gd")
+const Rynek := preload("res://scripts/rynek.gd")
+const Rooms := preload("res://scripts/rooms.gd")
+const High := preload("res://scripts/highground.gd")
+const Street := preload("res://scripts/street.gd")
+## The ages with their own book of old houses (tools/old_town.py, tools/old_east.py): today's houses, streets and lamps are left out
+const OLD_BOOKS := {}                 # (no other ages here yet: the original game has their books of houses)
+## 1920 to 1945: today's map with the houses that stood before the war where the concrete blocks are now (tools/later_towns.py)
+const Grass := preload("res://scripts/grass.gd")
+
+## Places to jump to: name, x, z, which way to look (degrees, 0 = north), up or down
+const PLACES := [
+	["The Rynek", -6.0, 44.0, 0.0], ["St James's church", 22.0, -4.0, -70.0], ["Church of the Assumption", 16.0, 128.0, -75.0],
+	["ul. Długa", -274.0, -142.0, -37.0], ["The Zamkowy bridge", 172.0, -248.0, 25.0], ["The castle", 122.0, -417.0, -90.0],
+	["The station", 392.0, 176.0, 160.0], ["Park Roth", -196.0, 748.0, -140.0], ["The old hospital, ul. Bema", -38.0, 622.0, -140.0],
+]
+
+var year := 0                    # today. (What this and the next few are for: the original game's other ages. They stay empty here.)
+var level_name := ""             # which of LEVELS is being played, if any
+var map := "centre"              # which map book: "centre" (the town) or "east" (Obora, Brzezie, the Widok hill: phase 2), with --map=east
+## Places to jump to in the eastern map (keys 1-9 there), in its own metres: it counts from x 2800, z 1200 of the town's
+const EAST_PLACES := [
+	["The long bridge over the Ulga canal", -545.0, -1265.0, 99.0], ["Obora", -155.5, -1141.0, 120.0], ["The canal allotments", -500.0, 280.0, -135.0],
+	["The flooded gravel pits", -560.0, 560.0, 100.0], ["Brzezie, Sts Matthew and Matthias", 388.0, 778.0, 153.0], ["The Widok hill", 1777.0, 1689.0, -60.0],
+	["The Ulga canal, south", -1100.0, 1300.0, 0.0], ["The arboretum: the hedge maze", 466.0, -1916.0, 90.0], ["The arboretum: the zoo and the Shady Pond", 408.0, -1636.0, -40.0],
+]
+var head := {}
+var old := {}                    # what data/1241.bin (or 1648.bin) says
+var house_book := ""             # "1920", in those years: `old` is then only what differs from today
+var old_book := ""               # "1241" or "1648", in those ages
+var era: Node3D                  # in a level: scripts/old_town.gd in 1241, scripts/war_town.gd in 2027
+var life: Node                     # what you have, the clock and the days, who needs what (life.gd)
+var bus: Node3D                    # the town bus (bus.gd)
+var critters: Node3D               # the town's own animals, strays, hedgehogs (critters.gd)
+var lido: Node3D                   # the pools (lido.gd), or null
+var party: Node3D                  # dinner with guests (party.gd): the town's map, or null
+var sowa: Node3D                   # the science centre (sowa.gd), or null
+var museum: Node3D                 # the museum (museum.gd), or null
+var geo: Node3D                    # the observatory (geo.gd), or null
+var bench_spots: Array = []
+var feasts: Node3D                 # the feasts of the year (feasts.gd)
+var seasons: Node3D                # what the time of year does (seasons.gd)
+var ranch: Node3D                  # the ranch by the bison farm (ranch.gd): the eastern map, or null
+var fishing: Node3D                # jetties, the village shop, the fish stall (fishing.gd)
+var wanderers: Node3D              # people without a home, and what becomes of them (wanderers.gd)
+var wardrobe: Node3D               # your clothes, and how cold you are (wardrobe.gd)
+var decor: Node3D                  # things for the flat (decor.gd)
+var makers: Node3D                 # jars, pierogi, ping-pong, the van, the yard market (makers.gd)
+var houses: Array = []               # simple houses to go into (house.gd)
+var stars: Node3D                  # the history signs and the stamp book (stars.gd)
+var garden: Node3D                 # your own plot (garden.gd)
+var maluch: Node3D                 # the little car (maluch.gd)
+var gear: Node3D                   # what you own to earn money with, and the chest in your flat (gear.gd)
+var bison: Node3D                  # the bison farm (bison.gd): the eastern map, or null
+var dam: Node3D                    # the flood reservoir (dam.gd): the eastern map, or null
+var snaps: Node3D                  # your camera and your album (snaps.gd)
+var forest: Node3D                 # the arboretum to play in: on the eastern map, or null (forest.gd)
+var bikes: Node3D                  # bicycles to borrow, and your own (bikes.gd)
+var ways: Node                     # how to get there along the streets (ways.gd)
+var flat: Node3D                   # your flat on the Rynek (flat.gd)
+var arboretum: Node3D            # on the eastern map (scripts/arboretum.gd)
+var level: Node                  # the level being played, if any
+var hgt := PackedFloat32Array()
+var n := 0
+var cell := 4.0
+var half := 1200.0
+var river := 0.0
+var walker: Walker
+var hud: Hud
+var sun: DirectionalLight3D
+var halinka := Vector2.ZERO
+var together := Together.new()
+var _books := {}                 # map file -> [its bytes, where the numbers start]
+var _env: WorldEnvironment
+var _old_pic := -1
+var _old_tex: Image
+var _walls := ShaderMaterial.new()
+var _roofs := ShaderMaterial.new()
+var _pics: Array[Image] = []
+var _noise: Texture2D
+
+
+func _ready() -> void:
+	get_tree().paused = false
+	var t0 := Time.get_ticks_msec()
+	_tick_at = t0
+	map = str(Settings.arg("map", Net.cfg.get("map", "centre")))
+	if not map in ["centre", "east"]:
+		map = "centre"
+	_read()
+	_tick("_read()")
+	if map == "centre":
+		Lido.prepare(self)
+		Sowa.prepare(self)
+		Museum.prepare(self)
+		Geo.prepare(self)
+		House.prepare(self)
+		Fishing.prepare(self)
+		Feasts.prepare(self)
+	else:
+		Dam.prepare(self)
+		Bison.prepare(self)
+		Ranch.prepare(self)
+		Fishing.prepare(self)
+	_start_ground()
+	_light()
+	_tick("_light()")
+	_ground()
+	_tick("_ground()")
+	_houses()
+	_tick("_houses()")
+	_water()
+	_bridges()
+	_tick("_bridges()")
+	_plants()
+	_tick("_plants()")
+	_rails()
+	_huts()
+	if map == "centre":
+		_street_things()
+	var marks := Landmarks.new()
+	marks.town = self
+	add_child(marks)
+	marks.build()
+	_tick("marks.build()")
+	for q: Array in [Bus.OWN, Dam.STOP, Bison.STOP, Fishing.STOP] if map == "east" else [Bus.OWN_CENTRE, Sowa.STOP]:          # (made up)
+		head["stops"].append(q.duplicate())
+	var street := Street.new()
+	street.name = "Street"
+	street.town = self
+	add_child(street)
+	street.build()
+	_tick("street.build()")
+	if map == "east":                    # the arboretum in the Obora wood
+		arboretum = preload("res://scripts/arboretum.gd").new()
+		arboretum.name = "Arboretum"
+		arboretum.town = self
+		add_child(arboretum)
+		arboretum.build()
+	else:
+		var station := Station.new()
+		station.name = "Station"
+		station.town = self
+		add_child(station)
+		station.build()
+		rynek = Rynek.new()
+		rynek.name = "Rynek"
+		rynek.town = self
+		add_child(rynek)
+		rynek.build()
+		rooms = Rooms.new()
+		rooms.name = "Rooms"
+		rooms.town = self
+		add_child(rooms)
+		rooms.build()
+		_tick("rooms.build()")
+		flat = Flat.new()
+		flat.name = "Flat"
+		flat.town = self
+		add_child(flat)
+		flat.build()
+		_tick("flat.build()")
+		high = High.new()
+		high.name = "High"
+		high.town = self
+		add_child(high)
+		high.build()
+	together.name = "Together"
+	together.town = self
+	add_child(together)
+	walker = Walker.new()
+	walker.town = self
+	add_child(walker)
+	var grass := Grass.new()
+	grass.name = "Grass"
+	grass.town = self
+	add_child(grass)
+	if map == "east":
+		forest = Forest.new()
+		forest.name = "Forest"
+		forest.town = self
+		add_child(forest)
+		forest.build()
+	if map == "centre":
+		lido = Lido.new()
+		lido.name = "Lido"
+		lido.town = self
+		add_child(lido)
+		lido.build()
+		_tick("lido.build()")
+		sowa = Sowa.new()
+		sowa.name = "Sowa"
+		sowa.town = self
+		add_child(sowa)
+		sowa.build()
+		_tick("sowa.build()")
+		museum = Museum.new()
+		museum.name = "Museum"
+		museum.town = self
+		add_child(museum)
+		museum.build()
+		_tick("museum.build()")
+		geo = Geo.new()
+		geo.name = "Geo"
+		geo.town = self
+		add_child(geo)
+		geo.build()
+		_tick("geo.build()")
+		for k: String in House.HOUSES:
+			var ho := House.new()
+			ho.id_ = k
+			ho.name = "House_" + k
+			ho.town = self
+			add_child(ho)
+			ho.build()
+			houses.append(ho)
+		_tick("houses")
+		party = Party.new()
+		party.name = "Party"
+		party.town = self
+		add_child(party)
+	else:
+		dam = Dam.new()
+		dam.name = "Dam"
+		dam.town = self
+		add_child(dam)
+		dam.build()
+		_tick("dam.build()")
+		bison = Bison.new()
+		bison.name = "Bison"
+		bison.town = self
+		add_child(bison)
+		bison.build()
+		_tick("bison.build()")
+		ranch = Ranch.new()
+		ranch.name = "Ranch"
+		ranch.town = self
+		add_child(ranch)
+		ranch.build()
+		_tick("ranch.build()")
+	fishing = Fishing.new()
+	fishing.name = "Fishing"
+	fishing.town = self
+	add_child(fishing)
+	fishing.build()
+	_tick("fishing.build()")
+	gear = Gear.new()
+	gear.name = "Gear"
+	gear.town = self
+	add_child(gear)
+	gear.build()
+	wardrobe = Wardrobe.new()
+	wardrobe.name = "Wardrobe"
+	wardrobe.town = self
+	add_child(wardrobe)
+	wardrobe.build()
+	decor = Decor.new()
+	decor.name = "Decor"
+	decor.town = self
+	add_child(decor)
+	makers = Makers.new()
+	makers.name = "Makers"
+	makers.town = self
+	add_child(makers)
+	makers.build()
+	_tick("makers.build()")
+	critters = Critters.new()
+	critters.name = "Critters"
+	critters.town = self
+	add_child(critters)
+	critters.build()
+	snaps = Snaps.new()
+	snaps.name = "Snaps"
+	snaps.town = self
+	add_child(snaps)
+	bus = Bus.new()
+	bus.name = "Bus"
+	bus.town = self
+	add_child(bus)
+	_tick("animals")
+	ways = Ways.new()
+	ways.name = "Ways"
+	ways.town = self
+	add_child(ways)
+	bikes = Bikes.new()
+	bikes.name = "Bikes"
+	bikes.town = self
+	add_child(bikes)
+	bikes.build()
+	life = Life.new()                    # what you have, what day it is, who needs what
+	life.name = "Life"
+	life.town = self
+	add_child(life)
+	wanderers = Wanderers.new()
+	wanderers.name = "Wanderers"
+	wanderers.town = self
+	add_child(wanderers)
+	wanderers.build.call_deferred()
+	feasts = Feasts.new()
+	feasts.name = "Feasts"
+	feasts.town = self
+	add_child(feasts)
+	feasts.build()
+	seasons = Seasons.new()
+	seasons.name = "Seasons"
+	seasons.town = self
+	add_child(seasons)
+	seasons.build.call_deferred()
+	hud = Hud.new()
+	hud.town = self
+	add_child(hud)
+	go_to(int(Settings.args.get("place", "0")))
+	life.begin()
+	maluch = Maluch.new()
+	maluch.name = "Maluch"
+	maluch.town = self
+	add_child(maluch)
+	maluch.build()
+	garden = Garden.new()
+	garden.name = "Garden"
+	garden.town = self
+	add_child(garden)
+	garden.build()
+	stars = Stars.new()
+	stars.name = "Stars"
+	stars.town = self
+	add_child(stars)
+	stars.build()
+	decor.fill()
+	if Settings.has_arg("season"):              # (for pictures: --season=winter)
+		set_season(Settings.arg("season"))
+	if Sfx.tunes:
+		Sfx.tunes.start("")
+	var amb := Ambience.new()
+	amb.name = "Ambience"
+	amb.town = self
+	add_child(amb)
+	print("TOWN ready in %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	_books.clear()
+	if Settings.has_arg("test"):
+		var t: Node = load("res://tests/%s.gd" % Settings.arg("test").validate_filename()).new()
+		t.town = self
+		add_child(t)
+
+
+var _tick_at := 0
+func _tick(what: String) -> void:
+	if Settings.has_arg("clock"):
+		print("     clock: %s %d ms" % [what, Time.get_ticks_msec() - _tick_at])
+	_tick_at = Time.get_ticks_msec()
+
+
+var _pictures: Node
+## Pictures taken from models, for the screens and for frames on the wall (pics.gd)
+func hud_pics() -> Node:
+	if _pictures == null:
+		_pictures = preload("res://scripts/pics.gd").new()
+		_pictures.name = "Pictures"
+		add_child(_pictures)
+	return _pictures
+
+
+func start_place() -> Vector3:
+	var p: Array = places()[0]
+	return Vector3(p[1], height(p[1], p[2]) + 0.3, p[2])
+
+
+## On the edge of the round square, near the pond but not in it, its face to the middle
+func _shell_place() -> Array:
+	var q: Array = head["park"]["square"]
+	var a: float = q[2] + 1.05
+	return [snappedf(q[0] + sin(a) * 13.4, 0.1), snappedf(q[1] + cos(a) * 13.4, 0.1), a + PI]
+
+
+func places() -> Array:
+	return PLACES if map == "centre" else EAST_PLACES
+
+
+func go_to(i: int) -> void:
+	var list := places()
+	var p: Array = list[posmod(i, list.size())]
+	walker.place(Vector3(p[1], height(p[1], p[2]) + 0.3, p[2]), -deg_to_rad(p[3]))
+
+
+# ------------------------------------------------------------------ the map file
+func _read() -> void:
+	head = _open(map)
+	if old_book == map:
+		old = head
+	elif old_book != "":
+		old = _open(old_book)
+	if map == "centre" and head.has("park"):          # the concert shell stands on the round square (the map file has the old guess)
+		head["park"]["shell"] = _shell_place()
+	if head.is_empty() or (old_book != "" and old.is_empty()):
+		get_tree().quit(1)
+		return
+	if house_book != "":                 # (the chimneys, dormers and parapets of the houses that aren't there yet go with them)
+		old = _open(house_book)
+		if old.is_empty():
+			get_tree().quit(1)
+			return
+		for k: String in ["stacks", "dormers", "parapets"]:
+			head[k] = old[k]
+	n = int(head["n"])
+	cell = head["cell"]
+	half = head["half"]
+	_walk_decks()
+	hgt = _part("ground").to_float32_array()
+	if new_rynek():
+		Station.level_ground(self)
+	if old_book != "":                   # (today's pictures of the streets aren't needed; the old one is read meanwhile)
+		_old_pic = WorkerThreadPool.add_task(func() -> void:
+			var im := picture("pic0", old_book)
+			im.generate_mipmaps()
+			_old_tex = im, false, "old ground")
+	for i in 4 if old_book == "" else 0:
+		var im := Image.new()
+		im.load_png_from_buffer(_part("pic%d" % i))
+		_pics.append(im)
+	if map == "centre" and old_book == "":
+		Prison.pave(self, _pics[0])
+	if house_book != "":
+		_pics[3] = solid_picture()
+	for w in head["water"]:
+		if w["river"]:
+			river = w["level"]
+	_noise = Look.noise_texture()
+
+
+func _open(book: String) -> Dictionary:
+	var f := FileAccess.open("res://data/%s.bin" % book, FileAccess.READ)
+	if f == null:
+		push_error("data/%s.bin is missing: run  python3 -I tools/build_map.py" % book)
+		return {}
+	var b := f.get_buffer(f.get_length())
+	var ln := b.decode_u32(4)
+	_books[book] = [b, 8 + ln]
+	return JSON.parse_string(b.slice(8, 8 + ln).get_string_from_utf8())
+
+
+func _part(key: String, book := "") -> PackedByteArray:
+	if book == "":
+		book = map
+	var t: Array = (old if book != map else head)["toc"][key]
+	var from: int = _books[book][1] + int(t[0])
+	return (_books[book][0] as PackedByteArray).slice(from, from + int(t[1]))
+
+
+var _solid: Image
+## The old book's picture of what's solid (houses, walls, the church), kept after the file's bytes are let go: a level may set its paths up
+## again for each stage (level_1648.gd)
+func solid_picture() -> Image:
+	if _solid == null:
+		_solid = picture("solid", old_book if old_book != "" else house_book)
+		_solid.convert(Image.FORMAT_L8)
+	return _solid
+
+
+## Where you can't walk: the houses' footprints today, or the old book's picture. (Kept: the paths may be set up again for each stage)
+func houses_picture() -> Image:
+	return (_pics[3] if old_book == "" and house_book == "" else solid_picture()).duplicate()
+
+
+## What the small map is painted from (scripts/minimap.gd): the ground's pictures, the houses, and the water
+var _map_pics: Array = []
+func map_pictures() -> Array:
+	var wet := Image.create(n, n, false, Image.FORMAT_L8)
+	for w: Dictionary in head["water"]:
+		for c: Array in w["cells"]:
+			if int(c[0]) < n and int(c[1]) < n:
+				wet.set_pixel(int(c[0]), int(c[1]), Color.WHITE)
+	var solid_: Image = solid_picture() if old_book != "" or house_book != "" else _pics[3]
+	return [_map_pics[0], _map_pics[1] if _map_pics.size() > 1 else null, _map_pics[2] if _map_pics.size() > 2 else null, ImageTexture.create_from_image(solid_), ImageTexture.create_from_image(wet)]
+
+
+func picture(key: String, book: String) -> Image:
+	var im := Image.new()
+	im.load_png_from_buffer(_part(key, book))
+	return im
+
+
+func height(x: float, z: float) -> float:
+	var fx := clampf((x + half) / cell, 0.0, n - 1.001)
+	var fz := clampf((z + half) / cell, 0.0, n - 1.001)
+	var i := int(fx)
+	var j := int(fz)
+	var a := fx - i
+	var b := fz - j
+	var k := j * n + i
+	return lerpf(lerpf(hgt[k], hgt[k + 1], a), lerpf(hgt[k + n], hgt[k + n + 1], a), b)
+
+
+# ------------------------------------------------------------------ driving today's cars
+var _car := -1                      # the parked car I'm in
+
+
+## The parked car near enough to get into, or -1
+func street_car() -> int:
+	var s: Node = get_node_or_null("Street")
+	return -1 if s == null or walker.ride != "" or not Settings.has_arg("cars") else s.near_car(walker.global_position)          # (other people's cars stay where they are; the Maluch comes later: PLAN.md)
+
+
+## F: into the car, or out of it
+func car_door() -> void:
+	var s: Node = get_node_or_null("Street")
+	if s == null:
+		return
+	if walker.ride == "car":
+		var t := Transform3D(walker.global_basis, walker.global_position)
+		walker.get_off()
+		walker.step_down(1.6, 2.8)          # out of the driver's door
+		s.leave(_car, t)
+		together.car(_car, t, false)
+		_car = -1
+		return
+	var i: int = s.near_car(walker.global_position)
+	if i < 0:
+		return
+	var p: Dictionary = s.parked[i]
+	_car = i
+	s.take(i)
+	walker.global_position = p["t"].origin + Vector3.UP * 0.1
+	walker.rotation.y = atan2(-(p["t"].basis.z.x), -(p["t"].basis.z.z)) + PI
+	walker.mount_up("car", i, s.car_model(i, true))
+	together.car(i, Transform3D(walker.global_basis, walker.global_position), true)
+
+
+## Where your feet are: the ground, or the planks of the bridge to the castle
+const RAMP := 3.0                    # every bridge ends in a ramp this long, or shorter where the ground comes up to meet it: its edge was a kerb nobody could step over
+const RAMP_DOWN := 0.35
+func floor_at(x: float, z: float) -> float:
+	var y := height(x, z)
+	if lido != null:
+		var q: float = lido.floor_in(x, z)
+		if q > -900.0:
+			return q
+	if sowa != null:
+		y = maxf(y, sowa.floor_in(x, z))
+	for h: Node3D in [museum, geo, fishing] + houses:
+		if h != null:
+			y = maxf(y, h.floor_in(x, z))
+	if rooms != null and x > 25.0 and x < 60.0 and z < -445.0 and z > -482.0:          # (the brewery's hall)
+		y = maxf(y, rooms.floor_in(x, z))
+	if lodges != null:                                                                    # (the armoury, the inn)
+		y = maxf(y, lodges.floor_in(x, z))
+	for f: Array in _floors:                # (bridges people walk over: the town's to the castle; out east, the long one over the canal)
+		if not (f[1] as Rect2).has_point(Vector2(x, z)):
+			continue
+		var pts: Array = f[0]["pts"]
+		for i in pts.size() - 1:
+			var a := Vector2(pts[i][0], pts[i][2])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][2])
+			var q := Geometry2D.get_closest_point_to_segment(Vector2(x, z), a, b)
+			if (i == 0 and (Vector2(x, z) - a).dot(b - a) < 0.0) or (i == pts.size() - 2 and (Vector2(x, z) - b).dot(b - a) > 0.0):
+				var first := (Vector2(x, z) - a).dot(b - a) < 0.0 and i == 0           # (before its first end or past its last: its ramp, then the ground)
+				var e: Array = pts[i if first else i + 1]
+				var out := (a - b if first else b - a).normalized()
+				var from := Vector2(x, z) - Vector2(e[0], e[2])
+				var past := from.dot(out)
+				if past < RAMP and absf(from.dot(out.orthogonal())) < float(f[0]["w"]) * 0.5 and _has_ramp(Vector3(e[0], e[1], e[2]), Vector3(out.x, 0, out.y)):
+					y = maxf(y, float(e[1]) - past * RAMP_DOWN)
+				continue
+			if q.distance_to(Vector2(x, z)) < float(f[0]["w"]) * 0.5:
+				y = maxf(y, lerpf(pts[i][1], pts[i + 1][1], clampf(a.distance_to(q) / maxf(a.distance_to(b), 0.01), 0.0, 1.0)))
+	return y
+
+
+## (not a jetty's far end, over the water)
+func _has_ramp(end: Vector3, out: Vector3) -> bool:
+	return height(end.x + out.x * 1.5, end.z + out.z * 1.5) > end.y - 1.3
+
+
+var _floors: Array = []
+## The bridges floor_at() knows: [the deck, a box round it]
+func _walk_decks() -> void:
+	if map == "centre":
+		_floors = [[head["decks"][0], Rect2(170.0, -360.0, 50.0, 105.0)]]
+		return
+	if map == "haiti":                   # the jetty
+		_floors = [[head["decks"][0], Rect2(-4.0, -394.0, 8.0, 80.0)]]
+		return
+	if map == "grom":
+		return
+	if map == "volhynia":                # the bridge over the Bug
+		_floors = [[head["decks"][0], Rect2(-472.0, 34.0, 84.0, 12.0)]]
+		return
+	var best := -1
+	for i in (head["decks"] as Array).size():               # the long bridge over the Ulga canal (its west end)
+		var p: Array = head["decks"][i]["pts"][0]
+		if Vector2(p[0], p[2]).distance_to(Vector2(-504.0, -1258.0)) < 6.0:
+			best = i
+	if best >= 0:
+		var r := Rect2()
+		var pts: Array = head["decks"][best]["pts"]
+		r.position = Vector2(pts[0][0], pts[0][2])
+		for q: Array in pts:
+			r = r.expand(Vector2(q[0], q[2]))
+		_floors = [[head["decks"][best], r.grow(float(head["decks"][best]["w"]))]]
+
+
+## How much of picture p, channel c lies at a spot (0..1): 0 = asphalt, cobbles, dirt; 1 = pavement, fields, wood; 2 = allotments, yards, railway; 3 = houses
+func paint(p: int, c: int, x: float, z: float) -> float:
+	return pixel(p, x, z)[c]
+
+
+func pixel(p: int, x: float, z: float) -> Color:
+	var s := _pics[p].get_width()
+	return _pics[p].get_pixel(clampi(int((x + half) / (2 * half) * s), 0, s - 1), clampi(int((z + half) / (2 * half) * s), 0, s - 1))
+
+
+## What your footsteps sound like here
+var high: Node3D                    # towers you can climb (highground.gd), or null
+var rooms: Node3D                   # the buildings you can go into (rooms.gd), or null
+var lodges: Node3D                  # and those of our own: a level's armouries and inns (lodges.gd), or null
+func underfoot() -> String:
+	var p: Vector3 = walker.global_position
+	if lodges != null and lodges.inside(p) >= 0:
+		return "step_wood"
+	var room: String = rooms.inside(p) if rooms != null else ""
+	if room != "":
+		return "step_hall" if room.begins_with("church") else "step_wood"
+	if p.y > height(p.x, p.z) + 0.5:          # a bridge, a platform
+		return "step_wood" if year in [1241, 1648, 1683, 1794, 1803, 1943] else "step"
+	if season == "winter" or year == 1241:
+		return "step_snow"
+	var a := pixel(0, p.x, p.z)
+	if old_book != "":
+		return "step" if a.r > 0.35 else "step_grass"
+	var b := pixel(1, p.x, p.z)
+	return "step" if a.r + a.g + a.b * 0.8 + b.r > 0.4 else "step_grass"
+
+
+# ------------------------------------------------------------------ light and sky
+func _light() -> void:
+	Look.sky_override = {"sun_elev": float(Settings.args.get("sun", "34")), "sun_az": 128.0, "clouds": 0.40, "fog": 0.00022, "vol": 0.00025, "haze": 0.35, "saturation": 1.14, "contrast": 1.05, "exposure": 1.05, "ambient": 0.85}
+	var we := WorldEnvironment.new()
+	_env = we
+	we.environment = Look.make_environment(biome(), Settings.quality)
+	we.environment.ssr_enabled = false
+	add_child(we)
+	sun = DirectionalLight3D.new()
+	add_child(sun)
+	Look.setup_sun(sun, biome(), Settings.quality)
+	_tune()
+	Trees.again()
+	Settings.changed.connect(_picture)
+
+
+## What the chosen picture (settings.gd PICTURES) means for the light: shadows, corners, mist
+func _tune() -> void:
+	var env := _env.environment
+	var far: float = Settings.of("sun")
+	sun.directional_shadow_max_distance = far
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if far > 200.0 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	if far <= 200.0:
+		sun.directional_shadow_split_1 = 0.16
+		sun.directional_shadow_blend_splits = false
+	elif Settings.picture == "high":                    # (in a town there's always a house in the way: shadows needn't reach as far as in open country)
+		sun.directional_shadow_split_1 = 0.08
+		sun.directional_shadow_split_2 = 0.22
+		sun.directional_shadow_split_3 = 0.50
+		sun.directional_shadow_blend_splits = false
+	env.ssao_enabled = int(Settings.of("corners")) > 0
+	RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM if int(Settings.of("corners")) > 1 else RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
+	env.ssil_enabled = Settings.of("bounce")
+	env.volumetric_fog_enabled = Settings.of("mist")
+	env.volumetric_fog_length = 220.0 if Settings.quality >= 2 else 128.0
+
+
+## Another picture chosen in the settings, in the middle of a game. The hour stays as it is.
+func _picture() -> void:
+	var was := [sun.rotation, sun.light_color, sun.light_energy]
+	Look.setup_sun(sun, biome(), Settings.quality)
+	_tune()
+	sun.rotation = was[0]
+	sun.light_color = was[1]
+	sun.light_energy = was[2]
+	Trees.again()
+
+
+func biome() -> String:
+	return "temperate"
+
+
+# ------------------------------------------------------------------ the ground
+var _ground_mat: ShaderMaterial
+func _ground() -> void:
+	var mat := ShaderMaterial.new()
+	_ground_mat = mat
+	mat.shader = preload("res://shaders/ground.gdshader")
+	if old_book != "":
+		WorkerThreadPool.wait_for_task_completion(_old_pic)
+		_map_pics = [ImageTexture.create_from_image(_old_tex)]
+		mat.set_shader_parameter("pic", _map_pics[0])
+		if year != 1241:
+			_pics = [_old_tex]               # (the grass reads it: tracks, by the houses, fields, woods)
+	for i in 3 if old_book == "" else 0:
+		var im: Image = _pics[i].duplicate()
+		im.generate_mipmaps()
+		_map_pics.append(ImageTexture.create_from_image(im))
+		mat.set_shader_parameter("pic%d" % i, _map_pics[i])
+	mat.set_shader_parameter("rynek", 1.0 if new_rynek() else 0.0)
+	mat.set_shader_parameter("noise_tex", _noise)
+	mat.set_shader_parameter("normal_tex", Look.normal_texture())
+	mat.set_shader_parameter("half_size", half)
+	mat.set_shader_parameter("tropic", 1.0 if map == "haiti" else 0.0)
+	mat.set_shader_parameter("places", 1.0 if map == "grom" else 0.0)
+	if house_book != "":                 # before asphalt: stone setts
+		mat.set_shader_parameter("old_streets", 1.0)
+	mat.set_shader_parameter("river", river)
+	WorkerThreadPool.wait_for_group_task_completion(_ground_job)
+	for c in _ground_bits:
+		_mesh({Mesh.ARRAY_VERTEX: c[0], Mesh.ARRAY_NORMAL: c[1], Mesh.ARRAY_INDEX: _ground_ix}, mat).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# a height map to walk on (scaled evenly, which is all the physics allows)
+	var hs := HeightMapShape3D.new()
+	hs.map_width = n
+	hs.map_depth = n
+	var m := hgt.duplicate()
+	for i in m.size():
+		m[i] /= cell
+	hs.map_data = m
+	var cs := CollisionShape3D.new()
+	cs.shape = hs
+	cs.scale = Vector3.ONE * cell
+	var body := StaticBody3D.new()
+	body.add_child(cs)
+	add_child(body)
+
+
+## The ground in squares of 40 x 40 cells, worked out on other threads while the houses go up
+const STEP := 40
+var _ground_job := -1
+var _ground_bits := []
+var _ground_ix := PackedInt32Array()
+
+
+func _start_ground() -> void:
+	var w := STEP + 1
+	for j in STEP:
+		for i in STEP:
+			var a := j * w + i
+			_ground_ix.append_array([a, a + 1, a + w, a + 1, a + w + 1, a + w])
+	var per := int((n - 1) / STEP)
+	_ground_bits.resize(per * per)
+	_ground_job = WorkerThreadPool.add_group_task(func(q: int) -> void:
+		var ci := (q % per) * STEP
+		var cj := (q / per) * STEP
+		var v := PackedVector3Array()
+		var nn := PackedVector3Array()
+		v.resize(w * w)
+		nn.resize(w * w)
+		var o := 0
+		for j in range(cj, cj + w):
+			for i in range(ci, ci + w):
+				var k := j * n + i
+				v[o] = Vector3(i * cell - half, hgt[k], j * cell - half)
+				nn[o] = Vector3(hgt[k - 1 if i > 0 else k] - hgt[k + 1 if i < n - 1 else k], 2.0 * cell, hgt[k - n if j > 0 else k] - hgt[k + n if j < n - 1 else k]).normalized()
+				o += 1
+		_ground_bits[q] = [v, nn], per * per, -1, false, "ground")
+
+
+func _mesh(parts: Dictionary, mat: Material, far := 0.0) -> MeshInstance3D:
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	for k in parts:
+		arr[k] = parts[k]
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	m.surface_set_material(0, mat)
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	mi.visibility_range_end = far
+	add_child(mi)
+	return mi
+
+
+# ------------------------------------------------------------------ the houses
+func _houses() -> void:
+	var walls := _walls
+	walls.shader = preload("res://shaders/walls.gdshader")
+	walls.set_shader_parameter("noise_tex", _noise)
+	walls.set_shader_parameter("normal_tex", Look.normal_texture())
+	walls.set_shader_parameter("worn", {0: 0.12, 1648: 0.4, 1683: 0.4, 1794: 0.6, 1803: 0.5, 1920: 0.7, 1921: 0.7, 1943: 0.6, 1945: 1.0, 1981: 0.9, 1983: 0.8, 2026: 0.12, 2027: 0.35, 2032: 0.9}.get(year, 0.3))
+	var roofs := _roofs
+	roofs.shader = preload("res://shaders/roofs.gdshader")
+	roofs.set_shader_parameter("noise_tex", _noise)
+	for m in [walls, roofs]:
+		m.set_shader_parameter("snow", 1.0 if year == 1241 else 0.0)
+	var book := map if old_book == "" else old_book
+	var body := StaticBody3D.new()
+	var doorways := Rooms.holes(year)
+	var keys: Array = []
+	for key: String in (head if old_book == "" else old)["toc"]:
+		keys.append([key, book])
+	if house_book != "":
+		for key: String in old["toc"]:
+			keys.append([key, house_book])
+	for kb: Array in keys:
+		var key: String = kb[0]
+		if not (key.begins_with("wall_") or key.begins_with("roof_")):
+			continue
+		var b := _part(key, kb[1])
+		var out: Array = _not_yet(key) if house_book != "" and kb[1] == map else []
+		if not out.is_empty():
+			b = _without(b, out)
+			if b.is_empty():
+				continue
+		if new_rynek() and key.ends_with("_6_5"):                   # the station of 1979 was rebuilt in 2024 (station.gd)
+			b = _without(b, Station.old_one(b, key))
+		if map == "centre" and key.begins_with("wall_"):          # doorways, where you can go in (rooms.gd)
+			b = Rooms.cut(b, key, doorways, self)
+		var c := b.size() / 56                                      # 14 numbers for each corner
+		var v := b.slice(0, c * 12).to_vector3_array()
+		_mesh({Mesh.ARRAY_VERTEX: v, Mesh.ARRAY_NORMAL: b.slice(c * 12, c * 24).to_vector3_array(),
+			Mesh.ARRAY_TEX_UV: b.slice(c * 24, c * 32).to_vector2_array(), Mesh.ARRAY_TEX_UV2: b.slice(c * 32, c * 40).to_vector2_array(),
+			Mesh.ARRAY_COLOR: b.slice(c * 40, c * 56).to_color_array()}, walls if key.begins_with("wall_") else roofs)
+		var sh := ConcavePolygonShape3D.new()
+		sh.backface_collision = true
+		sh.set_faces(v)
+		var cs := CollisionShape3D.new()
+		cs.shape = sh
+		body.add_child(cs)
+	add_child(body)
+
+
+## One piece of the map's houses without some of its corners (from, to)
+## Which of today's triangles weren't there in this year: the concrete blocks, and before 1935 the round church on ul. Warszawska
+func _not_yet(key: String) -> Array:
+	var out: Array = (old["skip"].get(key, []) as Array).duplicate()
+	if year < 1935:
+		out.append_array((old.get("later", {}) as Dictionary).get(key, []))
+		out.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	return out
+
+
+func _without(b: PackedByteArray, skip: Array) -> PackedByteArray:
+	var c := b.size() / 56
+	var keep: Array = []
+	var at := 0
+	for q: Array in skip:
+		if int(q[0]) > at:
+			keep.append([at, int(q[0])])
+		at = int(q[1])
+	if at < c:
+		keep.append([at, c])
+	var out := PackedByteArray()
+	for part: Array in [[0, 12], [12, 12], [24, 8], [32, 8], [40, 16]]:          # corners, normals, uv, uv2, colours: one after another in the file
+		for k: Array in keep:
+			out.append_array(b.slice(c * part[0] + k[0] * part[1], c * part[0] + k[1] * part[1]))
+	return out
+
+
+# ------------------------------------------------------------------ water, bridges, rails
+func _water() -> void:
+	for s in head["water"]:
+		var v := PackedVector3Array()
+		var nn := PackedVector3Array()
+		var uv := PackedVector2Array()
+		var y: float = s["level"]
+		for c in s["cells"]:
+			var x: float = c[0] * cell - half
+			var z: float = c[1] * cell - half
+			for q in [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]:
+				v.append(Vector3(x + q[0] * cell, y, z + q[1] * cell))
+				nn.append(Vector3.UP)
+				uv.append(Vector2(x + q[0] * cell, z + q[1] * cell) / 2048.0)
+		if v.size() > 0:
+			_mesh({Mesh.ARRAY_VERTEX: v, Mesh.ARRAY_NORMAL: nn, Mesh.ARRAY_TEX_UV: uv}, Look.water_material(biome())).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _paintbox(c: Color, rough := 0.85, metal := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	m.metallic = metal
+	return m
+
+
+func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	for p in [a, b, c, a, c, d]:
+		st.add_vertex(p)
+
+
+func _bridges() -> void:
+	var road := SurfaceTool.new()
+	road.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var iron := SurfaceTool.new()
+	iron.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var decks: Array = head["decks"]
+	if old_book != "":                   # (in 1241 only the bridge to the castle; in 1648 the long bridge over the old river)
+		decks = head["decks"].slice(0, 1) if year in [1241, 1803, 1943, 2003] else (old["decks"] as Array).map(func(i: float) -> Dictionary: return head["decks"][int(i)])
+	if decks.is_empty():
+		return
+	for d in decks:
+		var pts: Array[Vector3] = []
+		for p in d["pts"]:
+			pts.append(Vector3(p[0], p[1], p[2]))
+		var hw: float = d["w"] * 0.5
+		var side: Array[Vector3] = []
+		for i in pts.size():
+			var t := (pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)])
+			t.y = 0.0
+			side.append(t.normalized().cross(Vector3.UP) * hw)
+		for e: int in [] if d.get("rail", false) else [0, pts.size() - 1]:
+			var out := pts[e] - pts[1 if e == 0 else pts.size() - 2]
+			out.y = 0.0
+			out = out.normalized()
+			if not _has_ramp(pts[e], out):
+				continue
+			var c := pts[e] + out * RAMP + Vector3.DOWN * RAMP * RAMP_DOWN
+			var under := Vector3.DOWN * 0.95
+			_quad(road, pts[e] - side[e], pts[e] + side[e], c + side[e], c - side[e])
+			for k: float in [1.0, -1.0]:
+				_quad(road, pts[e] + side[e] * k, c + side[e] * k, c + side[e] * k + under, pts[e] + side[e] * k + under)
+		for i in pts.size() - 1:
+			var a := pts[i]
+			var b := pts[i + 1]
+			var sa := side[i]
+			var sb := side[i + 1]
+			var dn := Vector3.DOWN * 0.95
+			_quad(road, a - sa, b - sb, b + sb, a + sa)
+			_quad(road, a + sa, b + sb, b + sb + dn, a + sa + dn)
+			_quad(road, a - sa + dn, b - sb + dn, b - sb, a - sa)
+			_quad(road, a + sa + dn, b + sb + dn, b - sb + dn, a - sa + dn)
+			for s in [1.0, -1.0]:
+				var p0: Vector3 = a + sa * s * 0.98
+				var p1: Vector3 = b + sb * s * 0.98
+				for h in [0.35, 0.7, 1.08]:
+					_bar(iron, p0 + Vector3.UP * h, p1 + Vector3.UP * h, (0.045 if h > 1.0 else 0.025) * (1.0 if old_book == "" else 1.9))
+				var k := maxi(1, int(p0.distance_to(p1) / 2.0))
+				for j in k + 1:
+					var q := p0.lerp(p1, float(j) / k)
+					_bar(iron, q, q + Vector3.UP * 1.1, 0.035 if old_book == "" else 0.075)
+	road.generate_normals()
+	iron.generate_normals()
+	var m1 := _paintbox(Color(0.42, 0.41, 0.39) if old_book == "" else Color(0.36, 0.27, 0.19))
+	m1.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var a1 := road.commit()
+	a1.surface_set_material(0, m1)
+	var mi := MeshInstance3D.new()
+	mi.mesh = a1
+	add_child(mi)
+	mi.create_trimesh_collision()
+	var a2 := iron.commit()
+	var m2 := _paintbox(Color(0.13, 0.20, 0.17), 0.5, 0.3) if old_book == "" else _paintbox(Color(0.30, 0.21, 0.14), 0.95)
+	m2.cull_mode = BaseMaterial3D.CULL_DISABLED
+	a2.surface_set_material(0, m2)
+	var mi2 := MeshInstance3D.new()
+	mi2.mesh = a2
+	mi2.visibility_range_end = 350.0
+	add_child(mi2)
+
+
+func _bar(st: SurfaceTool, a: Vector3, b: Vector3, r: float) -> void:
+	var t := (b - a).normalized()
+	var u := t.cross(Vector3.UP if absf(t.y) < 0.9 else Vector3.RIGHT).normalized() * r
+	var w := t.cross(u).normalized() * r
+	for q in [[u + w, u - w], [u - w, -u - w], [-u - w, -u + w], [-u + w, u + w]]:
+		_quad(st, a + q[0], b + q[0], b + q[1], a + q[1])
+
+
+## Heights along a line that may cross the river: over the water it runs straight from bank to bank
+func _along(line: Array, gap: float) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for i in line.size() - 1:
+		var a := Vector2(line[i][0], line[i][1])
+		var b := Vector2(line[i + 1][0], line[i + 1][1])
+		var k := maxi(1, int(a.distance_to(b) / gap))
+		for j in k:
+			var p := a.lerp(b, float(j) / k)
+			out.append(Vector3(p.x, height(p.x, p.y), p.y))
+	var e: Array = line[-1]
+	out.append(Vector3(e[0], height(e[0], e[1]), e[1]))
+	var i := 0
+	while i < out.size():
+		if out[i].y < river + 3.1:
+			var j := i
+			while j < out.size() and out[j].y < river + 3.1:
+				j += 1
+			var y0 := out[i - 1].y if i > 0 else (out[j].y if j < out.size() else river + 4.0)
+			var y1 := out[j].y if j < out.size() else y0
+			for k in range(i, j):
+				out[k].y = lerpf(y0, y1, float(k - i + 1) / (j - i + 1))
+			i = j
+		i += 1
+	return out
+
+
+func _rails() -> void:
+	var bed := SurfaceTool.new()
+	bed.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var steel := SurfaceTool.new()
+	steel.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var sleeper := BoxMesh.new()
+	sleeper.size = Vector3(2.5, 0.14, 0.24)
+	sleeper.material = _paintbox(Color(0.27, 0.23, 0.20))
+	var spots: Array[Transform3D] = []
+	for line in head["tracks"]:
+		var pts := _along(line, 5.0)
+		var walked := 0.0
+		for i in pts.size() - 1:
+			var a := pts[i] + Vector3.UP * 0.1
+			var b := pts[i + 1] + Vector3.UP * 0.1
+			if maxf(absf(a.x), absf(a.z)) > half - 6.0 or a.distance_to(b) < 0.05:
+				continue
+			var t := (b - a).normalized()
+			var s := t.cross(Vector3.UP).normalized()
+			for o in [0.75, -0.75]:
+				_bar(steel, a + s * o + Vector3.UP * 0.16, b + s * o + Vector3.UP * 0.16, 0.05)
+			var d := a.distance_to(b)
+			while walked < d:
+				spots.append(Transform3D(Basis(s, s.cross(t), t).orthonormalized(), a + t * walked))
+				walked += 0.72
+			walked -= d
+	steel.generate_normals()
+	var m := steel.commit()
+	m.surface_set_material(0, _paintbox(Color(0.32, 0.25, 0.21), 0.45, 0.6))
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	add_child(mi)
+	_many(sleeper, spots, 160.0, 260.0)
+
+
+## Lots of the same thing, in tiles so what's far away isn't drawn
+func _many(mesh: Mesh, spots: Array[Transform3D], tile: float, far: float, colours: PackedColorArray = PackedColorArray()) -> Array:
+	var where := []                     # for each spot: [the MultiMeshInstance3D, which one in it]
+	where.resize(spots.size())
+	var by := {}
+	for i in spots.size():
+		var k := Vector2i(floori(spots[i].origin.x / tile), floori(spots[i].origin.z / tile))
+		if not by.has(k):
+			by[k] = []
+		by[k].append(i)
+	for k in by:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = colours.size() > 0
+		mm.mesh = mesh
+		mm.instance_count = by[k].size()
+		var c := Vector3((k.x + 0.5) * tile, 0.0, (k.y + 0.5) * tile)
+		for j in by[k].size():
+			var tr: Transform3D = spots[by[k][j]]
+			tr.origin -= c
+			mm.set_instance_transform(j, tr)
+			if mm.use_colors:
+				mm.set_instance_color(j, colours[by[k][j]])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.position = c
+		if far > 0.0:
+			mi.visibility_range_end = far + tile * 0.7
+		add_child(mi)
+		for j in by[k].size():
+			where[by[k][j]] = [mi, j]
+	return where
+
+
+# ------------------------------------------------------------------ trees and allotment huts
+var TREE_TILE := float(Settings.args.get("tree-tile", "100"))          # a square of trees gets simpler all at once (props_trees.gd _finish): small squares, so that far ones do
+func _plants() -> void:
+	var by := [[], [], []]
+	for t in (head if old_book == "" else old)["trees"]:
+		if map == "centre" and old_book == "" and (Vector2(t[0], t[1]).distance_to(Vector2(head["park"]["shell"][0], head["park"]["shell"][1])) < 6.5 or Vector2(t[0], t[1]).distance_to(Vector2(-29.6, -356.6)) < 8.0):
+			continue
+		if map == "centre" and old_book == "" and Prison.yard(t[0], t[1], 1.5):
+			continue
+		by[int(t[3]) % 3].append(t)
+	for k in 3:
+		var spots: Array[Transform3D] = []
+		for t in by[k]:
+			var h := hash(Vector2(t[0], t[1]))
+			var s: float = t[2]
+			spots.append(Transform3D(Basis(Vector3.UP, float(h % 628) / 100.0).scaled(Vector3(s, s * (0.9 + float(h % 23) / 100.0), s)), Vector3(t[0], height(t[0], t[1]) - 0.05, t[1])))
+		var groups := {}
+		var far: float = {1241: 620.0}.get(year, 1100.0)
+		if map in ["east", "volhynia"]:       # out east the woods are thick: whole trees near you, simple ones further off
+			far = 110.0
+		if map == "haiti":                   # (the forest up in the hills the same; the palms are few)
+			far = 90.0 if k == 2 else 420.0
+		for q: Array in _many(Trees.tree_mesh(biome(), k), spots, TREE_TILE if far > 400.0 else 200.0, far):
+			groups[q[0]] = true
+		_tree_groups.append(groups.keys())
+		if map in ["east", "volhynia"] or (map == "haiti" and k == 2):
+			var simple := {}
+			for q: Array in _many(_far_tree(k), spots, 200.0, 1100.0):
+				simple[q[0]] = true
+				if not q[0] in _far_groups:
+					_far_groups.append(q[0])
+			for mi: MultiMeshInstance3D in simple:
+				mi.visibility_range_begin = 220.0
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## A tree as seen from far off: a trunk and one lump of leaves the size and colour of the real one (tree_mesh), about 60 triangles
+func _far_tree(k: int) -> Mesh:
+	var real := Trees.tree_mesh(biome(), k)
+	var box := real.get_aabb()
+	var h := box.size.y
+	var w := maxf(box.size.x, box.size.z) * 0.5
+	var sp: String = Trees.species(biome())[k % Trees.species(biome()).size()]
+	var leaf := Color(0.13, 0.22, 0.08) if sp != "pine" else Color(0.08, 0.15, 0.07)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_color(Color(0.22, 0.18, 0.14))
+	_bar(st, Vector3.ZERO, Vector3(0, h * 0.55, 0), h * 0.025)
+	var c := Vector3(0, h * 0.64, 0)                     # one lump of leaves
+	var r := Vector3(w * 0.85, h * (0.30 if sp != "pine" else 0.40), w * 0.85)
+	for j in 4:
+		for m in 6:
+			var p: Array[Vector3] = []
+			for q: Array in [[j, m], [j + 1, m], [j + 1, m + 1], [j, m + 1]]:
+				var th := PI * float(q[0]) / 4.0
+				var ph := TAU * float(q[1]) / 6.0 + 0.5 * float(q[0] % 2)
+				p.append(c + Vector3(sin(th) * cos(ph) * r.x, cos(th) * r.y, sin(th) * sin(ph) * r.z))
+			st.set_color(leaf.lightened(0.10 * float(j < 1)).darkened(0.12 * float(j > 2)))
+			for v: Vector3 in [p[0], p[1], p[2], p[0], p[2], p[3]]:
+				st.add_vertex(v)
+	st.generate_normals()
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.roughness = 1.0
+	var mesh := st.commit()
+	mesh.surface_set_material(0, m)
+	return mesh
+
+
+## The season (asked: one phase can run from winter to summer): "summer" (leaves), "bare" (late March, late November: no
+## leaves, no snow), "winter" (snow on the ground, the roofs and the walls, snowy firs, no grass) or "autumn" (dry, yellowing).
+## Today's town only; 1241 has its own snow.
+var season := "summer"
+var _tree_groups: Array = []
+var _far_groups: Array = []          # the simple trees further off: brown or white in winter
+func benches() -> Array:                # where you could sit down: round the pond, and the long seats on the Rynek
+	return bench_spots + ([Vector2(-9.5, 26.0), Vector2(8.5, 26.0)] if map == "centre" else [])
+
+
+var seasonal: Array = []          # single trees that change with the season too: [MeshInstance3D, which kind]
+func set_season(s: String) -> void:
+	if old_book != "" or s == season or not s in ["summer", "bare", "winter", "autumn"]:
+		return
+	season = s
+	var kinds: Array = Trees.species("temperate")
+	for k in _tree_groups.size():
+		var sp: String = kinds[k % kinds.size()]
+		var mesh: Mesh = Trees.tree_mesh("temperate", k)
+		if s in ["bare", "winter"] and sp != "pine":
+			mesh = Trees.tree_mesh("bare", k)                      # (the same tree, without its leaves)
+		elif s == "winter":
+			mesh = Trees.tree_mesh("snow", 0)
+		for mi: MultiMeshInstance3D in _tree_groups[k]:
+			mi.multimesh.mesh = mesh if s != "autumn" or sp == "pine" else _golden(mesh, k)
+	var plain: StandardMaterial3D = null
+	if s != "summer":
+		plain = StandardMaterial3D.new()
+		plain.albedo_color = {"bare": Color(0.27, 0.24, 0.21), "winter": Color(0.56, 0.57, 0.60), "autumn": Color(0.52, 0.32, 0.11)}[s]
+		plain.roughness = 1.0
+	for mi: MultiMeshInstance3D in _far_groups:
+		if is_instance_valid(mi):
+			mi.material_override = plain
+	for q: Array in seasonal:
+		var bare: bool = s in ["bare", "winter"] and kinds[int(q[1]) % kinds.size()] != "pine"
+		(q[0] as MeshInstance3D).mesh = Trees.tree_mesh("bare" if bare else "temperate", int(q[1]))
+	var snow := 1.0 if s == "winter" else 0.0
+	_walls.set_shader_parameter("snow", snow)
+	_roofs.set_shader_parameter("snow", snow)
+	if _ground_mat:
+		_ground_mat.set_shader_parameter("snow", snow)
+		_ground_mat.set_shader_parameter("dry", {"summer": 0.0, "bare": 0.55, "winter": 0.3, "autumn": 0.8}[s])
+	var g := get_node_or_null("Grass")
+	if g:
+		g.visible = s != "winter"
+	if rynek:
+		rynek.season(s)
+
+
+## The same tree with leaves in the colours of October
+var _gold := {}
+func _golden(mesh: Mesh, k: int) -> Mesh:
+	if not _gold.has(k):
+		var m: Mesh = mesh.duplicate()
+		for i in m.get_surface_count():
+			var a := m.surface_get_material(i)
+			if a is ShaderMaterial and a.shader.resource_path.ends_with("foliage_leaves.gdshader"):
+				var b: ShaderMaterial = a.duplicate()
+				b.set_shader_parameter("tint", [Color(1.9, 0.95, 0.25), Color(2.0, 1.35, 0.30), Color(1.8, 0.70, 0.25)][k % 3])
+				m.surface_set_material(i, b)
+		_gold[k] = m
+	return _gold[k]
+
+
+var rynek: Node3D
+var lamp_glow: StandardMaterial3D
+var lamp_spots: Array = []          # where the street lamps shine (landmarks.gd puts them in)
+## Rebuilt in the summer and autumn of 2026: today and later (scripts/rynek.gd)
+func new_rynek() -> bool:
+	return map == "centre" and (year == 0 or year >= 2026)
+
+
+func _huts() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var w := 1.9
+	var l := 1.6
+	var h := 2.1
+	var c := [Vector3(-w, -0.5, -l), Vector3(w, -0.5, -l), Vector3(w, -0.5, l), Vector3(-w, -0.5, l), Vector3(-w, h, -l), Vector3(w, h, -l), Vector3(w, h, l), Vector3(-w, h, l)]
+	var r0 := Vector3(-w, h + 0.95, 0)
+	var r1 := Vector3(w, h + 0.95, 0)
+	st.set_color(Color.WHITE)
+	for q in [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]:
+		_quad(st, c[q[0]], c[q[1]], c[q[2]], c[q[3]])
+	for t in [c[4], r0, c[7], c[5], c[6], r1]:
+		st.add_vertex(t)
+	st.set_color(Color(0.42, 0.26, 0.20))
+	var o := Vector3(0.25, 0, 0)
+	_quad(st, c[4] - o + Vector3(0, -0.15, -0.25), c[5] + o + Vector3(0, -0.15, -0.25), r1 + o, r0 - o)
+	_quad(st, r0 - o, r1 + o, c[6] + o + Vector3(0, -0.15, 0.25), c[7] - o + Vector3(0, -0.15, 0.25))
+	st.set_color(Color(0.22, 0.17, 0.13))
+	_quad(st, Vector3(-0.42, 0, l + 0.02), Vector3(0.42, 0, l + 0.02), Vector3(0.42, 1.85, l + 0.02), Vector3(-0.42, 1.85, l + 0.02))
+	st.generate_normals()
+	var m := st.commit()
+	var mat := _paintbox(Color.WHITE)
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.surface_set_material(0, mat)
+	var spots: Array[Transform3D] = []
+	var cols := PackedColorArray()
+	var pal := [Color(0.55, 0.38, 0.24), Color(0.36, 0.45, 0.33), Color(0.72, 0.66, 0.50), Color(0.45, 0.30, 0.20), Color(0.40, 0.48, 0.55), Color(0.62, 0.30, 0.22)]
+	for u in head["huts"]:
+		spots.append(Transform3D(Basis(Vector3.UP, u[2]), Vector3(u[0], height(u[0], u[1]), u[1])))
+		cols.append(pal[absi(hash(u[0])) % pal.size()])
+	_many(m, spots, 200.0, 700.0, cols)
+
+
+# ------------------------------------------------------------------ things made by hand
+func _street_things() -> void:
+	_column(Vector3(-1.0, height(-1.0, 3.5), 3.5))
+	if year != 2027:                     # (in the Fall there's no flag on the castle until the last stage)
+		_flag(Vector3(70.0, 0, -449.0), 19.0)
+	for c in head["chimneys"]:
+		if absf(c[0]) < half and absf(c[1]) < half:
+			var cy := CylinderMesh.new()
+			cy.height = c[2]
+			cy.top_radius = 0.7 + c[2] * 0.012
+			cy.bottom_radius = 1.1 + c[2] * 0.025
+			cy.material = _paintbox(Color(0.74, 0.62, 0.36) if absf(c[0] - 1.5) < 3.0 and absf(c[1] + 472.0) < 4.0 else Color(0.50, 0.27, 0.20))
+			var mi := MeshInstance3D.new()
+			mi.mesh = cy
+			mi.position = Vector3(c[0], height(c[0], c[1]) + c[2] * 0.5 - 0.5, c[1])
+			add_child(mi)
+	# land beyond the edge of the map, so the world doesn't end in a drop
+	var far := PlaneMesh.new()
+	far.size = Vector2(16000, 16000)
+	far.material = _paintbox(Color(0.33, 0.38, 0.22), 1.0)
+	var fm := MeshInstance3D.new()
+	fm.mesh = far
+	fm.position.y = river - 3.5
+	add_child(fm)
+
+
+func _flag(at: Vector3, tall: float) -> void:
+	var y := height(at.x, at.z)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_bar(st, Vector3(0, 20, 0), Vector3(0, tall + 5.0, 0), 0.07)
+	st.generate_normals()
+	var pole := MeshInstance3D.new()
+	pole.mesh = st.commit()
+	pole.mesh.surface_set_material(0, _paintbox(Color(0.8, 0.8, 0.78), 0.4))
+	pole.position = Vector3(at.x, y, at.z)
+	add_child(pole)
+	for i in 2:
+		var q := PlaneMesh.new()
+		q.size = Vector2(4.2, 1.3)
+		q.subdivide_width = 16
+		q.orientation = PlaneMesh.FACE_Z
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://scripts/data/made.gd").shader("flag")
+		m.set_shader_parameter("c", Vector3(0.93, 0.93, 0.92) if i == 0 else Vector3(0.78, 0.05, 0.12))
+		q.material = m
+		var mi := MeshInstance3D.new()
+		mi.mesh = q
+		mi.position = Vector3(at.x + 2.15, y + tall + 4.2 - i * 1.3, at.z)
+		add_child(mi)
+
+
+## The Column of Our Lady on the Rynek (1725-27): steps, a carved base, a twisting cloud column, the gilded figure
+func _column(at: Vector3) -> void:
+	var stone := _paintbox(Color(0.74, 0.655, 0.52), 0.95)
+	var gold := _paintbox(Color(0.86, 0.64, 0.25), 0.35, 0.85)
+	var add := func(m: Mesh, y: float, mat: Material, x := 0.0, z := 0.0, turn := 0.0) -> void:
+		var mi := MeshInstance3D.new()
+		mi.mesh = m
+		mi.material_override = mat
+		mi.position = at + Vector3(x, y, z)
+		mi.rotation.y = turn
+		add_child(mi)
+	for i in 3:
+		var b := CylinderMesh.new()
+		b.radial_segments = 6
+		b.top_radius = 4.3 - i * 0.62
+		b.bottom_radius = b.top_radius + 0.05
+		b.height = 0.28
+		add.call(b, 0.1 + i * 0.26, stone, 0.0, 0.0, PI / 6)
+	for q: Array in [[1.75, 1.55, 1.5, 1.4], [1.95, 1.75, 0.26, 2.2], [1.25, 1.62, 1.9, 3.2], [1.80, 1.45, 0.34, 4.3], [0.95, 1.2, 0.7, 4.8]]:      # the base: it swells and draws in, like the real one
+		var bx := CylinderMesh.new()
+		bx.radial_segments = 6
+		bx.top_radius = q[0]
+		bx.bottom_radius = q[1]
+		bx.height = q[2]
+		add.call(bx, q[3], stone, 0.0, 0.0, PI / 6)
+	for k in 3:                                   # three saints round the base
+		var a := k * TAU / 3.0 + 0.5
+		_figure(at + Vector3(cos(a) * 1.75, 2.35, sin(a) * 1.75), 2.2, stone, -a + PI / 2)
+	var puff := SphereMesh.new()                  # clouds winding up the column, thick and lumpy, with little angels' heads looking out of them
+	puff.radius = 1.0
+	puff.height = 1.7
+	puff.radial_segments = 14
+	puff.rings = 7
+	puff.material = stone
+	var lumps: Array[Transform3D] = []
+	for i in 96:
+		var f := i / 95.0
+		var a := f * TAU * 9.0 + 0.7 * float((i * 5) % 3)
+		var s := lerpf(0.60, 0.40, f) * (0.62 + 0.5 * float((i * 7) % 5) / 5.0)
+		var out := lerpf(0.62, 0.40, f) * (0.9 + 0.30 * sin(f * TAU * 4.0))
+		lumps.append(Transform3D(Basis(Vector3.UP, a).scaled(Vector3(s, s * 0.9, s)), at + Vector3(cos(a) * out, 5.1 + f * 6.6, sin(a) * out)))
+		if i % 8 == 3:
+			lumps.append(Transform3D(Basis().scaled(Vector3.ONE * 0.17), at + Vector3(cos(a) * (out + s * 0.92), 5.2 + f * 6.6, sin(a) * (out + s * 0.92))))
+	_many(puff, lumps, 200.0, 900.0)
+	var core := CylinderMesh.new()
+	core.top_radius = 0.42
+	core.bottom_radius = 0.72
+	core.height = 7.4
+	add.call(core, 8.6, stone)
+	_figure(at + Vector3(0, 11.9, 0), 3.3, stone, 0.0)
+	_figure(at + Vector3(0.50, 13.3, -0.20), 1.15, stone, 0.6)          # the child on her arm
+	var halo := TorusMesh.new()
+	halo.inner_radius = 0.46
+	halo.outer_radius = 0.56
+	var hi := MeshInstance3D.new()
+	hi.mesh = halo
+	hi.material_override = gold
+	hi.position = at + Vector3(0, 15.0, 0)
+	hi.rotation.x = PI / 2
+	add_child(hi)
+	var st := SurfaceTool.new()                   # the iron fence
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 6:                                   # (six-sided, seen from above)
+		var a := Vector3(cos(i * TAU / 6), 0, sin(i * TAU / 6)) * 5.0
+		var b := Vector3(cos((i + 1) * TAU / 6), 0, sin((i + 1) * TAU / 6)) * 5.0
+		for h in [0.18, 0.98]:
+			_bar(st, a + Vector3.UP * h, b + Vector3.UP * h, 0.022)
+		for j in 22:
+			var p := a.lerp(b, j / 22.0)
+			_bar(st, p, p + Vector3.UP * (1.3 if j == 0 else 1.12), 0.035 if j == 0 else 0.012)
+	st.generate_normals()
+	var fence := MeshInstance3D.new()
+	fence.mesh = st.commit()
+	fence.mesh.surface_set_material(0, _paintbox(Color(0.05, 0.05, 0.055), 0.5, 0.5))
+	fence.position = at
+	add_child(fence)
+	var body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 4.9
+	cyl.height = 3.0
+	cs.shape = cyl
+	body.add_child(cs)
+	body.position = at + Vector3.UP
+	add_child(body)
+
+
+func _figure(at: Vector3, tall: float, mat: Material, turn: float) -> void:
+	var s := tall / 1.8
+	for q in [[0.34, 0.16, 1.25, 0.62], [0.20, 0.22, 0.5, 1.28]]:
+		var c := CylinderMesh.new()
+		c.bottom_radius = q[0] * s
+		c.top_radius = q[1] * s
+		c.height = q[2] * s
+		var mi := MeshInstance3D.new()
+		mi.mesh = c
+		mi.material_override = mat
+		mi.position = at + Vector3(0, q[3] * s, 0)
+		mi.rotation = Vector3(0.05, turn, 0.04)
+		add_child(mi)
+	var hd := SphereMesh.new()
+	hd.radius = 0.14 * s
+	hd.height = 0.32 * s
+	var m2 := MeshInstance3D.new()
+	m2.mesh = hd
+	m2.material_override = mat
+	m2.position = at + Vector3(0.03 * s, 1.68 * s, 0)
+	add_child(m2)
+
+
+## The street you're standing in, by its real name
+func street_at(x: float, z: float) -> String:
+	var best := 16.0
+	var name_ := ""
+	var p := Vector2(x, z)
+	for nm in head["streets"]:
+		for line in head["streets"][nm]:
+			for i in line.size() - 1:
+				var q := Geometry2D.get_closest_point_to_segment(p, Vector2(line[i][0], line[i][1]), Vector2(line[i + 1][0], line[i + 1][1]))
+				var d := q.distance_to(p)
+				if d < best:
+					best = d
+					name_ = nm
+	return name_
+
+
+# ------------------------------------------------------------------ checks

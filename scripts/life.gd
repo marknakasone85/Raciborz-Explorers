@@ -1,0 +1,1047 @@
+extends Node
+## Your life in Racibórz (/root/Town/Life): the clock and the days, your money, your basket, what stands in your flat, the job you've taken, the places you've been, and what F does where you are.
+## Kept in Profile.data["life"] and saved whenever something changes. Nothing here can be lost or failed: what you miss comes round again.
+##   use(): F        offer(): what F would do, [English, Polish] or []        ideas(): the three things "What now?" suggests        lead(...): shows the way somewhere
+
+const Foods := preload("res://scripts/data/foods.gd")
+const People := preload("res://scripts/data/people.gd")
+const Places := preload("res://scripts/data/places.gd")
+const Words := preload("res://scripts/data/words.gd")
+const Folk := preload("res://scripts/folk.gd")
+const Year := preload("res://scripts/data/year.gd")
+const PACE := 1.2                     # minutes of the game in a second: a day from half past seven to ten in the evening takes twelve minutes (asked: the year goes by fast)
+const LATE := 22 * 60                 # then the clock waits until you've gone to bed
+const MORNING := 7 * 60 + 30
+const OWN_BIKE := 45                  # what the blue bicycle costs
+## The light at each hour: [minute, zenith, horizon, haze, how bright the sky, the light from all round, the sun, its colour, how high it stands, where, fog, lit windows]
+const SKY := [
+	[330, Color(0.10, 0.16, 0.34), Color(0.52, 0.42, 0.48), Color(0.40, 0.40, 0.50), 0.50, 0.95, 0.35, Color(1.0, 0.70, 0.52), 4.0, -70.0, 0.0016, 0.6],
+	[420, Color(0.24, 0.42, 0.74), Color(0.98, 0.80, 0.62), Color(0.88, 0.78, 0.70), 0.88, 0.85, 1.7, Color(1.0, 0.82, 0.62), 13.0, -52.0, 0.0011, 0.0],
+	[540, Color(0.22, 0.42, 0.80), Color(0.76, 0.84, 0.92), Color(0.82, 0.86, 0.90), 1.0, 0.80, 2.15, Color(1.0, 0.92, 0.80), 30.0, -28.0, 0.00035, 0.0],
+	[780, Color(0.20, 0.41, 0.80), Color(0.70, 0.81, 0.93), Color(0.78, 0.84, 0.90), 1.0, 0.74, 2.05, Color(1.0, 0.95, 0.86), 50.0, 20.0, 0.00022, 0.0],
+	[1020, Color(0.22, 0.40, 0.74), Color(0.80, 0.82, 0.84), Color(0.84, 0.82, 0.80), 0.98, 0.85, 2.4, Color(1.0, 0.90, 0.74), 32.0, 66.0, 0.00028, 0.0],
+	[1170, Color(0.18, 0.27, 0.52), Color(1.0, 0.68, 0.42), Color(0.84, 0.62, 0.50), 0.76, 1.10, 1.6, Color(1.0, 0.68, 0.40), 9.0, 96.0, 0.0007, 0.25],
+	[1240, Color(0.09, 0.13, 0.30), Color(0.58, 0.40, 0.44), Color(0.34, 0.32, 0.42), 0.80, 3.6, 0.70, Color(1.0, 0.62, 0.44), 6.0, 104.0, 0.0010, 0.8],
+	[1300, Color(0.040, 0.060, 0.15), Color(0.12, 0.16, 0.28), Color(0.10, 0.13, 0.21), 0.46, 6.5, 0.85, Color(0.62, 0.74, 1.0), 44.0, 200.0, 0.0011, 1.0],
+]
+
+signal changed
+
+var town: Node3D
+var day := 1
+var minute := float(MORNING)
+var money := 20
+var bag: Array = []
+var home: Array = []
+var been: Array = []                  # names of places
+var told := {}                        # things you've already been told: "letter", "thanks_zofia"...
+var BAG := 8                          # so much fits into your basket (more with a bicycle of your own)
+var round_: Array = []                # who's waiting for the loaves you're carrying
+var job := "":                        # the next of them, or ""
+	get: return round_[0] if not round_.is_empty() else ""
+var warm := 0.0                       # how long the bread stays warm (seconds)
+var warm_all := 1.0
+var loaves := 0                       # how many you've taken to people
+var hot := 0                          # and how many of them were still warm
+var stars := {}                       # who -> 0 to 3
+var today := {}                       # who -> how often you've played with them today (each time pays a little less)
+var pocket := {}                      # small things: feed, grain, kibble, stick, leaf -> how many
+var seen := {}                        # animals in the spotter's book -> the day
+var figa: Node3D                      # Pan Walenty's monkey, and his accordion
+var box: Node3D
+var guide: Array = []                 # [[English, Polish], Vector3]: where the pillar of light stands
+var trail: Array = []                 # the way there, corner by corner (ways.gd)
+var folk := {}                        # who -> their figure
+var _pillar: MeshInstance3D
+var _sky_t := 0.0
+var _look_t := 0.0
+var _here: Array = []                 # offer(), looked up a few times a second
+
+
+static func saves() -> bool:
+	return not Settings.has_arg("test") or Settings.has_arg("profile")
+
+
+func begin() -> void:
+	_load()
+	for who: String in People.LIST:
+		if str(People.LIST[who].get("map", "centre")) == town.map:
+			_stand(who)
+	if town.map == "centre":
+		_furnish()
+	else:
+		today["forest"] = 1
+	town.bikes.bring_home()
+	town.hud.refresh()
+	paint_sky()
+	var to: Array = Places.arrive
+	Places.arrive = []
+	if not to.is_empty():
+		put_at(to)
+	elif town.flat and not Settings.has_arg("place"):
+		town.walker.place(town.flat.start(), town.flat.start_way())
+	if not told.has("letter") and town.flat and to.is_empty():
+		town.hud.tell("Your new flat! There's a letter on the table.", "Twoje nowe mieszkanie! Na stole leży list.")
+
+
+# ------------------------------------------------------------------ keeping it
+func _load() -> void:
+	var d: Dictionary = Profile.data["life"] if saves() else {}
+	day = maxi(1, int(d.get("day", first_day())))
+	minute = clampf(float(d.get("minute", MORNING)), 0.0, LATE)
+	money = maxi(0, int(d.get("money", 20)))
+	loaves = maxi(0, int(d.get("loaves", 0)))
+	hot = maxi(0, int(d.get("hot", 0)))
+	round_ = (d.get("round", []) as Array).filter(func(s: Variant) -> bool: return People.LIST.has(str(s)) and People.LIST[str(s)].has("loaf"))
+	stars.clear()
+	for k: Variant in d.get("stars", {}):
+		stars[str(k)] = clampi(int(d["stars"][k]), 0, 3)
+	today = d.get("today", {}) if d.get("today") is Dictionary else {}
+	pocket.clear()
+	for k: Variant in d.get("pocket", {}):
+		pocket[str(k)] = clampi(int(d["pocket"][k]), 0, 99)
+	seen.clear()
+	for k: Variant in d.get("seen", {}):
+		seen[str(k)] = int(d["seen"][k])
+	town.snaps.unpack(d.get("photos"))
+	told = d.get("told", {}) if d.get("told") is Dictionary else {}
+	for q: Array in [["bag", bag], ["home", home]]:
+		q[1].clear()
+		for f: Variant in d.get(q[0], []):
+			if Foods.LIST.has(str(f)) and not (q[0] == "home" and str(f) in home):
+				q[1].append(str(f))
+	been = (d.get("been", []) as Array).map(func(s: Variant) -> String: return str(s))
+
+
+## The seventh of January. Tests of things there are only in summer begin in July (--day=14), unless they say otherwise
+func first_day() -> int:
+	if Settings.has_arg("day"):
+		return int(Settings.arg("day"))
+	return 14 if Settings.has_arg("test") and not str(Settings.arg("test")) in ["play", "play2", "playyear"] else 1
+
+
+func is_open(what: String) -> bool:
+	return Year.open(what, day)
+
+
+## In a friend's town (Wi-Fi) it's their day and their clock; your own calendar waits at home, and everything you earn is yours
+var _own: Array = []                                                       # [my day, my minute] while I'm visiting
+func guest() -> bool:
+	return Net.is_online() and not multiplayer.is_server()
+
+
+func visit(d: int, m: float) -> void:
+	if _own.is_empty():
+		_own = [day, minute]
+	var other := d != day
+	day = d
+	if other or absf(minute - m) > 4.0:
+		minute = m
+		paint_sky()
+	if other:
+		today.clear()
+		var t: Dictionary = _tired()
+		for k: Variant in t.keys():
+			t[k] = maxf(0.0, float(t[k]) - 2.0)
+		new_morning()
+		town.hud.tell("A new day: %s" % Year.text(day)[0], "Nowy dzień: %s" % Year.text(day)[1])
+
+
+func save() -> void:
+	changed.emit()
+	if town.hud:
+		town.hud.refresh()
+	if saves():
+		Profile.data["life"] = {"day": day if _own.is_empty() else _own[0], "minute": minute if _own.is_empty() else _own[1], "money": money, "loaves": loaves, "hot": hot, "round": round_, "stars": stars, "today": today, "pocket": pocket, "seen": seen, "told": told, "bag": bag, "home": home, "been": been, "photos": town.snaps.pack()}
+		Profile.save()
+
+
+func start_again() -> void:
+	town.snaps.forget_all()
+	Profile.data["life"] = {}
+	Profile.save()
+
+
+# ------------------------------------------------------------------ the clock
+func part_of_day() -> String:
+	var m := sun_minute()
+	return "night" if m >= 1265 or m < 330 else ("dawn" if m < 450 else ("dusk" if m >= 1150 else "day"))
+
+
+## The hour as the sun sees it: in winter it's dark at four, in June light until nine. Everything about light and dusk asks this
+func sun_minute() -> float:
+	var s := float(Year.sunset(day))
+	if minute <= 720.0:
+		return minute
+	return remap(minute, 720.0, s, 720.0, 1170.0) if minute < s else minf(1320.0, 1170.0 + (minute - s) * 1.35)
+
+
+func clock() -> String:
+	return "%d:%02d" % [int(minute) / 60, int(minute) % 60 / 5 * 5]
+
+
+func weekday() -> int:
+	return Year.weekday(day)
+
+
+func late() -> bool:
+	return minute >= 21 * 60
+
+
+func to_bed() -> void:
+	if guest():
+		town.hud.tell("In this town %s says when it's morning." % Net.player_name(1), "W tym mieście o poranku decyduje %s." % Net.player_name(1))
+		return
+	day += 1
+	minute = MORNING
+	today.clear()
+	var t: Dictionary = _tired()
+	for k: Variant in t.keys():                                    # (by and by it's fun again, and pays)
+		t[k] = maxf(0.0, float(t[k]) - 2.0)
+		if t[k] <= 0.0:
+			t.erase(k)
+	town.bikes.own_now = false if town.walker.ride != "bike" else town.bikes.own_now
+	town.bikes.bring_home()
+	paint_sky()
+	save()
+	new_morning()
+	town.hud.good_night(day)
+
+
+## Whatever begins anew with the day
+func new_morning() -> void:
+	lead([])
+	if town.maluch:
+		town.maluch.go_home()
+	if town.wardrobe:
+		town.wardrobe.new_day()
+	if town.garden:
+		town.garden.show_beds()
+
+
+## After the good night: what day it is, and who needs a hand
+func morning() -> void:
+	var f: Dictionary = town.feasts.info()
+	if f.is_empty() or town.feasts.done_today():
+		var i := 1
+		while i < 4 and Year.feast(day + i) == "":
+			i += 1
+		if Year.feast(day + i) != "" and town.map == "centre":
+			var n: Array = town.feasts.Data.LIST[Year.feast(day + i)]["name"]
+			town.hud.tell("Today's free. Next comes: %s." % n[0], "Dziś masz wolne. Następne święto: %s." % n[1])
+		return
+	var who: String = f["who"]
+	town.hud.ask([Year.text(day)[0], Year.text(day)[1]], ["Today: %s! %s needs a hand." % [f["name"][0], People.LIST[who]["name"]], "Dziś: %s! Potrzebna pomoc: %s." % [f["name"][1], People.LIST[who]["name"]]], [["Show me the way!", "Pokaż mi drogę!", town.feasts.show_way], ["Later", "Później", func() -> void: pass]])
+
+
+func paint_sky() -> void:
+	var m := clampf(sun_minute(), SKY[0][0], SKY[-1][0])
+	var i := 0
+	while i < SKY.size() - 2 and m > SKY[i + 1][0]:
+		i += 1
+	var k := inverse_lerp(SKY[i][0], SKY[i + 1][0], m)
+	k = smoothstep(0.0, 1.0, k)
+	var v: Array = []
+	for j in SKY[i].size():
+		v.append(lerp(SKY[i][j], SKY[i + 1][j], k))
+	if i == SKY.size() - 2:                                       # (the sun's gone down, and the moon comes up on the other side: never through the middle)
+		v[8] = lerpf(SKY[i][8], -6.0, k * 2.0) if k < 0.5 else lerpf(20.0, SKY[i + 1][8], k * 2.0 - 1.0)
+		v[9] = SKY[i][9] if k < 0.5 else SKY[i + 1][9]
+		v[6] = lerpf(SKY[i][6], 0.0, k * 2.0) if k < 0.5 else lerpf(0.0, SKY[i + 1][6], k * 2.0 - 1.0)
+	var env: Environment = town._env.environment
+	var sky: ShaderMaterial = env.sky.sky_material
+	sky.set_shader_parameter("zenith_color", v[1])
+	sky.set_shader_parameter("horizon_color", v[2])
+	sky.set_shader_parameter("haze_color", v[3])
+	sky.set_shader_parameter("sky_energy", v[4])
+	sky.set_shader_parameter("overcast_color", (v[3] as Color).lerp(v[2], 0.4))
+	env.fog_light_color = v[3]
+	env.fog_light_energy = v[4]
+	env.fog_density = v[10]
+	town.sun.light_color = v[7]
+	town.sun.light_energy = v[6]
+	town.sun.rotation = Vector3(-deg_to_rad(v[8]), deg_to_rad(v[9]), 0)
+	town._walls.set_shader_parameter("night", v[11])
+	_dark = v[11]
+	_eyes(0.0)
+
+
+## The street lamps nearest to you give light after dark (a few lights that move with you: a lamp each would be too much for a laptop)
+var _dark := 0.0
+# how deep in the wood you are: your eyes get used to it
+var _shade := 0.0
+var _lit: Array[OmniLight3D] = []
+func _street_lamps() -> void:
+	if _lit.is_empty():
+		for i in 6:
+			var o := OmniLight3D.new()
+			o.light_color = Color(1.0, 0.76, 0.46)
+			o.omni_range = 13.0
+			o.omni_attenuation = 1.2
+			add_child(o)
+			_lit.append(o)
+	if town.lamp_glow:
+		town.lamp_glow.emission_energy_multiplier = 3.0 * _dark
+	var p: Vector3 = town.walker.global_position
+	var near_: Array = town.lamp_spots.filter(func(q: Vector3) -> bool: return absf(q.x - p.x) < 60.0 and absf(q.z - p.z) < 60.0)
+	near_.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(p) < b.distance_squared_to(p))
+	for i in _lit.size():
+		_lit[i].visible = _dark > 0.3 and i < near_.size() and i < int(Settings.of("lamps"))
+		if _lit[i].visible:
+			_lit[i].global_position = near_[i]
+			_lit[i].light_energy = 2.6 * _dark * clampf((62.0 - near_[i].distance_to(p)) / 25.0, 0.0, 1.0)
+
+
+## Under the trees your eyes get used to the shade; after dark you carry a torch
+var _torch: OmniLight3D
+func _eyes(dt: float) -> void:
+	if _torch == null and town.walker:
+		_torch = OmniLight3D.new()
+		_torch.light_color = Color(1.0, 0.86, 0.66)
+		_torch.omni_range = 12.0
+		_torch.omni_attenuation = 1.1
+		_torch.position = Vector3(0.25, -0.1, -0.5)
+		town.walker.cam.add_child(_torch)
+	if _torch:
+		_torch.light_energy = 1.5 * clampf((_dark - 0.35) * 2.0, 0.0, 1.0)
+		_torch.visible = _torch.light_energy > 0.01
+		if town.rooms and town.rooms.inside(town.walker.cam.global_position) != "":
+			_torch.visible = false
+	if town.walker and not (town.rooms and town.rooms.inside(town.walker.cam.global_position) != ""):
+		var eye: Vector3 = town.walker.cam.global_position
+		_shade = move_toward(_shade, clampf(town.pixel(1, eye.x, eye.z).b, 0.0, 1.0), dt * 0.8)
+	var night := clampf((_dark - 0.3) / 0.6, 0.0, 1.0)            # (all the light from round about comes from the sky's picture; in the shade and at night some of our own is mixed in)
+	var env: Environment = town._env.environment
+	env.ambient_light_sky_contribution = 1.0 - 0.6 * maxf(_shade, night)
+	env.ambient_light_color = Color(0.72, 0.80, 0.70).lerp(Color(0.40, 0.52, 0.85), night)
+	env.ambient_light_energy = lerpf(2.1, 0.85, night)
+
+
+func _process(dt: float) -> void:
+	if minute < LATE:
+		var was := int(minute)
+		minute = minf(LATE, minute + dt * PACE)
+		if was < 21 * 60 and int(minute) >= 21 * 60:
+			town.hud.tell("It's getting late. Your bed's waiting, whenever you like.", "Robi się późno. Łóżko już na ciebie czeka, kiedy zechcesz.")
+		_sky_t -= dt
+		if _sky_t <= 0.0:
+			_sky_t = 1.5
+			paint_sky()
+	if job != "":
+		warm = maxf(0.0, warm - dt)
+	_eyes(dt)
+	_trail(dt)
+	_look_t -= dt
+	if _look_t <= 0.0:
+		_look_t = 0.15
+		_look_round()
+		_street_lamps()
+	for who: String in folk:                                      # they turn to you when you come near
+		var f: Node3D = folk[who]
+		var d: Vector3 = town.walker.global_position - f.global_position
+		var near_: bool = Vector2(d.x, d.z).length() < 5.0 and f.state == "talk"
+		f.rotation.y = lerp_angle(f.rotation.y, atan2(-d.x, -d.z) if near_ else float(f.get_meta("way")), minf(1.0, dt * 4.0))
+
+
+# ------------------------------------------------------------------ people
+func _stand(who: String) -> void:
+	var q: Dictionary = People.LIST[who]
+	var f := Folk.new()
+	f.setup(q["kind"], q["n"], str(q.get("age", "")))
+	f.hold("")
+	if q.has("summer"):
+		preload("res://scripts/summer.gd").wear(f, q["summer"], q.get("shorts", Color(0.12, 0.18, 0.36)), q["kind"] == "today_w", q.get("top", "shirt"))
+		if who == "tomek":                                            # what lifeguards have on their backs
+			var b := Label3D.new()
+			b.text = "RATOWNIK"
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			b.font_size = 64
+			b.pixel_size = 0.00072
+			b.outline_size = 0
+			b.position = Vector3(0, 1.27, 0.152)
+			f._body.add_child(b)
+	f.state = "talk"
+	add_child(f)
+	var p: Vector2 = q["at"]
+	f.global_position = Vector3(p.x, town.floor_at(p.x, p.y), p.y)
+	f.rotation.y = -deg_to_rad(q["look"])
+	f.set_meta("way", f.rotation.y)
+	folk[who] = f
+	var l := Label3D.new()                                         # their name, when you're near enough to talk
+	l.text = q["name"]
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.font_size = 44
+	l.pixel_size = 0.0036
+	l.outline_size = 12
+	l.outline_modulate = Color(0.08, 0.10, 0.20)
+	l.position.y = 2.02
+	l.visibility_range_end = 14.0
+	l.layers = town.snaps.HIDE
+	f.add_child(l)
+
+
+## A stray and a person both within reach: is it the person you're looking at?
+func _facing_somebody() -> bool:
+	var who := near_person()
+	if who == "":
+		return false
+	var w: Node3D = town.walker
+	var at_ := func(p: Vector3) -> float: return (-w.global_basis.z).dot(((p - w.global_position) * Vector3(1, 0, 1)).normalized())
+	var best := -1.0
+	for q: Array in town.critters.strays:
+		if q[0].global_position.distance_to(w.global_position) < 2.7:
+			best = maxf(best, at_.call(q[0].global_position))
+	return at_.call(folk[who].global_position) >= best
+
+
+func near_person() -> String:
+	for who: String in folk:
+		if folk[who].visible and folk[who].global_position.distance_to(town.walker.global_position) < 3.2:
+			return who
+	return ""
+
+
+# ------------------------------------------------------------------ what's here
+func _look_round() -> void:
+	_here = _offer()
+	var p: Vector3 = town.walker.global_position
+	if not guide.is_empty() and Vector2(guide[1].x - p.x, guide[1].z - p.z).length() < 2.4:
+		lead([])
+	for q: Array in Places.LIST:
+		if q[0] == town.map and not q[1][0] in been and not town.walker.flying and Vector2(q[2] - p.x, q[3] - p.z).length() < 14.0:
+			been.append(q[1][0])
+			money += 3
+			save()
+			Sfx.near("coin")
+			town.hud.tell("A new place: %s!  +3 zł" % q[1][0], "Nowe miejsce: %s!  +3 zł" % q[1][1])
+			break
+
+
+func offer() -> Array:
+	return _here
+
+
+## [what the button does, English, Polish]
+func _offer() -> Array:
+	var w: CharacterBody3D = town.walker
+	if w.flying or not w.ride in ["", "bike"]:
+		return []
+	if w.ride == "bike":                                          # (from the saddle: whoever's waiting for bread, or plays something; otherwise F gets you off)
+		var by := near_person()
+		return _to_say(by) if by in round_ or by != "" and People.LIST[by].has("game") else []
+	if town.party:
+		var h: Array = town.party.offer(w.global_position)
+		if not h.is_empty():
+			return h
+	if town.flat:
+		var h: Array = town.feasts.offer(w.global_position)
+		if not h.is_empty():
+			return h
+		h = town.gear.offer(w.global_position)            # (the chest, and the stove, before the shelves)
+		if h.is_empty():
+			h = town.fishing.offer(w.global_position)
+		if h.is_empty():
+			h = town.wardrobe.offer(w.global_position)
+		if not h.is_empty():
+			return h
+		h = town.flat.offer(w.global_position)
+		if not h.is_empty():
+			return h
+	var c: Array = town.critters.offer(w.global_position)          # (a stray sits by somebody: it comes first)
+	if not c.is_empty() and c[0] in ["critters:stray", "critters:hungry"] and not _facing_somebody():
+		return c
+	for n: Node in [town.feasts, town.gear, town.fishing]:                        # (a feast, the chest, the end of a jetty)
+		if n:
+			var b: Array = n.offer(w.global_position)
+			if not b.is_empty():
+				return b
+	var who := near_person()
+	if who != "":
+		return _to_say(who)
+	for n: Node in [town.garden, town.stars] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
+		if n:
+			var b: Array = n.offer(w.global_position)
+			if not b.is_empty():
+				return b
+	if town.rooms:
+		var room: String = town.rooms.inside(w.global_position)
+		var k := room.trim_prefix("shop_")
+		if Foods.SHOPS.has(k) and w.global_position.distance_to(town.rooms._counter(k)) < 3.0:
+			return ["shop:" + k, "Shop: %s" % Foods.SHOPS[k]["name"][0], "Zrób zakupy %s" % Foods.SHOPS[k]["in"]]
+		if k == "photo" and w.global_position.distance_to(town.rooms._counter(k)) < 3.0:
+			return ["photos", "Show Pan Edek your pictures", "Pokaż panu Edkowi zdjęcia"] if told.has("camera") else ["photos", "Talk to Pan Edek", "Porozmawiaj z panem Edkiem"]
+		if k == "restaurant" and w.global_position.distance_to(town.rooms._counter(k)) < 3.4:
+			return ["restaurant", "Order something from Pani Dorota", "Zamów coś u pani Doroty"]
+		if k == "books":
+			return ["book", "Open a book", "Otwórz książkę"]
+	if town.high and town.high.offer() != "":
+		return ["climb", "Climb down", "Zejdź na dół"] if town.high.up(w.global_position) else ["climb", "Climb up and look at the town", "Wejdź na górę i popatrz na miasto"]
+	return []
+
+
+func waits(who: String) -> bool:
+	return who in round_ or who == job
+
+
+func _to_say(who: String) -> Array:
+	if who == "":
+		return []
+	var fe: Array = town.feasts.prompt(who) if town.feasts and not waits(who) else []          # (whoever's waiting for bread gets it first)
+	if not fe.is_empty():
+		return fe
+	var n: String = People.LIST[who]["name"]
+	var pl: Array = People.LIST[who]["pl"]
+	if who in round_:
+		return ["person:" + who, "Give %s the bread" % n, "Daj chleb %s" % pl[1]]
+	match str(People.LIST[who].get("game", "")):
+		"accordion": return ["person:" + who, "Play the accordion", "Zagraj na akordeonie"]
+		"chess": return ["person:" + who, "Play chess with %s" % n, "Zagraj w szachy z %s" % pl[2]]
+	return ["person:" + who, "Talk to %s" % n, "Porozmawiaj z %s" % pl[2]]
+
+
+func use() -> void:
+	_here = _offer()
+	if _here.is_empty():
+		return
+	var what: String = _here[0]
+	var arg := what.get_slice(":", 1)
+	match what.get_slice(":", 0):
+		"letter": read_letter()
+		"bed": to_bed()
+		"shelf": put_away()
+		"shop": town.hud.open("shop", arg)
+		"person": _talk(arg)
+		"climb": town.high.use()
+		"bike": town.bikes.get_on(arg)
+		"forest": town.forest.use(arg)
+		"critters": town.critters.use(arg)
+		"lido": town.lido.use(arg)
+		"sowa": town.sowa.use(arg)
+		"museum": town.museum.use(arg)
+		"gear": town.gear.use(arg)
+		"wear": town.hud.open("wear")
+		"maluch": town.maluch.use(arg)
+		"garden": town.garden.use(arg)
+		"star": town.stars.use(arg)
+		"house_school", "house_strzecha", "house_bees":
+			for n: Node3D in town.houses:
+				if n.kind == _here[0].get_slice(":", 0):
+					n.use(arg)
+		"feast": town.feasts.use(arg)
+		"fish": town.fishing.use(arg)
+		"geo": town.geo.use(arg)
+		"bison": town.bison.use(arg)
+		"ranch": town.ranch.use(arg)
+		"restaurant": _restaurant()
+		"party": town.party.use(arg)
+		"bus": town.bus.use(arg)
+		"photos":
+			if told.has("camera"):
+				town.hud.open("photos")
+			else:
+				town.hud.ask(["Pan Edek's photo shop", "Zakład fotograficzny pana Edka"], ["I buy good pictures: animals from close by, famous places, sunsets. Five a day! But you need a camera first. This one's simple, and it's good.", "Kupuję dobre zdjęcia: zwierzęta z bliska, słynne miejsca, zachody słońca. Pięć dziennie! Ale najpierw potrzebny jest aparat. Ten jest prosty i dobry."],
+					[["Look at the camera", "Obejrzyj aparat", func() -> void: town.hud.open("gearshop", "photo")]])
+		"book":
+			told["read_book"] = true
+			var i := int(told.get("page", -1)) + 1
+			told["page"] = i % Places.BOOK.size()
+			var b: Array = Places.BOOK[told["page"]]
+			town.hud.card(["From an old book", "Ze starej książki"], b, "")
+
+
+## The restaurant on the Rynek (made up): order_game.gd
+func _restaurant() -> void:
+	var s := int(stars.get("dorota", 0))
+	var ways: Array = []
+	for i in 3:
+		var mark := "★  " if s > i else "☆  "
+		ways.append([mark + ["Politely, please!", "Order for the family", "Is the bill right?"][i], mark + ["Grzecznie proszę!", "Zamów dla rodziny", "Czy rachunek się zgadza?"][i], town.hud.how.bind("order%d" % (i + 1), _order_game.bind(i + 1))])
+	town.hud.ask(["In the restaurant", "W restauracji"], ["Good evening! Pani Dorota puts a menu in your hand. How shall we do it?", "Dzień dobry! Pani Dorota podaje ci kartę dań. Od czego zaczynamy?"], ways)
+
+
+func _order_game(level: int) -> void:
+	var g: Control = load("res://scripts/order_game.gd").new()
+	g.level = level
+	town.hud.play(g, true)
+
+
+func read_letter() -> void:
+	told["letter"] = true
+	save()
+	town.hud.card(["A letter from Grandma", "List od babci"],
+		["My dear! This flat in the middle of Racibórz is yours now. It's lovely, but the shelves are empty! Fill them with good things to eat. Go round the town, help people, and they'll help you. When it's all full, I'm coming to dinner, and I'm bringing everybody! And wear your coat when it's cold: it's in the wardrobe by the door. A hug, Grandma",
+		"Kochanie! To mieszkanie w samym środku Raciborza jest teraz twoje. Jest śliczne, ale półki są puste! Zapełnij je dobrym jedzeniem. Chodź po mieście, pomagaj ludziom, a oni pomogą tobie. Kiedy będzie pełno, przyjadę na obiad i przywiozę wszystkich! A w mróz zakładaj płaszcz: wisi w szafie przy drzwiach. Ściskam, babcia"], "")
+
+
+# ------------------------------------------------------------------ food
+func room() -> int:
+	return BAG + (6 if told.has("own_bike") else 0)
+
+
+func has(f: String) -> bool:
+	return f in home or f in bag
+
+
+## Bought: the money's gone, the food's in the basket
+func buy(f: String) -> bool:
+	var q: Dictionary = Foods.LIST[f]
+	if not q.has("price") or money < int(q["price"]) or bag.size() >= room() or has(f):
+		return false
+	money -= int(q["price"])
+	bag.append(f)
+	save()
+	return true
+
+
+## At home: everything in the basket goes up on its shelf, one after another
+func put_away() -> void:
+	var now: Array = bag.filter(func(f: String) -> bool: return not f in home)
+	if now.is_empty():
+		return
+	var was := Foods.home(home.size())
+	bag.clear()
+	home.append_array(now)
+	save()
+	town.flat.put(now)
+	town.hud.new_foods(now, Foods.home(home.size()) > was)
+
+
+# ------------------------------------------------------------------ the first job: bread for people who are waiting for it
+## n loaves at once, for n people. Warm bread earns a little more: that's what the bicycle's for
+func take_job(n := 1) -> void:
+	var wait: Array = People.LIST.keys().filter(func(k: String) -> bool: return People.LIST[k].has("loaf") and k != str(told.get("last", "")))
+	if loaves < 4:                                                # (the first ones aren't far)
+		wait = wait.filter(func(k: String) -> bool: return int(People.LIST[k]["loaf"]) <= 8)
+		wait = [wait[loaves % wait.size()]]
+	wait.shuffle()
+	round_ = wait.slice(0, n)
+	_order()
+	var way := 0.0
+	var p: Vector3 = town.walker.global_position
+	for k: String in round_:
+		way += maxf(Vector2(folk[k].global_position.x - p.x, folk[k].global_position.z - p.z).length() * 1.15, town.ways.length(town.ways.route(p, folk[k].global_position)))
+		p = folk[k].global_position
+	warm_all = 25.0 + way / 5.0                                   # (running just makes it, walking doesn't; on a bicycle it's easy)
+	warm = warm_all
+	told["last"] = round_[-1]
+	save()
+	_lead_on()
+	var names: Array = round_.map(func(k: String) -> String: return People.LIST[k]["name"])
+	var q: Dictionary = People.LIST[job]
+	if n == 1:
+		town.hud.card(["Bread for %s" % q["name"], "Chleb dla %s" % q["pl"][0]], ["Take this loaf to %s, %s, while it's warm. Follow the golden trail! You'll get %d zł, and 3 more if it's still warm." % [q["name"], q["where"][0], q["loaf"]],
+			"Zanieś ten bochenek, póki ciepły. %s czeka %s. Idź za złotym śladem! Dostaniesz %d zł, a za ciepły chleb jeszcze 3." % [q["name"], q["where"][1], q["loaf"]]], "ryebread")
+	else:
+		town.hud.card(["%d loaves to take round" % n, ["Dwa bochenki do rozwiezienia", "Trzy bochenki do rozwiezienia"][n - 2]], ["They're for %s. The golden trail leads you from one to the next. A bicycle would be a good idea!" % ", ".join(names), "Dla %s. Złoty ślad poprowadzi cię po kolei do wszystkich. Przyda się rower!" % ", ".join(round_.map(func(k: String) -> String: return People.LIST[k]["pl"][0]))], "ryebread")
+
+
+func _order() -> void:                                          # the nearest first
+	var from: Vector3 = town.walker.global_position
+	var out: Array = []
+	var left := round_.duplicate()
+	while not left.is_empty():
+		left.sort_custom(func(a: String, b: String) -> bool: return folk[a].global_position.distance_to(from) < folk[b].global_position.distance_to(from))
+		from = folk[left[0]].global_position
+		out.append(left.pop_front())
+	round_ = out
+
+
+func _lead_on() -> void:
+	if job != "":
+		lead([[People.LIST[job]["name"], People.LIST[job]["name"]], folk[job].global_position])
+
+
+func _talk(who: String, usual := false) -> void:
+	var q: Dictionary = People.LIST[who]
+	if not usual and town.feasts and not waits(who) and town.feasts.talk(who):
+		return
+	if not usual and town.party and town.party.talk(who):
+		return
+	if who in round_:
+		var tip := 3 if warm > 0.0 else 0
+		round_.erase(who)
+		loaves += 1
+		hot += int(tip > 0)
+		var full := int(today.get("bread", 0))                        # (after six loaves the town has bread enough for today)
+		today["bread"] = full + 1
+		var loaf := int(q["loaf"]) if full < 6 else ceili(int(q["loaf"]) * (0.5 if full < 10 else 0.2))
+		if full == 6:
+			town.hud.tell("The town's had its bread for today: from now on it pays less.", "Miasto ma już na dziś dość chleba: odtąd płacą mniej.")
+		money += loaf + tip
+		lead([])
+		_order()
+		Sfx.near("coin")
+		town.walker.hands.work("Give it", 1.0)
+		get_tree().create_timer(1.0).timeout.connect(func() -> void: town.walker.hands.work("", 0.0))
+		town.hud.say(q["name"], q["thanks"], loaf + tip)
+		var s := 3 if hot >= 14 else (2 if hot >= 7 else (1 if hot >= 3 else 0))
+		_star("krysia", s, tip > 0)
+		save()
+		_lead_on()
+		return
+	match str(q.get("game", "")):
+		"accordion", "chess":
+			if town.walker.ride == "bike":
+				town.bikes.get_off()
+			town.hud.how(q["game"], func() -> void: town.hud.play(load("res://scripts/%s_game.gd" % q["game"]).new(), q["game"] == "accordion"))
+		"forest": town.forest.talk(who)
+		"critters": town.critters.talk(who)
+		"lido": town.lido.talk(who)
+		"sowa": town.sowa.talk(who)
+		"dam": town.dam.talk(who)
+		"museum": town.museum.talk(who)
+		"street": town.wanderers.talk(who)
+		"fishing": town.fishing.talk(who)
+		"geo": town.geo.talk(who)
+		"bison": town.bison.talk(who)
+		"ranch": town.ranch.talk(who)
+		"makers": town.makers.talk(who)
+		"houses": town.houses[0].talk(who)
+		"garden": town.garden.talk(who)
+		"bicycle":
+			if told.has("own_bike"):
+				town.hud.say(q["name"], ["How's your blue one? I've pumped up the tyres.", "Jak się jeździ niebieskim? Napompowałem ci opony."])
+			elif money >= OWN_BIKE:
+				town.hud.offer_bike(OWN_BIKE)
+			else:
+				town.hud.say(q["name"], ["Take one of the red ones, they're for everybody! And when you've got %d zł, I've a blue one just for you." % OWN_BIKE, "Weź czerwony, są dla wszystkich! A jak uzbierasz %d zł, mam niebieski tylko dla ciebie." % OWN_BIKE])
+		_:
+			town.hud.say(q["name"], q["hi"])
+
+
+func buy_bike() -> void:
+	if money < OWN_BIKE or told.has("own_bike"):
+		return
+	money -= OWN_BIKE
+	told["own_bike"] = true
+	save()
+	if town.walker.ride == "bike":
+		town.bikes.get_off()
+	town.bikes._gone()
+	town.bikes.own_now = true
+	town.bikes.left = town.bikes.model(town.bikes.BLUE)
+	town.bikes.add_child(town.bikes.left)
+	var p: Vector3 = town.walker.global_position + town.walker.global_basis * Vector3(1.1, 0, -0.4)
+	town.bikes.left.global_position = Vector3(p.x, town.floor_at(p.x, p.z), p.z)
+	town.bikes.left.rotation = Vector3(0, town.walker.rotation.y, 0.1)
+	town.bikes.bring_home()
+	Sfx.near("bikebell")
+
+
+# ------------------------------------------------------------------ stars, money and presents from friends
+const GIFTS := {"ruta": {2: "cream"}, "zenek": {2: "krupniok"}, "wanda": {2: "kisiel"}, "klara": {2: "plumcake"}, "jerzy": {2: "buckwheat"}, "grzegorz": {2: "kefir"}, "dorota": {2: "golabki"}, "iga": {2: "cheesecake"}, "ewa": {2: "cucumbers"}, "adam": {2: "zurek"}, "wiktor": {2: "crispbread"}, "kasia": {2: "plums"}, "tomek": {2: "kompot"}, "nela": {2: "wafers"}, "igor": {2: "paczki"}, "hania": {2: "cherries"}, "ania": {2: "acacia"}, "hela": {2: "foresthoney"}, "stefan": {2: "gingerbread"}, "walenty": {2: "bagel"}, "bolek": {2: "applecake"}, "krysia": {2: "challah", 3: "poppyroll"}}
+
+
+## How often each thing has been done lately (asked: "at a certain point you can't just keep feeding pigeons for money"): two are forgotten every night
+func _tired() -> Dictionary:
+	if not told.get("tired") is Dictionary:
+		told["tired"] = {}
+	return told["tired"]
+
+
+## What it pays now: all of it the first time, then less and less, and in the end nothing
+func worth(who: String, pay: int) -> int:
+	var n := maxi(int(today.get(who, 0)), floori(float(_tired().get(who, 0.0)) * 0.6))
+	return roundi(pay * [1.0, 0.7, 0.4, 0.2, 0.0][mini(n, 4)])
+
+
+## You've played with somebody: the stars you have with them now, and what it pays (less each time on the same day). Says how much it came to
+func won(who: String, star: int, pay: int) -> int:
+	var n := int(today.get(who, 0))
+	var got := worth(who, pay)
+	today[who] = n + 1
+	_tired()[who] = float(_tired().get(who, 0.0)) + 1.0
+	money += got
+	if got > 0:
+		Sfx.near("coin")
+	if n == 0:                                                     # (something different again: that pays best)
+		today["#"] = int(today.get("#", 0)) + 1
+		if int(today["#"]) in [3, 5, 7]:
+			var more := 4 + int(today["#"])
+			money += more
+			town.hud.tell("%d different things in one day: + %d zł!" % [today["#"], more], "%d różne przygody jednego dnia: + %d zł!" % [today["#"], more] if int(today["#"]) == 3 else "%d różnych przygód jednego dnia: + %d zł!" % [today["#"], more])
+	elif got == 0:
+		town.hud.tell("Nothing more to earn here for now. Try something new, that pays best!", "Tu na razie nic więcej nie zarobisz. Spróbuj czegoś nowego, to opłaca się najbardziej!")
+	_star(who, star, false)
+	save()
+	return got
+
+
+var _presents: Array = []
+func _star(who: String, star: int, quiet: bool) -> void:
+	var was := int(stars.get(who, 0))
+	if star <= was:
+		return
+	stars[who] = star
+	for i in range(was + 1, star + 1):
+		var g: String = GIFTS.get(who, {}).get(i, "")
+		if g != "" and not has(g):
+			bag.append(g)
+			_presents.append([who, g])
+	if star == 3:
+		_presents.append([who, ""])
+	if quiet:
+		town.hud.tell("Another star with Pani Krysia, for warm bread!", "Kolejna gwiazdka u pani Krysi za ciepły chleb!")
+	_hand_over()
+
+
+## Presents are shown once nothing else is on the screen
+func _hand_over() -> void:
+	while not _presents.is_empty() and is_inside_tree():
+		if town.hud.page == "":
+			var q: Array = _presents.pop_front()
+			var from: Array = People.LIST[q[0]]["gift"] if People.LIST.has(q[0]) else ["You bring the bread while it's warm. This one's for you!", "Przynosisz chleb, póki ciepły. Ten jest dla ciebie!"]
+			var name_: String = People.name_of(q[0])[0]
+			if q[1] == "dog":
+				town.flat.fill(home)
+				town.hud.card(["A dog of your own!", "Twój własny pies!"], ["Pani Magda: \"This one doesn't want to leave you.\" He's called Burek, and he's already asleep by your stove.", "Pani Magda: „Ten piesek nie chce się z tobą rozstać”. Wabi się Burek i już śpi u ciebie przy piecu."], "")
+				await get_tree().create_timer(0.4).timeout
+				continue
+			if q[1] == "":
+				if town.flat:
+					town.flat.fill(home)
+				town.hud.card(["The golden cup!", "Złoty puchar!"], ["You've beaten the hardest level: %s! The cup is standing on your shelves at home." % name_, "Najtrudniejszy poziom zaliczony! Puchar stoi już u ciebie w domu, na regale."], "")
+				await get_tree().create_timer(0.4).timeout
+				continue
+			town.hud.card(["A present from %s" % name_, "Prezent od %s" % (People.LIST[q[0]]["pl"][0] if People.LIST.has(q[0]) else "pani Krysi")], ["%s  (%s)" % [from[0], Foods.LIST[q[1]]["name"][0]], "%s  (%s)" % [from[1], Foods.LIST[q[1]]["name"][1]]], q[1])
+		await get_tree().create_timer(0.4).timeout
+
+
+# ------------------------------------------------------------------ what belongs to them
+func _furnish() -> void:
+	var w: Node3D = folk["walenty"]                                # the accordion, and Figa on a box beside him with a hat for the coins
+	w.state = "play"
+	box = preload("res://scripts/accordion.gd").new()
+	w._body.add_child(box)
+	box.position = Vector3(0, 1.17, -0.235)
+	figa = preload("res://scripts/monkey.gd").new()
+	var side: Vector3 = w.global_position + Vector3(-0.95, 0, -0.15).rotated(Vector3.UP, w.rotation.y)
+	var Kit := preload("res://scripts/kit.gd")
+	var stand := Node3D.new()
+	add_child(stand)
+	stand.global_position = Vector3(side.x, town.floor_at(side.x, side.z), side.z)
+	stand.rotation.y = w.rotation.y
+	var k := Kit.new()
+	k.box(Vector3(0, 0, 0), Vector3(0.52, 0.46, 0.44), Color(0.72, 0.20, 0.17), Kit.PAINT, 0.02)
+	k.box(Vector3(0, 0.455, 0), Vector3(0.56, 0.03, 0.48), Color(0.93, 0.74, 0.28), Kit.PAINT, 0.01)
+	for i in 5:
+		k.ball(Vector3(-0.2 + i * 0.1, 0.23, -0.222), Vector3(0.028, 0.028, 0.004), Color(0.95, 0.80, 0.34), Kit.PAINT, 12)
+	k.turn(Vector3(0.05, 0.0, -0.62), [[0.10, 0.0], [0.115, 0.10], [0.17, 0.105], [0.17, 0.112], [0.108, 0.112], [0.095, 0.02], [0.0001, 0.02]], Color(0.12, 0.11, 0.12), Kit.CLOTH, 24)
+	for i in 9:
+		k.turn(Vector3(0.05 + cos(i * 2.4) * 0.05, 0.022 + 0.004 * i, -0.62 + sin(i * 2.4) * 0.05), [[0.018, 0.0], [0.018, 0.004], [0.0001, 0.005]], [Color(0.93, 0.76, 0.34), Color(0.80, 0.80, 0.82)][i % 2], Kit.METAL, 12)
+	k.put(stand)
+	figa.position = Vector3(0, 0.487, 0)
+	stand.add_child(figa)
+	figa.dance(0.12)
+	var body := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	var x := BoxShape3D.new()
+	x.size = Vector3(0.55, 1.0, 0.48)
+	c.shape = x
+	c.position.y = 0.5
+	body.add_child(c)
+	stand.add_child(body)
+	var b: Node3D = folk["bolek"]                                  # Pan Bolek sits at his table, behind the black men
+	var t: Node3D = preload("res://scripts/chessmen.gd").table()
+	add_child(t)
+	var out := Vector3(-sin(b.rotation.y), 0, -cos(b.rotation.y))
+	var p: Vector3 = b.global_position + out * 0.78
+	t.global_position = Vector3(p.x, town.floor_at(p.x, p.z), p.z)
+	t.rotation.y = b.rotation.y + PI
+	b.state = "sit"
+	b.global_position.y = t.global_position.y
+	b.sit_at(0.475)
+
+
+# ------------------------------------------------------------------ showing the way
+var _dots: MultiMeshInstance3D
+var _trail_t := 0.0
+
+
+func lead(to: Array) -> void:
+	guide = to
+	trail = []
+	_trail_t = 0.0
+	if _pillar == null:
+		_pillar = MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.55
+		c.bottom_radius = 0.75
+		c.height = 60.0
+		c.cap_top = false
+		c.cap_bottom = false
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://scripts/data/made.gd").shader("pillar")
+		c.material = m
+		_pillar.mesh = c
+		_pillar.layers = town.snaps.HIDE
+		_pillar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_pillar)
+	_pillar.visible = not to.is_empty()
+	if not to.is_empty():
+		_pillar.global_position = to[1] + Vector3.UP * 29.5
+
+
+## A trail of golden arrows on the ground, along the streets, the next seventy metres of it; found again when you leave it
+func _trail(dt: float) -> void:
+	if _dots == null:
+		_dots = MultiMeshInstance3D.new()
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for q: Array in [[Vector3(0, 0, -0.34), Vector3(0.30, 0, 0.10), Vector3(0, 0, -0.06)], [Vector3(0, 0, -0.34), Vector3(0, 0, -0.06), Vector3(-0.30, 0, 0.10)], [Vector3(0.30, 0, 0.10), Vector3(0.30, 0, 0.34), Vector3(0, 0, 0.18)], [Vector3(0.30, 0, 0.10), Vector3(0, 0, 0.18), Vector3(0, 0, -0.06)],
+				[Vector3(-0.30, 0, 0.10), Vector3(0, 0, -0.06), Vector3(0, 0, 0.18)], [Vector3(-0.30, 0, 0.10), Vector3(0, 0, 0.18), Vector3(-0.30, 0, 0.34)]]:
+			for v: Vector3 in q:
+				st.set_normal(Vector3.UP)
+				st.add_vertex(v)
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.albedo_color = Color(1.0, 0.76, 0.16)
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		st.set_material(m)
+		mm.mesh = st.commit()
+		mm.instance_count = 26
+		_dots.multimesh = mm
+		_dots.layers = town.snaps.HIDE
+		_dots.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_dots)
+	_dots.visible = not guide.is_empty() and trail.size() > 1
+	if guide.is_empty():
+		return
+	var p: Vector3 = town.walker.global_position
+	_trail_t -= dt
+	var at := _along(p)
+	if _trail_t <= 0.0 and (trail.is_empty() or at[1] > 9.0):
+		_trail_t = 1.0
+		trail = town.ways.route(p, guide[1])
+		at = _along(p)
+	if trail.size() < 2:
+		return
+	var i: int = at[0]
+	var here: Vector3 = at[2]
+	var gone := 2.5 - fposmod(Time.get_ticks_msec() * 0.0012, 1.0) * 2.7
+	var n := 0
+	while i < trail.size() - 1 and n < 26:
+		var a: Vector3 = here
+		var b: Vector3 = trail[i + 1]
+		var d := Vector2(b.x - a.x, b.z - a.z)
+		var l := d.length()
+		while gone < l and n < 26:
+			var q := a.lerp(b, gone / maxf(l, 0.01))
+			var y: float = town.floor_at(q.x, q.z)
+			if town.flat and town.flat.inside(Vector3(q.x, town.flat.global_position.y + 0.1, q.z)):
+				y = town.flat.global_position.y
+			var s := 1.15 * clampf((26 - n) / 9.0, 0.25, 1.0)
+			_dots.multimesh.set_instance_transform(n, Transform3D(Basis(Vector3.UP, atan2(-d.x, -d.y)).scaled(Vector3.ONE * s), Vector3(q.x, y + 0.07, q.z)))
+			n += 1
+			gone += 2.7
+		gone -= l
+		i += 1
+		here = b
+	_dots.multimesh.visible_instance_count = n
+
+
+## Where on the trail you are: [which piece of it, how far off, the point]
+func _along(p: Vector3) -> Array:
+	var best := [0, 1e9, p]
+	for i in trail.size() - 1:
+		var q := Geometry2D.get_closest_point_to_segment(Vector2(p.x, p.z), Vector2(trail[i].x, trail[i].z), Vector2(trail[i + 1].x, trail[i + 1].z))
+		var d := q.distance_to(Vector2(p.x, p.z))
+		if d < best[1]:
+			best = [i, d, Vector3(q.x, p.y, q.y)]
+	return best
+
+
+func left_to_go() -> float:
+	if guide.is_empty():
+		return 0.0
+	if trail.size() < 2:
+		return Vector2(guide[1].x - town.walker.global_position.x, guide[1].z - town.walker.global_position.z).length()
+	var at := _along(town.walker.global_position)
+	return town.ways.length([at[2]] + trail.slice(at[0] + 1))
+
+
+func put_at(q: Array) -> void:
+	town.walker.get_off()
+	if q.size() > 5 and str(q[5]) == "bus":                       # (got off the bus)
+		var s: Array = town.bus.nearest(town.head["stops"], q[2], q[3])
+		town.walker.place(town.bus.front(s) + Vector3.UP * 0.2, s[3] + PI)
+		town.hud.tell("The stop: %s" % s[0], "Przystanek: %s" % s[0])
+		return
+	town.walker.flying = false
+	town.walker.place(Vector3(q[2], town.floor_at(q[2], q[3]) + 0.3, q[3]), -deg_to_rad(q[4]))
+
+
+func shop_at(k: String) -> Vector3:
+	return town.rooms._counter(k)
+
+
+## Friends on this map you haven't got all the stars with, and haven't played with today
+func _friends_here() -> Array:
+	return People.FRIENDS.filter(func(k: String) -> bool: return People.LIST.has(k) and folk.has(k) and folk[k].visible and int(stars.get(k, 0)) < 3 and not today.has(k) and (k != "hela" or is_open("mushrooms")) and (k != "lila" or is_open("hedgehogs")))
+
+
+func _friend_idea(who: String) -> Array:
+	var q: Dictionary = People.LIST[who]
+	var here: Vector3 = town.walker.global_position
+	if q.get("game", "") == "lido" and folk[who].global_position.distance_to(here) > 380.0:          # (too far to walk with a towel)
+		return [["Take the bus to the pools", "Pojedź autobusem na basen"], ["Slides, a swimming race, lily pads and a wave to surf on. A ticket is 2 zł.", "Zjeżdżalnie, wyścig pływacki, liście lilii i fala do surfowania. Bilet kosztuje 2 zł."], town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""]
+	var st := "★".repeat(int(stars.get(who, 0))) + "☆".repeat(3 - int(stars.get(who, 0)))
+	return [[_to_say(who)[1], _to_say(who)[2]], ["%s, %s. %s" % [q["name"], q["where"][0], st], "%s, %s. %s" % [q["name"], q["where"][1], st]], folk[who].global_position, ""]
+
+
+## Three things worth doing now: [[English, Polish], [why, dlaczego], where (Vector3) or null, a food's picture or ""]
+func ideas() -> Array:
+	var out: Array = []
+	var fe: Array = town.feasts.idea()
+	if not fe.is_empty() and told.has("letter"):
+		out.append(fe)
+	var here: Vector3 = town.walker.global_position
+	if town.map != "centre":
+		for who: String in _friends_here():
+			out.append(_friend_idea(who))
+		if late() or not bag.is_empty():
+			out.push_front([["Take the bus home", "Wróć autobusem do domu"], ["It's late, and your bed's waiting." if late() else "You've got things for your shelves.", "Jest późno, łóżko już czeka." if late() else "Masz coś na swoje półki."], town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), bag[0] if not bag.is_empty() else ""])
+		for q: Array in Places.near(town.map, here, been, 3):
+			out.append([["Look at: %s" % q[1][0], "Zobacz: %s" % q[1][1]], q[5], Vector3(q[2], town.floor_at(q[2], q[3]), q[3]), ""])
+		return out.slice(0, 3)
+	if not told.has("letter"):
+		out.append([["Read Grandma's letter", "Przeczytaj list od babci"], ["It's on the table in your flat.", "Leży na stole w twoim mieszkaniu."], town.flat.table(), ""])
+	if job != "":
+		var q: Dictionary = People.LIST[job]
+		out.append([["Take the bread to %s" % q["name"], "Zanieś chleb %s" % q["pl"][1]], ["They're waiting %s. It pays %d zł." % [q["where"][0], q["loaf"]], "Czeka %s. Zarobisz %d zł." % [q["where"][1], q["loaf"]]], folk[job].global_position, "ryebread"])
+	var din: Array = town.party.idea()
+	if not din.is_empty():
+		out.append(din)
+	if late():
+		out.append([["Go to bed", "Idź spać"], ["It's late. Tomorrow's a new day.", "Jest późno. Jutro będzie nowy dzień."], town.flat.bed(), ""])
+	if not bag.is_empty():
+		out.append([["Put your shopping on the shelf", "Ustaw zakupy na półce"], ["You've got %d things in your basket." % bag.size(), "W koszyku masz już zakupy."], town.flat.shelves(), bag[0]])
+	var can: Array = Foods.ready().filter(func(f: String) -> bool: return Foods.LIST[f].has("price") and not has(f) and int(Foods.LIST[f]["price"]) <= money)
+	can.sort_custom(func(a: String, b: String) -> bool: return shop_at(Foods.LIST[a]["at"]).distance_to(here) < shop_at(Foods.LIST[b]["at"]).distance_to(here))
+	if not can.is_empty() and bag.size() < room():
+		var f: Dictionary = Foods.LIST[can[0]]
+		var s: Dictionary = Foods.SHOPS[f["at"]]
+		out.append([["Buy something: %s" % (f["name"][0] as String).to_lower(), "Kup %s" % f["buy"]], ["%s, %d zł" % [s["name"][0], f["price"]], "%s, za %d zł" % [s["in"].substr(0, 1).to_upper() + s["in"].substr(1), f["price"]]], shop_at(f["at"]), can[0]])
+	if town.critters.friend:
+		out.append([["Take it to Pani Magda", "Zaprowadź zwierzaka do pani Magdy"], ["Somebody's following you, and trusts you.", "Ktoś idzie za tobą i ci ufa."], folk["magda"].global_position, ""])
+	var them: Array = _friends_here()
+	if day % 2 == 0:                                                # (not the same one first every day)
+		them.reverse()
+	if not them.is_empty():
+		out.append(_friend_idea(them[0]))
+	if not today.has("forest") and ["ania", "hela", "stefan"].any(func(k: String) -> bool: return int(stars.get(k, 0)) < 3) and loaves > 0:
+		out.append([["Take the bus to the forest", "Pojedź autobusem do lasu"], (["Goats to feed, mushrooms, and a maze. A ticket is 2 zł.", "Kozy do nakarmienia, grzyby i labirynt. Bilet kosztuje 2 zł."] if is_open("mushrooms") else ["Goats to feed, and a maze. A ticket is 2 zł.", "Kozy do nakarmienia i labirynt. Bilet kosztuje 2 zł."]), town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""])
+	if din.is_empty() and loaves > 1 and int(stars.get("party", 0)) < 3 and day % 2 == 1:
+		out.append([["Plan a dinner for guests", "Zaplanuj obiad dla gości"], ["Choose a recipe at your table, find what it needs, and invite people.", "Wybierz przepis przy swoim stole, zdobądź składniki i zaproś ludzi."], town.flat.table(), ""])
+	if not told.has("camera") and loaves > 0:
+		out.append([["Buy a camera", "Kup aparat"], ["Pan Edek in the photo shop has one for 24 zł, and buys good pictures.", "Pan Edek z zakładu fotograficznego ma jeden za 24 zł i kupi dobre zdjęcia."], shop_at("photo"), ""])
+	elif town.snaps.album.any(func(q: Dictionary) -> bool: return q["stars"] >= 2 and town.snaps.worth(q) > 1) and town.snaps.bought < town.snaps.A_DAY:
+		out.append([["Sell your pictures", "Sprzedaj zdjęcia"], ["Pan Edek will like these.", "Panu Edkowi na pewno się spodobają."], shop_at("photo"), ""])
+	if job == "":
+		out.append([["Earn some money", "Zarób trochę pieniędzy"], ["Pani Krysia in the bakery needs somebody to take bread to people.", "Pani Krysia z piekarni szuka kogoś, kto zaniesie ludziom chleb."], shop_at("bakery"), "ryebread"])
+	for q: Array in Places.near(town.map, here, been, 3):
+		out.append([["Look at: %s" % q[1][0], "Zobacz: %s" % q[1][1]], q[5], Vector3(q[2], town.floor_at(q[2], q[3]), q[3]), ""])
+	return out.slice(0, 3)

@@ -1,0 +1,46 @@
+#!/bin/zsh
+# Everything, five at a time without a pause in between (N=5; more is only slower: every copy keeps a processor busy): one line for each, and what's wrong.  tests/all.sh [part of a name]   All must say ALL GOOD.
+cd "$(dirname "$0")/.."
+D="$HOME/Library/Application Support/Godot/app_userdata/Racibórz Explorers"
+rm -f "${D:?}"/profile_t_*.json(N)
+O=/tmp/explorers_all; mkdir -p $O
+while [[ -f $O/busy ]] && kill -0 "$(<$O/busy)" 2>/dev/null; do sleep 1; done          # (one round at a time: they share their notes)
+echo $$ > $O/busy; trap "rm -f $O/busy" EXIT
+rm -f $O/*.txt(N)
+{
+  for m in centre east; do echo "load_$m|--test=tour --at=a,-6,44,0 --map=$m"; done
+  for p in zoo mushrooms maze; do echo "3_$p|--test=play3 --part=$p --map=east"; done
+  for p in photo strays hedgehogs bus; do echo "3_$p|--test=play3 --part=$p"; done
+  for p in slides swim surf pads edges visit how; do echo "4_$p|--test=play4 --part=$p"; done
+  for p in sowa made lights flood birds party makao; do echo "5_$p|--test=play5 --part=$p"; done
+  for p in dam ride; do echo "5_$p|--test=play5 --part=$p --map=east"; done
+  for p in solve quakes restaurant museum geo fishy market cats street friends; do echo "6_$p|--test=play6 --part=$p"; done
+  for p in bison lake ranch; do echo "6_$p|--test=play6 --part=$p --map=east"; done
+  for p in calendar puzzles money bench grandma doughnuts marzanna easter horses flag mother children midsummer herbs harvest saints freedom wax miners nicholas eve newyear parade; do echo "y_$p|--test=playyear --part=$p"; done
+  for p in horses ice; do echo "y_${p}_e|--test=playyear --part=$p --map=east"; done
+  for p in boards pong dough catch_ clothes cold market swaps makers drive give_way; do echo "8_$p|--test=play8 --part=$p"; done
+  for p in facts notes words dance quiz homes signs plot aloft; do echo "9_$p|--test=play9 --part=$p"; done
+  echo "9_signs_e|--test=play9 --part=signs --map=east"
+  for p in music chess bike bread2 bread3; do echo "2_$p|--test=play2 --part=$p"; done
+  echo "first|--test=play"
+  echo "spots|--test=spots"; echo "away|--test=away"; echo "away_e|--test=away --map=east"; echo "busaway|--test=busaway"
+  for p in heniek maria zbyszek; do echo "w_$p|--test=roads --only=$p"; done; echo "w_obs|--test=roads --only=The_obs"
+  for p in zenek grzegorz stop: The_ranch; do echo "w_e_$p|--test=roads --map=east --only=$p"; done
+} | grep -E -- "${1:-.}" > $O/jobs.lst
+one() {
+  local n=${1%%|*} a=(${=1#*|}) o=/tmp/explorers_all
+  a=(${a//_obs/ obs}); a=(${a//The_ranch/The ranch})
+  local ff=(--fixed-fps 60); [[ $n == load_* ]] && ff=()
+  tests/game.pl 280 --headless $ff --path . -- $a --profile=t_$n > $o/$n.txt 2>&1
+  if [[ $n == first ]]; then tests/game.pl 280 --headless $ff --path . -- $a --again --profile=t_$n >> $o/$n.txt 2>&1; fi
+  local bad=$(grep -vE 'RID|stuck 0 times' $o/$n.txt | grep -E "BAD|SCRIPT ERROR|out of time|PROBLEM|Parse|stuck" | sort -u | head -12)
+  if [[ -z $bad ]] && grep -q "RESULT ALL GOOD" $o/$n.txt; then echo "good $n"; else echo "---- $n\n${bad:-no result: $(tail -2 $o/$n.txt)}"; fi
+}
+typeset -a run; run=(${(f)"$(<$O/jobs.lst)"})
+for j in $run; do
+  while (( ${#jobstates[(R)running*]} >= ${N:-5} )); do sleep 0.3; done
+  one "$j" > $O/_${j%%|*}.out 2>&1 &
+done
+wait
+cat $O/_*.out | grep -v '^good'; echo "$(cat $O/_*.out | grep -c '^good') of ${#run} good"
+rm -f $O/_*.out(N)
