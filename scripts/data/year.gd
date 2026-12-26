@@ -3,7 +3,7 @@ extends RefCounted
 ## The dates are 2027's, so Easter and the weekdays are right. After the last one it begins again, and whoever likes plays on.
 ## [month, day, how the town looks, which feast (data/feasts.gd) or ""]
 const DAYS := [
-	[1, 7, "winter", ""], [1, 21, "winter", "grandma"], [2, 4, "winter", "doughnuts"], [2, 20, "winter", ""], [3, 20, "bare", "marzanna"], [3, 27, "bare", "easter"], [3, 29, "bare", "horses"], [4, 17, "summer", ""], [5, 2, "summer", "flag"], [5, 15, "summer", ""],
+	[1, 1, "winter", ""], [1, 21, "winter", "grandma"], [2, 4, "winter", "doughnuts"], [2, 20, "winter", ""], [3, 20, "bare", "marzanna"], [3, 27, "bare", "easter"], [3, 29, "bare", "horses"], [4, 17, "summer", ""], [5, 2, "summer", "flag"], [5, 15, "summer", ""],
 	[5, 26, "summer", "mother"], [6, 1, "summer", "children"], [6, 23, "summer", "midsummer"], [7, 5, "summer", ""], [7, 20, "summer", ""], [8, 3, "summer", ""], [8, 15, "summer", "herbs"], [9, 1, "summer", ""], [9, 12, "summer", "harvest"], [10, 3, "autumn", ""],
 	[10, 20, "autumn", ""], [11, 1, "bare", "saints"], [11, 11, "bare", "freedom"], [11, 29, "bare", "wax"], [12, 4, "winter", "miners"], [12, 6, "winter", "nicholas"], [12, 18, "winter", ""], [12, 24, "winter", "eve"], [12, 31, "winter", "newyear"], [1, 6, "winter", "parade"]]
 const YEAR := 2027
@@ -34,7 +34,7 @@ static func weekday(day: int) -> int:                               # 0 is Sunda
 	return int(Time.get_datetime_dict_from_unix_time(unix(day))["weekday"])
 
 
-static func text(day: int) -> Array:                                 # ["Thursday, 7 January", "czwartek, 7 stycznia"]
+static func text(day: int) -> Array:                                 # ["Friday, 1 January", "piątek, 1 stycznia"]
 	var d := at(day)
 	return ["%s, %d %s" % [WEEK[weekday(day)][0], d[1], MONTHS[d[0]][0]], "%s, %d %s" % [WEEK[weekday(day)][1], d[1], MONTHS[d[0]][1]]]
 

@@ -12,6 +12,7 @@ const Year := preload("res://scripts/data/year.gd")
 const PACE := 1.2                     # minutes of the game in a second: a day from half past seven to ten in the evening takes twelve minutes (asked: the year goes by fast)
 const LATE := 22 * 60                 # then the clock waits until you've gone to bed
 const MORNING := 7 * 60 + 30
+const YearEnd := preload("res://scripts/year_end.gd")
 const OWN_BIKE := 45                  # what the blue bicycle costs
 ## The light at each hour: [minute, zenith, horizon, haze, how bright the sky, the light from all round, the sun, its colour, how high it stands, where, fog, lit windows]
 const SKY := [
@@ -81,7 +82,9 @@ func begin() -> void:
 		put_at(to)
 	elif town.flat and not Settings.has_arg("place"):
 		town.walker.place(town.flat.start(), town.flat.start_way())
-	if not told.has("letter") and town.flat and to.is_empty():
+	if not told.has("letter") and town.flat and to.is_empty() and _story() and not guest() and day == 1 and minute < 300.0:          # (one minute past midnight, on New Year's Day)
+		YearEnd.arrive.call_deferred(town)
+	elif not told.has("letter") and town.flat and to.is_empty():
 		town.hud.tell("Your new flat! There's a letter on the table.", "Twoje nowe mieszkanie! Na stole leży list.")
 		lead([["The letter", "List"], town.flat.table()])
 	elif to.is_empty() and not guest() and not Settings.has_arg("test"):          # back again: what was going on?
@@ -98,7 +101,7 @@ func begin() -> void:
 func _load() -> void:
 	var d: Dictionary = Profile.data["life"] if saves() else {}
 	day = maxi(1, int(d.get("day", first_day())))
-	minute = clampf(float(d.get("minute", MORNING)), 0.0, LATE)
+	minute = clampf(float(d.get("minute", 1.0 if _story() and d.is_empty() else float(MORNING))), 0.0, LATE)
 	money = maxi(0, int(d.get("money", 20)))
 	loaves = maxi(0, int(d.get("loaves", 0)))
 	hot = maxi(0, int(d.get("hot", 0)))
@@ -130,11 +133,16 @@ func _load() -> void:
 		today["feast_done"] = day
 
 
-## The seventh of January. Tests of things there are only in summer begin in July (--day=14), unless they say otherwise
+## The story's beginning is for people who play; tests start in the morning, unless they ask for it (--story)
+func _story() -> bool:
+	return not Settings.has_arg("test") or Settings.has_arg("story")
+
+
+## New Year's Day. Tests of things there are only in summer begin in July (--day=14), unless they say otherwise
 func first_day() -> int:
 	if Settings.has_arg("day"):
 		return int(Settings.arg("day"))
-	return 14 if Settings.has_arg("test") and not str(Settings.arg("test")) in ["play", "play2", "playyear"] else 1
+	return 14 if Settings.has_arg("test") and not str(Settings.arg("test")) in ["play", "play2", "playyear", "story"] else 1
 
 
 func is_open(what: String) -> bool:
@@ -204,7 +212,7 @@ func sun_minute() -> float:
 
 
 func clock() -> String:
-	return "%d:%02d" % [int(minute) / 60, int(minute) % 60 / 5 * 5]
+	return "%d:%02d" % [int(minute) / 60, int(minute) % 60 / 5 * 5 if minute >= 5.0 else int(minute)]
 
 
 func weekday() -> int:
@@ -212,7 +220,7 @@ func weekday() -> int:
 
 
 func late() -> bool:
-	return minute >= 21 * 60
+	return minute >= 21 * 60 or minute < 300.0
 
 
 func to_bed() -> void:
@@ -233,6 +241,11 @@ func to_bed() -> void:
 
 ## In your bed, or on a bench
 func next_day() -> void:
+	if minute < 300.0:                                             # (after midnight: the same day, only later)
+		minute = MORNING
+		return
+	if Year.feast(day) == "newyear":                                # (slept through the bells: the year's over all the same)
+		YearEnd.over(self)
 	day += 1
 	minute = MORNING
 	_fresh(true)
@@ -251,7 +264,7 @@ func _fresh(slept: bool) -> void:
 func _bed_asks() -> void:
 	var f: Dictionary = town.feasts.info()
 	var waiting: bool = not f.is_empty() and not town.feasts.done_today()
-	if guest() or told.has("how_all") or (not waiting and minute >= 17 * 60):
+	if guest() or told.has("how_all") or (not waiting and (minute >= 17 * 60 or minute < 300.0)):
 		to_bed()
 		return
 	var why := ["The day isn't over yet. Sleep until tomorrow?", "Dzień jeszcze się nie skończył. Spać do jutra?"]
@@ -273,6 +286,10 @@ func new_morning() -> void:
 
 ## After the good night: what day it is, and who needs a hand
 func morning() -> void:
+	if told.has("first_night"):                                      # (the key that matters most, learnt by using it)
+		told.erase("first_night")
+		town.hud.open("now")
+		return
 	var f: Dictionary = town.feasts.info()
 	if f.is_empty() or town.feasts.done_today():
 		var i := 1
@@ -369,6 +386,8 @@ func _eyes(dt: float) -> void:
 	env.ambient_light_energy = lerpf(2.1, 0.85, night)
 
 
+var asking := 0.0                                                          # the train, or a while longer? (after the great parade)
+var _year_t := 0.0
 func _process(dt: float) -> void:
 	if minute < LATE:
 		var was := int(minute)
@@ -381,6 +400,15 @@ func _process(dt: float) -> void:
 			paint_sky()
 	if job != "":
 		warm = maxf(0.0, warm - dt)
+	if str(told.get("year", "")) == "due" or asking > 0.0:             # (New Year's bells have rung: as soon as nothing else is on the screen)
+		_year_t = _year_t + dt if town.hud.page == "" and _presents.is_empty() and not guest() and town.map == "centre" else 0.0
+		if _year_t > 1.2:
+			_year_t = 0.0
+			if str(told.get("year", "")) == "due":
+				YearEnd.pages(town)
+			else:
+				asking = 0.0
+				YearEnd.choice(town)
 	_eyes(dt)
 	_trail(dt)
 	_look_t -= dt
@@ -689,9 +717,14 @@ func read_letter() -> void:
 	told["letter"] = true
 	save()
 	town.hud.card(["A letter from Grandma", "List od babci"],
-		["My dear! This flat in the middle of Racibórz is yours now. It's lovely, but the shelves are empty! Fill them with good things to eat. Go round the town, help people, and they'll help you. When it's all full, I'm coming to dinner, and I'm bringing everybody! And wear your coat when it's cold: it's in the wardrobe by the door. A hug, Grandma",
-		"Kochanie! To mieszkanie w samym środku Raciborza jest teraz twoje. Jest śliczne, ale półki są puste! Zapełnij je dobrym jedzeniem. Chodź po mieście, pomagaj ludziom, a oni pomogą tobie. Kiedy będzie pełno, przyjadę na obiad i przywiozę wszystkich! A w mróz zakładaj płaszcz: wisi w szafie przy drzwiach. Ściskam, babcia"], "", func() -> void:
-			if first and not told.has("how_all"):                            # (the key that matters most: learnt by using it)
+		["My dear! Happy New Year! This flat in the middle of Racibórz is yours, and you've a whole year here ahead of you. The shelves are empty: fill them with good things to eat! Go round the town, help people, make friends, look at everything. When the shelves are full, I'm coming to dinner and bringing everybody. And next New Year you'll tell me what your year was like! Your coat's in the wardrobe by the door. A hug, Grandma",
+		"Kochanie! Szczęśliwego Nowego Roku! To mieszkanie w samym środku Raciborza jest twoje i masz tu przed sobą cały rok. Półki są puste: zapełnij je dobrym jedzeniem! Chodź po mieście, pomagaj ludziom, zaprzyjaźniaj się i zaglądaj wszędzie. Kiedy na półkach będzie pełno, przyjadę na obiad i przywiozę wszystkich. A za rok, w sylwestra, opowiesz mi, jaki był ten rok! Płaszcz wisi w szafie przy drzwiach. Ściskam, babcia"], "", func() -> void:
+			if first and minute < 300.0:
+				told["first_night"] = 1
+				save()
+				town.hud.tell("It's past midnight. Off to bed: in the morning it all begins!", "Już po północy. Pora do łóżka: rano wszystko się zacznie!")
+				lead([["Your bed", "Twoje łóżko"], town.flat.bed()])
+			elif first and not told.has("how_all"):                            # (the key that matters most: learnt by using it)
 				town.hud.open("now"))
 
 
@@ -832,6 +865,9 @@ func _talk(who: String, usual := false) -> void:
 			else:
 				town.hud.say(q["name"], ["Take one of the red ones, they're for everybody! And when you've got %d zł, I've a blue one just for you." % OWN_BIKE, "Weź czerwony, są dla wszystkich! A jak uzbierasz %d zł, mam niebieski tylko dla ciebie." % OWN_BIKE])
 		_:
+			if who == "renata" and str(told.get("year", "")) == "seen" and not guest():
+				YearEnd.ticket(town)
+				return
 			town.hud.say(q["name"], q["hi"])
 
 

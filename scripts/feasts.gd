@@ -133,6 +133,10 @@ func _finish() -> void:
 	Sfx.near("clap")
 	var pay := "  + %d zł" % f["pay"] if int(f["pay"]) > 0 else ""
 	town.hud.card(f["name"], [f["end"][0] + pay, f["end"][1] + pay], f["food"][0] if not (f["food"] as Array).is_empty() else "")
+	if id == "newyear":
+		preload("res://scripts/year_end.gd").over(life)                    # (your year's over: the pages come next)
+	elif id == "parade" and life.told.has("year"):
+		life.asking = 1.2                                                 # (and now? the train, or a while longer)
 
 
 # ------------------------------------------------------------------ where to

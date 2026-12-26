@@ -88,8 +88,10 @@ func build() -> void:
 			town.bison.herd_in(self)
 
 
-## Somewhere in the park you can get to: not by a wall, nor in the pond, nor behind the concert shell
+## Somewhere in the park you can get to: not by a wall, nor in the pond, nor behind the concert shell, nor on the playground
 func _free(p: Vector2) -> bool:
+	if town.playground and Rect2(town.playground.AT - town.playground.HALF, town.playground.HALF * 2.0).grow(2.5).has_point(p):
+		return false
 	for q: Vector2 in [Vector2.ZERO, Vector2(1.3, 0), Vector2(-1.3, 0), Vector2(0, 1.3), Vector2(0, -1.3)]:
 		if town.pixel(3, p.x + q.x, p.y + q.y).r > 0.02:
 			return false

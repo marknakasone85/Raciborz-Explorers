@@ -474,6 +474,9 @@ var _ideas: Array = []
 func _now() -> void:
 	_ideas = town.life.ideas()
 	var v := _sheet(Words.two("What now?", "Co teraz?"), 960)
+	var how_far: Array = preload("res://scripts/year_end.gd").how_far(town.life)
+	if not how_far.is_empty() and town.life.told.has("letter"):
+		v.add_child(UI.text(Words.pick(how_far), 20, UI.GREEN))
 	for i in _ideas.size():
 		var q: Array = _ideas[i]
 		var b := UI.button("", _follow.bind(i), UI.SOFT, 24, 128)

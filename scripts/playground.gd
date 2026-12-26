@@ -614,11 +614,19 @@ func _run(r: Dictionary, you: Vector2, dt: float) -> void:
 			want += (p - (o["p"] as Vector2)).normalized() * 0.5
 	var v: Vector2 = (r["v"] as Vector2).lerp(want.limit_length(1.0) * fast, minf(1.0, dt * 6.0))
 	p += v * dt
-	for q: Array in ROUND:                                               # (never through anything)
-		var o: Vector2 = p - (q[0] as Vector2)
-		if o.length() < float(q[1]):
-			p = (q[0] as Vector2) + o.normalized() * float(q[1])
-	p = p.clamp(FIELD.position, FIELD.end)
+	var free := false                                                    # (never through anything: out of one may be into the next, so look again; and if there's no way out, stay)
+	for i in 5:
+		free = true
+		for q: Array in ROUND:
+			var o: Vector2 = p - (q[0] as Vector2)
+			if o.length() < float(q[1]) - 0.001:
+				p = (q[0] as Vector2) + o.normalized() * float(q[1])
+				free = false
+		p = p.clamp(FIELD.position, FIELD.end)
+		if free:
+			break
+	if not free:
+		p = r["p"]
 	r["v"] = (p - (r["p"] as Vector2)) / maxf(dt, 0.001)
 	r["p"] = p
 	f.position = w(p, 0.12 if absf(p.x - SAND.x) < 1.8 and absf(p.y - SAND.y) < 1.8 else 0.0)

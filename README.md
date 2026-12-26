@@ -5,10 +5,10 @@
 **Pobierz / Download: [Mac](https://github.com/marknakasone85/Raciborz-Explorers/releases/latest/download/Raciborz-Explorers-macOS.zip) · [Windows](https://github.com/marknakasone85/Raciborz-Explorers/releases/latest/download/Raciborz-Explorers-Windows.zip) · [Linux](https://github.com/marknakasone85/Raciborz-Explorers/releases/latest/download/Raciborz-Explorers-Linux.zip)**
 
 **Po polsku.** Spokojna gra dla dzieci w prawdziwym Raciborzu. Masz puste mieszkanie przy Rynku: zapełnij je polskimi pysznościami, poznaj ludzi i całe miasto. Nikt tu z nikim nie walczy i nie da się przegrać.
-Cały rok, od zimy do zimy: tłusty czwartek, Wielkanoc, wakacje na basenach, dożynki, Wszystkich Świętych, Wigilia, sylwester i wielka parada na koniec.
+Przyjeżdżasz minutę po północy, w Nowy Rok, z walizką i kluczem od babci. Przed tobą cały rok, od zimy do zimy: tłusty czwartek, Wielkanoc, wakacje na basenach, dożynki, Wszystkich Świętych, Wigilia, sylwester i wielka parada na koniec.
 
 **In English.** A peaceful game for children in the real town of Racibórz, Poland. You've an empty flat on the market square: fill it with good Polish food, meet people, learn things, and get to know the town. Nobody fights and you can't lose.
-It takes you through a whole year, winter to winter, to a great parade at the end: about five hours, or as long as you like. In Polish or English, read out loud if you wish.
+You arrive one minute past midnight on New Year's Day, with a suitcase and a key from Grandma, and you've one year: through all the feasts to the next New Year, a great parade and a goodbye at the station. About five hours, or as long as you like. In Polish or English, read out loud if you wish.
 
 ![The parade](previews/parade.jpg)
 
@@ -17,6 +17,7 @@ It takes you through a whole year, winter to winter, to a great parade at the en
 | ![Winter on the Rynek](previews/winter.jpg) | ![Your flat](previews/flat.jpg) |
 | ![The little red car](previews/maluch.jpg) | ![Your own allotment](previews/allotment.jpg) |
 | ![Stamps of famous Poles](previews/stamps.jpg) | ![Racibórz from a balloon](previews/balloon.jpg) |
+| ![New Year's night on the Rynek](previews/newyear.jpg) | ![Goodbye at the station](previews/goodbye.jpg) |
 | ![The playground in Park Roth](previews/playground.jpg) | ![Puppets in the old theatre](previews/puppets.jpg) |
 | ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
 

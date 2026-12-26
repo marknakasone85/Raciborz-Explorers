@@ -288,6 +288,8 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 - **The playground in Park Roth** (`playground.gd`): the swing you push off on in time, the slide, the roundabout, a sandpit with something new in it every day; Zuzia's hopscotch and Antek's tag, three stars each. The real park has one; how ours looks is made up. *Which real playground ours should be like is still open: AT moves all of it.*
 - **The legend of the Turnip Counter** (`theatre.gd`): Pan Gustaw's puppets in the old open-air theatre: how Emma got away to Racibor. Count quicker than Liczyrzepa: rows times columns.
 
+- **The story round it all** *(asked)*: one minute past midnight on New Year's Day you come with a suitcase and a key; Grandma's letter gives you the flat and a year. After next New Year's Eve three pages sum it up (what you did, whom you met, what you know now), and you can take the morning train: everybody you've made friends with waves from the platform. You go home happy, and the key stays in your pocket.
+
 **Next, each with its own game** *(suggested, in this order)*:
 
 | Place | What you'd do there | What's true |

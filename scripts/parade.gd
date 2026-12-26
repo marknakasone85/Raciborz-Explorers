@@ -38,10 +38,15 @@ func _ready() -> void:
 	cam.current = true
 	town.walker.frozen = true
 	town.walker.velocity = Vector3.ZERO
-	if scene == "parade":
-		_parade()
-	else:
-		_party()
+	match scene:
+		"parade": _parade()
+		"fireworks": _party()
+		_: _begin()
+
+
+## (the beginning and the end of the story: journey.gd)
+func _begin() -> void:
+	pass
 
 
 func _exit_tree() -> void:

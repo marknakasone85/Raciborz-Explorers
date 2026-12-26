@@ -21,6 +21,7 @@ rm -f $O/*.txt(N)
   for p in boards pong dough catch_ clothes cold market swaps makers drive give_way; do echo "8_$p|--test=play8 --part=$p"; done
   for p in facts notes words dance quiz homes signs plot aloft; do echo "9_$p|--test=play9 --part=$p"; done
   for p in klasy tag rides turnips reach; do echo "10_$p|--test=play10 --part=$p"; done
+  for p in begin end empty home; do echo "11_$p|--test=story --story --part=$p"; done
   echo "9_signs_e|--test=play9 --part=signs --map=east"
   for p in music chess bike bread2 bread3; do echo "2_$p|--test=play2 --part=$p"; done
   echo "first|--test=play"
