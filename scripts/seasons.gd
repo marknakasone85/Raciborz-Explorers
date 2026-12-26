@@ -48,6 +48,8 @@ func _apply() -> void:
 	town.set_season(d[2])
 	if town.makers:
 		town.makers.season(d[2])
+	if town.reserve:
+		town.reserve.season(d[2])
 	if town.playground:
 		town.playground.season(d[2])
 	var winter: bool = d[2] == "winter"
@@ -92,7 +94,7 @@ func _apply() -> void:
 			for f: Array in town.lido._bathers:
 				if f[0] is Node3D:
 					(f[0] as Node3D).visible = _gate == null
-	elif life.is_open("ice") != (_ice != null):
+	elif town.map == "east" and life.is_open("ice") != (_ice != null):
 		if _ice:
 			_ice.queue_free()
 			_ice = null

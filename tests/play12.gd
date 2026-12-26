@@ -1,5 +1,5 @@
 extends "res://tests/play10.gd"
-## The monument's crane, the stained glass and the ten surprises (--test=play12 --profile=t_12_x --part=crane|glass|finds|ways, no window)
+## The monument's crane, the stained glass and the ten surprises (--test=play12 --profile=t_12_x --part=crane|glass|bridge|finds|ways, no window)
 
 func crane() -> void:
 	for lv: int in [1, 2, 3]:
@@ -100,6 +100,57 @@ func glass() -> void:
 	h.close()
 
 
+## Pan Leszek's matches: nothing at all falls, squares fold, the tip's bridge holds, and so does one of a child's own
+func bridge() -> void:
+	for lv: int in [1, 2, 3]:
+		town.sights.play("bridge", lv)
+		await wait(0.2)
+		var g: Control = h._page
+		var run := func() -> bool:
+			await press("Go")
+			var n := 0
+			while g.driving >= 0.0 and not g.over and n < 60 * 20:
+				n += 1
+				await get_tree().process_frame
+			return g.over
+		ok(not await run.call() and not g.over, "level %d: nothing built, it falls" % lv)
+		for x in range(1, g.n):
+			g.join(Vector2i(x, 0), Vector2i(x, -1))
+		for x in range(1, g.n - 1):
+			g.join(Vector2i(x, -1), Vector2i(x + 1, -1))
+		ok(not await run.call(), "only squares: it folds")
+		g.again()
+		var a: Array = g.answer()
+		ok(a.size() <= g.MOST[lv], "%d matches of %d" % [a.size(), g.MOST[lv]])
+		g.click(g.at(a[0][0]), false)                                          # with the mouse: two balls, and the match is there; on the match: it's gone
+		g.click(g.at(a[0][1]), false)
+		ok(g.sticks.size() == 1, "a match")
+		g.click(g.at(a[0][0]).lerp(g.at(a[0][1]), 0.5), false)
+		ok(g.sticks.is_empty(), "and off again")
+		for q: Array in a.slice(0, a.size() - 1):
+			g.join(q[0], q[1])
+		var short: bool = await run.call()
+		if not short:
+			g.tip()
+			ok(await run.call(), "one missing, a tip, and it holds")
+		else:
+			ok(true, "it holds with one missing, too")
+		var strongest := 0.0
+		for i in 60:
+			g.weigh(g.n * i / 59.0)
+			strongest = maxf(strongest, absf(g.force[g.worst()]))
+		ok(strongest < g.STRONG[lv] * 0.97, "%.2f of %.2f" % [strongest, g.STRONG[lv]])
+		ok(int(l.stars.get("leszek", 0)) == lv, "level %d won" % lv)
+		await shut_cards()
+	town.sights.play("bridge", 3)
+	await wait(0.2)
+	var g: Control = h._page
+	for i in 30:
+		g.join(Vector2i(i % 6, 0), Vector2i(i % 6 + 1, -1 if i < 6 else 1))
+	ok(g.sticks.size() <= g.MOST[3] and not g.is_ball(Vector2i(2, 1)), "nothing under the road, and never more than the box holds")
+	h.close()
+
+
 func finds() -> void:
 	var F: Node3D = town.finds
 	for id: String in F.ALL:
@@ -162,7 +213,7 @@ func ways() -> void:
 		var r: Array = town.ways.route(town.start_place(), p)
 		var gap := 99.0 if r.size() < 2 else Vector2(r[-1].x - p.x, r[-1].z - p.z).length()
 		ok(r.size() > 2 and gap < 3.0, "a way to %s (to within %.1f m)" % [id, gap])
-	for who: String in ["wiola", "weronika"]:
+	for who: String in ["wiola", "weronika", "leszek"]:
 		var p: Vector3 = l.folk[who].global_position
 		var r: Array = town.ways.route(town.start_place(), p)
 		ok(r.size() > 2 and Vector2(r[-1].x - p.x, r[-1].z - p.z).length() < 3.0, "a way to %s" % who)

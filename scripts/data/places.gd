@@ -48,6 +48,11 @@ const LIST := [
 	["east", ["The hedge maze", "Labirynt"], 466.0, -1916.0, 90.0, ["In the arboretum. The real garden like this one opened there in 2012: it's called the Enchanted Garden.", "W arboretum. Prawdziwy zielony labirynt otwarto tam w 2012 roku: nazywa się Zaczarowany Ogród."]],
 	["east", ["The animals and the Shady Pond", "Zwierzęta i Staw Cienisty"], 405.0, -1641.5, 80.0, ["The petting zoo: goats, sheep, ponies, deer and rabbits. The pond lies under the oaks.", "Mini zoo: kozy, owce, kucyki, daniele i króliki. Staw leży pod dębami."]],
 	["east", ["The toboggan run", "Tor saneczkowy"], 378.0, -1656.0, -118.0, ["Down through the oaks of Obora!", "W dół, między dębami Obory!"]],
+	["north", ["The Łężczok reserve", "Rezerwat Łężczok"], 26.0, 62.0, -90.0, ["Eight ponds, dug by monks in the 13th century. More than half of Poland's kinds of birds have been seen here.", "Osiem stawów z XIII wieku. Widziano tu ponad połowę gatunków ptaków żyjących w Polsce."]],
+	["north", ["The tower and the bird hide", "Wieża i czatownia"], -205.0, 36.0, 200.0, ["Climb up and look over the ponds. Whisper!", "Wejdź na górę i popatrz na stawy. Tylko szeptem!"]],
+	["north", ["The Sobieski Oak", "Dąb Sobieskiego"], -300.0, 49.0, 180.0, ["Over 400 years old and 33 metres tall. How many children does it take to hug it?", "Ma ponad 400 lat i 33 metry wysokości. Ilu dzieci potrzeba, żeby go objąć?"]],
+	["north", ["Rudy: the little railway", "Rudy: kolejka wąskotorowa"], 252.0, 26.0, 60.0, ["A station from 1899 and a real steam engine. You may drive it!", "Stacja z 1899 roku i prawdziwy parowóz. Możesz go poprowadzić!"]],
+	["north", ["The halt at Paproć", "Przystanek Paproć"], 408.0, -254.0, 0.0, ["A bench in the forest, where the little train stops.", "Ławka w środku lasu, przy której staje kolejka."]],
 ]
 const BOOK := [
 	["Racibórz had its own dukes from the 1200s. The castle is older than the town's charter.", "Racibórz miał własnych książąt od XIII wieku. Zamek jest starszy niż prawa miejskie."],

@@ -294,17 +294,16 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 - **Stained glass** *(asked: art)*: Pani Weronika before the castle's chapel, three windows to piece together.
 - **Ten small surprises among the blocks of flats** *(asked)*: `finds.gd`: a carpet beater to hang from, a goal with a cardboard bear in it, a telephone that rings, a wall to paint, a box of books, a cat, chalk, a gnome who moves every night, a bird table, a puddle.
 
+- **Łężczok and Rudy** *(asked)*: a map of their own, two bus stops. Łężczok: the ponds, the Hussars' Alley, a tower, a hide with binoculars and eight kinds of birds, the Sobieski Oak six children can hug. Rudy: a steam engine to drive round the forest, open carriages to ride in, a handcar. In truth they're 15 km apart. Sources: Wikipedia (the reserve, the oak, Rudy station), birdingplaces.eu, slaskie.travel.
+- **The matchstick bridge**, Pan Leszek's table by the Zamkowy bridge: three bridges, for the Maluch, the bus and the steam engine. It's worked out for real, so squares fold and triangles hold.
 - **The owner's list of sights** *(asked, 26 December 2026)*, checked one by one: added St Paschal's, the Pentecostal church, the Pieczka square and the castle park (where they are: OpenStreetMap). The Enchanted Garden of 2012 is a green labyrinth, about 270 m north of our maze and just off the map: the maze stands for it. Everything else on the list was in already.
 
 **Next, each with its own game** *(suggested, in this order)*:
 
 | Place | What you'd do there | What's true |
 |---|---|---|
-| **The Łężczok reserve** (off the map: a small place of its own, by bus) | Sit quietly in the hide and find birds with binoculars; measure the oak with your arms | the Sobieski Oak: over 400 years old, the thickest tree in Racibórz |
-| **The little railway to Rudy** (its own small place too) | Drive the train: whistle at crossings, stop where the passengers stand | narrow-gauge, 785 mm, opened piece by piece up to 1903; part of it still runs for visitors |
 | **The prison tower** | A guard's round: remember which windows were lit | the tower's from 1574. The working prison in ul. Eichendorffa stays something you only see from outside |
 | **The town walls** | Find the pieces that are left, and draw the line between them on the map | a piece stands by the tower |
-| **The bridges** | Build a bridge out of matchsticks that carries the Maluch | |
 | **Tworków's castle** (off the map) | A hide-and-seek for the White Lady, who only wants to play | a ruin since the fire of 1931, with a rebuilt clock tower |
 
 More small surprises whenever somebody in the town has an idea: a line in SPOTS or GNOME of `finds.gd`, a `_make_x`, a line in DO and ALL.

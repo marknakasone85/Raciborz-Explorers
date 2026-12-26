@@ -47,8 +47,12 @@ func _ready() -> void:
 			shut.append([83.6 + i * 1.5, -414.0, 0.7])
 	elif town.arboretum:
 		shut = town.arboretum.blocks + (town.forest.blocks if town.forest else []) + (town.dam.blocks if town.dam else []) + (town.bison.blocks if town.bison else []) + (town.ranch.blocks if town.ranch else []) + (town.fishing.blocks if town.fishing else [])
-	if not town.arboretum:
+	elif town.reserve:
+		shut = town.reserve.blocks + town.rails.blocks
+	if town.map == "centre":
 		FINE = Rect2i(-92, -746, 172, 138)
+	elif town.map == "north":
+		FINE = Rect2i(-262, 4, 76, 92)                                        # (the tower and the hide by the ponds)
 	_job = WorkerThreadPool.add_task(_make.bind(pics, cars, shut), false, "ways")
 
 
@@ -97,13 +101,15 @@ func _make_fine(houses: Image, cars: Array, shut: Array) -> void:
 
 
 func _make(pics: Array[Image], cars: Array, shut: Array) -> void:
-	if town.arboretum or town.lido:
+	if town.arboretum or town.lido or town.reserve:
 		var h: Image = pics[3].duplicate()
 		var run: Array = town.arboretum.RUN.map(func(q: Vector2) -> Array: return [q.x, q.y]) if town.arboretum else []
 		for q: Array in town.head["stops"]:                     # (and the shelters at the bus stops)
 			for i in 5:
 				run.append([q[1] + cos(q[3]) * (i - 2) * 0.9 - sin(q[3]) * 0.5, q[2] - sin(q[3]) * (i - 2) * 0.9 - cos(q[3]) * 0.5, 0.5])
 		_make_fine(h, cars, shut + run)
+		if town.reserve:                                             # (on the small northern map the big squares are fine enough to go round a shelter)
+			shut = shut + run
 	var b: Array[PackedByteArray] = []
 	for im in pics:
 		im.clear_mipmaps()
@@ -183,7 +189,7 @@ func _make(pics: Array[Image], cars: Array, shut: Array) -> void:
 
 ## Something solid that no picture shows (tests/roads.gd found them: its "stuck at", and the square ahead of it)
 ## Places full of small things (the column, seats, huts at Christmas, the piece of town wall, the cemetery): there every square is felt for with the hand, once everything stands: whatever's solid within 1.2 m of its middle shuts it
-const FEEL := {"centre": [Rect2(-30, -36, 66, 96), Rect2(4, 300, 48, 32), Rect2(234, -720, 34, 34), Rect2(-76, 610, 42, 56), Rect2(43, 14, 26, 24), Rect2(-110, 60, 32, 32), Rect2(-122, 762, 23, 20), Rect2(-171, 720, 22, 22), Rect2(-37, -362, 14, 12), Rect2(-704, -478, 21, 20), Rect2(58, -636, 20, 20)], "east": []}
+const FEEL := {"centre": [Rect2(-30, -36, 66, 96), Rect2(4, 300, 48, 32), Rect2(234, -720, 34, 34), Rect2(-76, 610, 42, 56), Rect2(43, 14, 26, 24), Rect2(-110, 60, 32, 32), Rect2(-122, 762, 23, 20), Rect2(-171, 720, 22, 22), Rect2(-37, -362, 14, 12), Rect2(-704, -478, 21, 20), Rect2(58, -636, 20, 20)], "east": [], "north": []}
 var _felt: Array = []
 func _feel_first() -> void:
 	await get_tree().physics_frame
@@ -245,7 +251,7 @@ func feel() -> void:
 					_felt.append(c)
 
 
-const SNAGS := {"centre": [[-676.2, -618.8]], "east": [[-55.5, -758.4], [-120.0, 371.5]]}
+const SNAGS := {"centre": [[-676.2, -618.8]], "east": [[-55.5, -758.4], [-120.0, 371.5]], "north": []}
 ## Gateways narrower than a square
 const OPEN := [Vector2(112, -417.4), Vector2(108, -417.4), Vector2(104, -417.3), Vector2(100, -417.3), Vector2(96, -417.3), Vector2(92, -417.2), Vector2(89, -417.2), Vector2(86, -417.2), Vector2(83, -417.2), Vector2(80, -417.2)]
 

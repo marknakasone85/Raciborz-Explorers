@@ -11,7 +11,8 @@ func _ready() -> void:
 	h.refresh()
 	await wait(1.0)
 	var P: Node3D = town.playground
-	w.place(P.w(Vector2(0, 7)) + Vector3.UP * 0.1, 0.0)
+	if P:
+		w.place(P.w(Vector2(0, 7)) + Vector3.UP * 0.1, 0.0)
 	match Settings.arg("part"):
 		"rides":
 			P.game("ride", 1, "swing")
@@ -90,6 +91,21 @@ func _ready() -> void:
 				await wait(0.3)
 				await snap("crane%d" % (n * 2 + 1))
 				h.close()
+		"bridge":
+			for n in 3:
+				town.sights.play("bridge", n + 1)
+				await wait(0.3)
+				var g: Control = h._page
+				for q: Array in g.answer().slice(0, 99 if n else 6):
+					g.join(q[0], q[1])
+				g.click(g.at(Vector2i(2, 0)), false)
+				await wait(0.3)
+				await snap("bridge%d" % (n * 2))
+				g._drive()
+				await wait(2.2 if n else 1.6)
+				await snap("bridge%d" % (n * 2 + 1))
+				h.close()
+				await wait(0.2)
 		"glass":
 			for n in 3:
 				town.sights.play("glass", n + 1)
@@ -105,6 +121,78 @@ func _ready() -> void:
 				await wait(1.4)
 				await snap("glassw%d" % (n + 1))
 				h.close()
+		"hide":
+			for n in 3:
+				town.reserve.game("hide", n + 1)
+				await wait(0.8)
+				var g: Control = h._page
+				for q: Array in g.here_:
+					if q[0] == g.kind_():
+						var d: Vector3 = q[1].global_position - g._eye
+						g.yaw = atan2(d.x, d.z)
+						g.pitch = atan2(d.y + 0.3, Vector2(d.x, d.z).length())
+				await wait(0.2)
+				await snap("hide%d" % (n * 2))
+				g.shoot()
+				await wait(0.6)
+				await snap("hide%d" % (n * 2 + 1))
+				h.close()
+				await wait(0.2)
+			for k: String in ["bittern", "oriole", "harrier", "warbler", "heron", "pochard"]:
+				town.reserve.game("hide", 3)
+				await wait(0.3)
+				var g: Control = h._page
+				g._order[0] = k
+				g._next()
+				g._told(true)
+				await wait(1.6)
+				await snap("bird_" + k)
+				h.close()
+				await wait(0.1)
+		"oak":
+			town.reserve.game("oak")
+			await wait(1.5)
+			await snap("oak0")
+			h._page.answer(3)
+			await wait(6.2)
+			await snap("oak1")
+			h.close()
+		"train":
+			w.place(town.rails.w0() if town.rails.has_method("w0") else Vector3(254, 9, 30), 0.0)
+			await wait(1.0)
+			await snap("train0")
+			for q: Array in [[1, true], [3, true], [1, false], [0, true]]:
+				town.rails.game("train", q[0])
+				await wait(0.2)
+				var g: Control = h._page
+				g.self_ = true
+				g.inside = q[1]
+				g.s = [0.0, 250.0, 0.0, 420.0][q[0]] if q[0] != 1 or q[1] else 60.0
+				g.v = 6.0
+				while g.next < g.plan.size() and float(g.plan[g.next][1]) < g.s:
+					g.next += 1
+				await wait(2.0)
+				await snap("train%d%s" % [q[0], "in" if q[1] else "out"])
+				h.close()
+				await wait(0.2)
+			town.rails.game("train", 1)
+			await wait(0.2)
+			var g: Control = h._page
+			g.self_ = true
+			g.s = float(g.plan[1][1]) - 14.0
+			g.next = 1
+			g.v = 4.0
+			await wait(3.5)
+			await snap("halt")
+			h.close()
+			town.rails.game("handcar")
+			await wait(0.4)
+			g = h._page
+			for i in 8:
+				g.push(-1 if i % 2 == 0 else 1)
+				await wait(0.5)
+			await snap("handcar")
+			h.close()
 	_end()
 
 

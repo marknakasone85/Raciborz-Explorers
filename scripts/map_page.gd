@@ -6,8 +6,8 @@ const Words := preload("res://scripts/data/words.gd")
 const Places := preload("res://scripts/data/places.gd")
 const Foods := preload("res://scripts/data/foods.gd")
 const UI := preload("res://scripts/ui.gd")
-const HALF := {"centre": 1200.0, "east": 2000.0}
-const AT := {"centre": Rect2(40, 96, 700, 700), "east": Rect2(780, 96, 480, 480)}
+const HALF := {"centre": 1200.0, "east": 2000.0, "north": 600.0}
+const AT := {"centre": Rect2(40, 96, 700, 700), "east": Rect2(780, 96, 480, 480), "north": Rect2(1296, 96, 264, 264)}
 var hud: CanvasLayer
 var town: Node3D
 var _pins: Array = []                 # [map, [English, Polish], x, z, way, [line, line], kind]
@@ -60,7 +60,7 @@ func _ready() -> void:
 	var x := UI.button("×", hud.close, UI.RED, 32, 54)
 	x.name = "Close"
 	add_child(x)
-	x.position = Vector2(1200, 24)
+	x.position = Vector2(1506, 20)
 	choose(-1)
 
 
@@ -143,6 +143,7 @@ func _draw() -> void:
 	var f := get_theme_default_font()
 	draw_string(f, Vector2(40, 66), Words.two("The map of Racibórz", "Mapa Raciborza"), HORIZONTAL_ALIGNMENT_LEFT, -1, 38, Color.WHITE)
 	draw_string(f, Vector2(780, 78), Words.two("East of the town: the forest, Obora, Brzezie", "Na wschód od miasta: las, Obora, Brzezie"), HORIZONTAL_ALIGNMENT_LEFT, 400, 19, Color.WHITE)
+	draw_string(f, Vector2(1296, 78), Words.two("North: Łężczok, Rudy", "Na północ: Łężczok, Rudy"), HORIZONTAL_ALIGNMENT_LEFT, 210, 19, Color.WHITE)
 	for m: String in AT:
 		draw_rect((AT[m] as Rect2).grow(5.0), UI.GOLD if m == town.map else UI.PAPER, false, 6.0)
 	for i in _pins.size():

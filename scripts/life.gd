@@ -584,7 +584,7 @@ func _offers() -> Array:
 		if n:
 			add.call(n.offer(w.global_position))
 	add.call(_to_say(near_person()))
-	for n: Node in [town.garden, town.stars, town.playground, town.finds] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
+	for n: Node in [town.garden, town.stars, town.playground, town.finds, town.reserve, town.rails] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
 		if n:
 			add.call(n.offer(w.global_position))
 	if town.rooms:
@@ -653,6 +653,8 @@ func use(second := false) -> void:
 		"lido": town.lido.use(arg)
 		"play": town.playground.use(arg)
 		"finds": town.finds.use(arg)
+		"reserve": town.reserve.use(arg)
+		"rails": town.rails.use(arg)
 		"sowa": town.sowa.use(arg)
 		"museum": town.museum.use(arg)
 		"gear": town.gear.use(arg)
@@ -847,6 +849,8 @@ func _talk(who: String, usual := false) -> void:
 		"play": town.playground.talk(who)
 		"puppets": town.theatre.talk(who)
 		"sights": town.sights.talk(who)
+		"reserve": town.reserve.talk(who)
+		"rails": town.rails.talk(who)
 		"sowa": town.sowa.talk(who)
 		"dam": town.dam.talk(who)
 		"museum": town.museum.talk(who)
@@ -1208,7 +1212,7 @@ func ideas() -> Array:
 	var them: Array = _friends_here()
 	if not them.is_empty():
 		out.append(_friend_idea(them[(day - 1) * 5 % them.size()]))          # (somebody else every day)
-	const FAR := [["bison", ["grzegorz", "ruta"], ["Visit the bison and Kasztan the horse", "Odwiedź żubry i konia Kasztana"], ["Bus: \"The bison farm and the ranch\".", "Autobus: „Zagroda żubrów i ranczo”."]], ["dam", ["ewa", "adam", "kasia", "wiktor"], ["Take the bus to the great dam", "Pojedź autobusem na wielką zaporę"], ["Four friends with puzzles, birds and a bicycle ride. Bus: \"The great dam\".", "Czworo znajomych, zagadki, ptaki i przejażdżka rowerem. Autobus: „Wielka zapora”."]],
+	const FAR := [["north", ["olga", "ksawery"], ["Take the bus to the woods in the north", "Pojedź autobusem do lasów na północy"], ["Birds through binoculars at Łężczok, and a steam engine to drive at Rudy.", "Ptaki przez lornetkę w Łężczoku i parowóz do poprowadzenia w Rudach."]], ["bison", ["grzegorz", "ruta"], ["Visit the bison and Kasztan the horse", "Odwiedź żubry i konia Kasztana"], ["Bus: \"The bison farm and the ranch\".", "Autobus: „Zagroda żubrów i ranczo”."]], ["dam", ["ewa", "adam", "kasia", "wiktor"], ["Take the bus to the great dam", "Pojedź autobusem na wielką zaporę"], ["Four friends with puzzles, birds and a bicycle ride. Bus: \"The great dam\".", "Czworo znajomych, zagadki, ptaki i przejażdżka rowerem. Autobus: „Wielka zapora”."]],
 		["zenek", ["zenek"], ["Go fishing with Pan Zenek", "Pojedź na ryby do pana Zenka"], ["Bus: \"The Ulga canal: fishing\".", "Autobus: „Kanał Ulga: ryby”."]]]
 	var far: Array = FAR.filter(func(q: Array) -> bool: return (q[1] as Array).any(func(k: String) -> bool: return int(stars.get(k, 0)) < 3))
 	if loaves > 1 and not far.is_empty() and day % 2 == 1 and money >= 2:          # (one of them every other day: from the town nobody ever said that they're there)

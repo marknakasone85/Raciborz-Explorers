@@ -8,7 +8,7 @@ while [[ -f $O/busy ]] && kill -0 "$(<$O/busy)" 2>/dev/null; do sleep 1; done   
 echo $$ > $O/busy; trap "rm -f $O/busy" EXIT
 rm -f $O/*.txt(N)
 {
-  for m in centre east; do echo "load_$m|--test=tour --at=a,-6,44,0 --map=$m"; done
+  for m in centre east north; do echo "load_$m|--test=tour --at=a,-6,44,0 --map=$m"; done
   for p in zoo mushrooms maze; do echo "3_$p|--test=play3 --part=$p --map=east"; done
   for p in photo strays hedgehogs bus; do echo "3_$p|--test=play3 --part=$p"; done
   for p in slides swim surf pads edges visit how; do echo "4_$p|--test=play4 --part=$p"; done
@@ -21,15 +21,16 @@ rm -f $O/*.txt(N)
   for p in boards pong dough catch_ clothes cold market swaps makers drive give_way; do echo "8_$p|--test=play8 --part=$p"; done
   for p in facts notes words dance quiz homes signs plot aloft; do echo "9_$p|--test=play9 --part=$p"; done
   for p in klasy tag rides turnips reach; do echo "10_$p|--test=play10 --part=$p"; done
-  for p in crane glass finds ways; do echo "12_$p|--test=play12 --part=$p"; done
+  for p in hide oak train slack handcar tower lines; do echo "13_$p|--test=play13 --map=north --part=$p"; done; echo "13_trip|--test=play13 --part=trip"; echo "away_n|--test=away --map=north"
+  for p in crane glass bridge finds ways; do echo "12_$p|--test=play12 --part=$p"; done
   for p in begin end empty home; do echo "11_$p|--test=story --story --part=$p"; done
   echo "9_signs_e|--test=play9 --part=signs --map=east"
   for p in music chess bike bread2 bread3; do echo "2_$p|--test=play2 --part=$p"; done
   echo "first|--test=play"
   echo "spots|--test=spots"; echo "away|--test=away"; echo "away_e|--test=away --map=east"; echo "busaway|--test=busaway"
-  for m in centre east; do for t in beside sense ideas; do echo "${t}_$m|--test=$t --map=$m"; done; done
+  for m in centre east north; do for t in beside ideas; do echo "${t}_$m|--test=$t --map=$m"; done; done; for m in centre east; do for t in sense; do echo "${t}_$m|--test=$t --map=$m"; done; done
   if [[ -n $ROADS ]]; then          # (ROADS=1: on foot from the Rynek to everybody and everything there is; ten minutes more)
-    for i in {0..15}; do echo "r_$i|--test=roads --part=$i/16"; done; for i in {0..4}; do echo "r_e_$i|--test=roads --map=east --part=$i/5"; done
+    for i in {0..15}; do echo "r_$i|--test=roads --part=$i/16"; done; for i in {0..4}; do echo "r_e_$i|--test=roads --map=east --part=$i/5"; done; for i in 0 1 2; do echo "r_n_$i|--test=roads --map=north --part=$i/3"; done
   fi
   for p in heniek maria zbyszek; do echo "w_$p|--test=roads --only=$p"; done; echo "w_obs|--test=roads --only=The_obs"
   for p in zenek grzegorz stop: The_ranch; do echo "w_e_$p|--test=roads --map=east --only=$p"; done
@@ -44,8 +45,9 @@ one() {
   if [[ -z $bad ]] && grep -q "RESULT ALL GOOD" $o/$n.txt; then echo "good $n"; else echo "---- $n\n${bad:-no result: $(tail -2 $o/$n.txt)}"; fi
 }
 typeset -a run; run=(${(f)"$(<$O/jobs.lst)"})
+many() { local n=${N:-5}; pgrep -f "^/Applications/.*(War Front|Racib|Explorers|Apocalypse|Siren)" > /dev/null && (( n > 2 )) && n=2; echo $n; }          # (somebody's playing on this computer: only two at once)
 for j in $run; do
-  while (( ${#jobstates[(R)running*]} >= ${N:-5} )); do sleep 0.3; done
+  while (( ${#jobstates[(R)running*]} >= $(many) )); do sleep 1; done
   one "$j" > $O/_${j%%|*}.out 2>&1 &
 done
 wait

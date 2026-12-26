@@ -19,12 +19,14 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 | ![Stamps of famous Poles](previews/stamps.jpg) | ![Racibórz from a balloon](previews/balloon.jpg) |
 | ![New Year's night on the Rynek](previews/newyear.jpg) | ![Goodbye at the station](previews/goodbye.jpg) |
 | ![The Matka Polka monument](previews/monument.jpg) | ![A stained-glass window, mended](previews/glass.jpg) |
+| ![Driving the little steam engine at Rudy](previews/train.jpg) | ![Watching a heron from the hide at Łężczok](previews/hide.jpg) |
+| ![A bridge made of matches](previews/matches.jpg) | ![How many children does it take to hug the Sobieski Oak?](previews/oak.jpg) |
 | ![The playground in Park Roth](previews/playground.jpg) | ![Puppets in the old theatre](previews/puppets.jpg) |
 | ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
 
 ## What there is to do
-- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, fishing (through the ice, too), riding, swimming, slides and surfing.
-- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools.
+- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, watching birds from a hide, driving a steam engine, building a bridge out of matches, fishing (through the ice, too), riding, swimming, slides and surfing.
+- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools, the Matka Polka monument, the ponds of Łężczok and the little railway of Rudy.
 - **Small surprises among the blocks of flats:** ten of them, off the beaten track. One moves every night.
 - **An old legend:** puppets by the Oder show how Emma got away from the Turnip Counter, and how Racibórz got its name.
 - **A stamp book:** 38 stamps of Racibórz and of famous Poles, and a big surprise when it's full.

@@ -65,6 +65,19 @@ func build() -> void:
 			var p := Vector2(r.randf_range(-184, -118), r.randf_range(736, 812))
 			if _free(p):
 				_bit("stick" if i % 5 < 3 else "leaf", p, r.randf() * TAU)
+	elif town.map == "north":                                       # Łężczok: swans and ducks on the two big ponds, a heron at the edge, squirrels in the alley, roe deer in the clearings
+		for i in 10:
+			var w := _put("swan" if i % 5 < 2 else "mallard", i, Vector2(-250.0 - (i % 5) * 16.0, -20.0 + (i % 3) * 7.0) if i < 5 else Vector2(-290.0 - (i % 5) * 15.0, 150.0 + (i % 3) * 8.0), 24.0)
+			w.water = 2.6
+		for q: Vector2 in [Vector2(-206.0, -44.0), Vector2(-186.0, 160.0)]:
+			var h := _bank(q, 2.6)
+			if h != Vector2.INF:
+				_put("heron", int(q.y), h, 2.5)
+		for i in 4:
+			_put("squirrel", i, Vector2(-60.0 - i * 60.0, 60.0 - i * 3.0), 9.0)
+		for i in 3:
+			_put("roe", i, Vector2(396.0 + i * 7.0, -196.0 + i * 6.0), 12.0)
+			_put("hare", i, Vector2(110.0 + i * 24.0, 350.0 + i * 13.0), 14.0)
 	else:
 		for i in 5:
 			_put("squirrel", i, Vector2(452 + i * 9, -1650 - i * 11), 10.0)

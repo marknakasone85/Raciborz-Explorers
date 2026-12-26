@@ -11,7 +11,7 @@ const FARE := 2
 const TO := [["centre", ["The Rynek", "Rynek"], -6.0, 44.0], ["centre", ["Park Roth", "Park Roth"], -170.0, 700.0], ["centre", ["The station", "Dworzec"], 281.0, 125.0], ["centre", ["The castle", "Zamek"], 340.0, -380.0],
 	["centre", ["The Strzecha", "Strzecha"], -660.0, -541.0], ["centre", ["Stara Wieś", "Stara Wieś"], -677.0, -618.0], ["centre", ["Ostróg", "Ostróg"], 295.0, -592.0], ["east", ["The arboretum: animals, mushrooms, the maze", "Arboretum: zwierzęta, grzyby, labirynt"], 371.0, -1588.0],
 	["centre", ["The swimming pools: H2Ostróg", "Baseny H2Ostróg"], 68.0, -626.5], ["centre", ["SOWA and the observatory", "SOWA i obserwatorium"], -1043.0, 884.0],
-	["east", ["The great dam: the flood reservoir", "Wielka zapora: Zbiornik Racibórz Dolny"], -1056.0, 1594.2], ["east", ["The Ulga canal: fishing", "Kanał Ulga: ryby"], -246.0, -1217.0], ["east", ["The bison farm and the ranch", "Zagroda żubrów i ranczo"], 1939.0, 19.0], ["east", ["Brzezie", "Brzezie"], 251.0, 582.0], ["east", ["The Widok hill", "Wzgórze Widok"], 1768.0, 1686.0]]
+	["east", ["The great dam: the flood reservoir", "Wielka zapora: Zbiornik Racibórz Dolny"], -1056.0, 1594.2], ["east", ["The Ulga canal: fishing", "Kanał Ulga: ryby"], -246.0, -1217.0], ["east", ["The bison farm and the ranch", "Zagroda żubrów i ranczo"], 1939.0, 19.0], ["east", ["Brzezie", "Brzezie"], 251.0, 582.0], ["north", ["Łężczok: birds and the great oak", "Łężczok: ptaki i wielki dąb"], 52.6, 66.0], ["north", ["Rudy: the little railway", "Rudy: kolejka wąskotorowa"], 206.0, 17.6], ["east", ["The Widok hill", "Wzgórze Widok"], 1768.0, 1686.0]]
 const OWN_CENTRE := ["H2Ostróg", 68.0, -626.5, PI]            # (made up too, by the car park of the pools)
 const OWN := ["Arboretum", 371.0, -1588.0, -PI * 0.5]          # our own stop (town.gd puts it with the others before they're built)
 var town: Node3D
@@ -149,8 +149,8 @@ func ride(to: Array) -> void:
 	if to[0] == town.map:
 		goal = front(nearest(town.head["stops"], to[2], to[3]))
 	else:                                                           # towards the other half of the map: just off along the street
-		var far := Vector2(from[1], from[2]) + (Vector2(town.half, 0.0) if town.map == "centre" else Vector2(-town.half, 0.0)) * 0.6
-		var s := nearest(town.head["stops"], clampf(far.x, -town.half * 0.9, town.half * 0.9), far.y)
+		var far := Vector2(from[1], from[2]) + (Vector2(0.0, -town.half) if to[0] == "north" else (Vector2(town.half, 0.0) if town.map == "centre" else (Vector2(-town.half, 0.0) if town.map == "east" else Vector2(0.0, town.half)))) * 0.6
+		var s := nearest(town.head["stops"], clampf(far.x, -town.half * 0.9, town.half * 0.9), clampf(far.y, -town.half * 0.9, town.half * 0.9))
 		goal = front(s)
 	_path = town.ways.route(front(from), goal)
 	if _path.size() < 2:

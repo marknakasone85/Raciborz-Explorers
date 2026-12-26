@@ -25,7 +25,7 @@ func _ready() -> void:
 		all.append(["my shelves", town.flat.shelves()])
 		for id: String in town.finds.ALL:
 			all.append(["find " + id, town.finds.where(id)])
-	else:
+	elif town.map == "east":
 		for q: Array in town.forest.PATCHES:
 			all.append([q[0], Vector3(q[1].x, 0, q[1].y)])
 		all.append(["hutch", Vector3(town.forest.HUTCH.x, 0, town.forest.HUTCH.y + 1.6)])
@@ -33,7 +33,7 @@ func _ready() -> void:
 	if Settings.has_arg("only"):                       # (--only=shop: those whose name begins so)
 		all = all.filter(func(q: Array) -> bool: return str(q[0]).begins_with(str(Settings.arg("only"))))
 	var part := str(Settings.arg("part", "0/1")).split("/")
-	var home := Vector3(-6, 0, 44) if town.map == "centre" else Vector3(412, 0, -1640)
+	var home := Vector3(-6, 0, 44) if town.map == "centre" else (Vector3(412, 0, -1640) if town.map == "east" else Vector3(44, 0, 62))
 	for i in all.size():
 		if i % int(part[1]) != int(part[0]):
 			continue

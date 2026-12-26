@@ -113,6 +113,13 @@ const LIST := {
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	"weronika": {"name": "Pani Weronika", "pl": ["pani Weroniki", "pani Weronice", "panią Weroniką"], "at": Vector2(66.6, -422.6), "look": 235.0, "kind": "today_w", "n": 21, "game": "sights", "where": ["in front of the castle's chapel", "przed kaplicą zamkową"], "does": ["mends stained-glass windows", "naprawia witraże"],
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
+	"leszek": {"name": "Pan Leszek", "pl": ["pana Leszka", "panu Leszkowi", "panem Leszkiem"], "age": "old", "at": Vector2(147.3, -241.35), "look": 180.0, "kind": "today", "n": 41, "game": "sights", "where": ["at the table by the Zamkowy bridge", "przy stoliku koło mostu Zamkowego"], "does": ["builds bridges out of matches", "buduje mosty z zapałek"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
+	# the woods in the north: Łężczok and Rudy (reserve.gd, rails.gd)
+	"olga": {"name": "Pani Olga", "pl": ["pani Olgi", "pani Oldze", "panią Olgą"], "map": "north", "at": Vector2(-240.6, 80.5), "look": 20.0, "kind": "today_w", "n": 31, "game": "reserve", "where": ["at the bird hide in Łężczok", "przy czatowni w Łężczoku"], "does": ["watches birds", "podgląda ptaki"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
+	"ksawery": {"name": "Pan Ksawery", "pl": ["pana Ksawerego", "panu Ksaweremu", "panem Ksawerym"], "map": "north", "at": Vector2(258.2, 33.0), "look": 250.0, "kind": "today", "n": 22, "game": "rails", "where": ["at the little station in Rudy", "na stacyjce w Rudach"], "does": ["drives a steam engine", "prowadzi parowóz"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	# people without a home, and the sister who helps them (wanderers.gd)
 	"heniek": {"name": "Pan Heniek", "pl": ["pana Heńka", "panu Heńkowi", "panem Heńkiem"], "at": Vector2(-51.0, 634.5), "look": 60.0, "kind": "today", "n": 35, "age": "old", "game": "street", "where": ["by the old hospital", "przy starym szpitalu"], "does": ["three cups and a ball", "trzy kubki i kulka"], "hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	"zbyszek": {"name": "Pan Zbyszek", "pl": ["pana Zbyszka", "panu Zbyszkowi", "panem Zbyszkiem"], "at": Vector2(-62.0, 653.5), "look": 40.0, "kind": "today", "n": 42, "game": "street", "where": ["by the old hospital", "przy starym szpitalu"], "does": ["matchsticks", "zapałki"], "hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
@@ -128,7 +135,7 @@ const LIST := {
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["A gingerbread heart, for whoever finds the way!", "Piernikowe serce dla kogoś, kto zawsze trafi!"]},
 }
 ## In this order on the page of friends
-const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "wiola", "weronika", "finds", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
+const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "wiola", "weronika", "leszek", "finds", "olga", "ksawery", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
 const OTHERS := {"feasts": {"name": ["The feasts of the year", "Święta w ciągu roku"], "where": ["all over the town", "w całym mieście"], "does": ["somebody always needs a hand", "ktoś zawsze potrzebuje pomocy"]},
 	"finds": {"name": ["Small surprises", "Małe niespodzianki"], "where": ["among the blocks of flats", "między blokami"], "does": ["ten things to find", "dziesięć rzeczy do znalezienia"]},
 	"sky": {"name": ["The night sky", "Nocne niebo"], "where": ["at the observatory, after dark", "w obserwatorium, po zmroku"], "does": ["constellations with Pan Jerzy", "gwiazdozbiory z panem Jerzym"]},

@@ -1,12 +1,14 @@
 extends Node3D
 ## Monuments and fine things, each with a game of its own (/root/Town/Sights; asked: "any kind of museum, monument... mainly for kids to explore, so any creative games attached to that would be really nice"):
 ## the Matka Polka monument on pl. Mostowy (Jan Borowczak, 1973: bronze, thirty pieces, three tonnes, 6.7 m; shaped by looking at a photograph on Commons): crane_game.gd puts it together again;
+## Pan Leszek's matchstick bridges on a table in the little park by the Zamkowy bridge: bridge_game.gd;
 ## Pani Weronika's stained glass before the castle's chapel: glass_game.gd. Where the monument stands: its place on Wikipedia, moved some 20 m out of the trees.
 
 const Kit := preload("res://scripts/kit.gd")
 const Words := preload("res://scripts/data/words.gd")
 const AT := Vector2(118.0, -241.0)
 const GLASS := Vector2(69.3, -424.2)
+const TABLE := Vector2(147.3, -240.3)
 const TALL := 6.7
 ## The figure from the hem to the shoulders: [how high, half as wide, half as deep, its middle to the side, to the front]
 const RINGS := [[0.0, 0.76, 0.52, -0.08, 0.0], [0.9, 0.74, 0.50, -0.04, 0.0], [2.4, 0.67, 0.46, 0.06, 0.0], [3.4, 0.63, 0.43, 0.18, 0.0], [4.05, 0.58, 0.39, 0.28, 0.0], [4.45, 0.46, 0.33, 0.36, 0.0], [4.76, 0.375, 0.27, 0.40, 0.01], [5.05, 0.385, 0.28, 0.40, 0.02], [5.35, 0.43, 0.30, 0.385, 0.02], [5.62, 0.46, 0.29, 0.36, 0.01], [5.82, 0.38, 0.22, 0.35, 0.0], [5.92, 0.17, 0.14, 0.33, 0.0]]
@@ -51,6 +53,7 @@ func build() -> void:
 		arm(k, i)
 	k.put(statue)
 	_glass_stand()
+	_match_table()
 	var b := StaticBody3D.new()
 	for q: Array in _solids:
 		var c := CollisionShape3D.new()
@@ -60,7 +63,7 @@ func build() -> void:
 		c.position = q[0]
 		b.add_child(c)
 	add_child(b)
-	blocks = [[AT.x - 1.0, AT.y, 1.3], [AT.x + 1.0, AT.y, 1.3], [GLASS.x, GLASS.y, 0.9]]
+	blocks = [[AT.x - 1.0, AT.y, 1.3], [AT.x + 1.0, AT.y, 1.3], [GLASS.x, GLASS.y, 0.9], [TABLE.x - 0.5, TABLE.y, 0.8], [TABLE.x + 0.5, TABLE.y, 0.8]]
 
 
 ## Bronze: brown below, where hands and rain come, green on top
@@ -183,6 +186,39 @@ func _glass_stand() -> void:
 	_solids.append([Vector3(GLASS.x, y + 0.7, GLASS.y), Vector3(1.1, 1.4, 1.1)])
 
 
+## A folding table with a bridge of matches on it, from one matchbox to the other over a strip of blue paper
+func _match_table() -> void:
+	var n := Node3D.new()
+	add_child(n)
+	n.position = Vector3(TABLE.x, town.floor_at(TABLE.x, TABLE.y), TABLE.y)
+	var k := Kit.new()
+	var wood := Color(0.50, 0.35, 0.21)
+	k.box(Vector3(0, 0.72, 0), Vector3(1.7, 0.035, 0.72), wood.lightened(0.08), Kit.WOOD, 0.008)
+	for e: float in [-0.72, 0.72]:
+		for z: float in [-0.28, 0.28]:
+			k.tube([Vector3(e, 0, z), Vector3(e * 0.9, 0.73, -z * 0.8)], 0.018, wood, Kit.WOOD, 8)
+	k.box(Vector3(0, 0.756, 0), Vector3(0.86, 0.004, 0.40), Color(0.32, 0.58, 0.78), Kit.PAINT, 0.001)
+	for e: float in [-0.53, 0.53]:
+		k.box(Vector3(e, 0.755, 0), Vector3(0.20, 0.16, 0.34), Color(0.20, 0.38, 0.60), Kit.PAINT, 0.004)
+		k.box(Vector3(e, 0.915, 0), Vector3(0.17, 0.003, 0.30), Color(0.88, 0.80, 0.55), Kit.PAINT, 0.001)
+	k.box(Vector3(0, 0.912, 0), Vector3(0.90, 0.010, 0.13), wood.darkened(0.2), Kit.WOOD, 0.002)
+	var pale := Color(0.86, 0.74, 0.50)
+	var red := Color(0.55, 0.13, 0.10)
+	for z: float in [-0.07, 0.07]:
+		for i in 6:
+			var x := -0.43 + i * 0.1433
+			var a := Vector3(x, 0.92, z)
+			var b := Vector3(x + 0.1433, 0.92, z)
+			var up := Vector3(x + 0.0717, 1.045, z)
+			k.tube([a, up], 0.0045, pale, Kit.WOOD, 6)
+			k.tube([up, b], 0.0045, pale, Kit.WOOD, 6)
+			k.ball(up, Vector3.ONE * 0.010, red, Kit.PAINT, 8)
+			if i < 5:
+				k.tube([up, up + Vector3(0.1433, 0, 0)], 0.0045, pale, Kit.WOOD, 6)
+	k.put(n)
+	_solids.append([n.position + Vector3(0, 0.42, 0), Vector3(1.7, 0.84, 0.72)])
+
+
 # ------------------------------------------------------------------ the games
 func talk(who: String) -> void:
 	var h: CanvasLayer = town.hud
@@ -192,6 +228,10 @@ func talk(who: String) -> void:
 		h.ask(["Pani Wiola's crane", "Dźwig pani Wioli"], ["The whole monument's been apart for cleaning, and now it has to go back up! In 1973 they had thirty pieces, three tonnes of bronze. Will you take the levers?", "Pomnik był rozebrany do czyszczenia, a teraz trzeba go złożyć! W 1973 roku było trzydzieści części, trzy tony brązu. Siadasz za sterami?"], [
 			[mark.call(1) + "Six big pieces", mark.call(1) + "Sześć dużych części", h.how.bind("crane", play.bind("crane", 1))], [mark.call(2) + "Nine, and the hook swings", mark.call(2) + "Dziewięć, a hak się kołysze", h.how.bind("crane", play.bind("crane", 2))],
 			[mark.call(3) + "Twelve, and a windy day", mark.call(3) + "Dwanaście, a do tego wieje", h.how.bind("crane", play.bind("crane", 3))]])
+	elif who == "leszek":
+		h.ask(["Pan Leszek's matchstick bridges", "Mosty z zapałek pana Leszka"], ["I used to watch over real bridges. Now I build them out of matches, and nobody gets wet. Will yours hold?", "Kiedyś pilnowałem prawdziwych mostów. Teraz buduję z zapałek i nikt nie moczy nóg. Czy twój wytrzyma?"], [
+			[mark.call(1) + "A bridge for the Maluch", mark.call(1) + "Most dla Malucha", h.how.bind("bridge", play.bind("bridge", 1))], [mark.call(2) + "A bridge for the bus", mark.call(2) + "Most dla autobusu", h.how.bind("bridge", play.bind("bridge", 2))],
+			[mark.call(3) + "A bridge for the steam engine", mark.call(3) + "Most dla parowozu", h.how.bind("bridge", play.bind("bridge", 3))]])
 	else:
 		h.ask(["Pani Weronika's coloured glass", "Kolorowe szkła pani Weroniki"], ["I mend old windows. This one's come to pieces, and every bit has only one place where it fits. Look at the drawing, and the colours will show you the way!", "Naprawiam stare witraże. Ten się rozsypał, a każde szkiełko pasuje tylko w jedno miejsce. Patrz na rysunek, a kolory cię poprowadzą!"], [
 			[mark.call(1) + "The sun over the Oder", mark.call(1) + "Słońce nad Odrą", h.how.bind("glass", play.bind("glass", 1))], [mark.call(2) + "The rose window", mark.call(2) + "Rozeta", h.how.bind("glass", play.bind("glass", 2))],
