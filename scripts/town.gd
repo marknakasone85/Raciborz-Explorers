@@ -30,6 +30,8 @@ const Decor := preload("res://scripts/decor.gd")
 const Makers := preload("res://scripts/makers.gd")
 const Playground := preload("res://scripts/playground.gd")
 const Theatre := preload("res://scripts/theatre.gd")
+const Sights := preload("res://scripts/sights.gd")
+const Finds := preload("res://scripts/finds.gd")
 const Maluch := preload("res://scripts/maluch.gd")
 const House := preload("res://scripts/house.gd")
 const Stars := preload("res://scripts/stars.gd")
@@ -88,6 +90,8 @@ var wanderers: Node3D              # people without a home, and what becomes of 
 var wardrobe: Node3D               # your clothes, and how cold you are (wardrobe.gd)
 var decor: Node3D                  # things for the flat (decor.gd)
 var playground: Node3D             # Park Roth: swings, hopscotch, tag (playground.gd)
+var sights: Node3D                 # the Matka Polka monument, the stained glass (sights.gd)
+var finds: Node3D                  # small surprises among the blocks of flats (finds.gd)
 var theatre: Node3D                # the puppets in the old open-air theatre (theatre.gd)
 var makers: Node3D                 # jars, pierogi, ping-pong, the van, the yard market (makers.gd)
 var houses: Array = []               # simple houses to go into (house.gd)
@@ -136,6 +140,7 @@ func _ready() -> void:
 	if map == "centre":
 		Lido.prepare(self)
 		Playground.prepare(self)
+		Sights.prepare(self)
 		Sowa.prepare(self)
 		Museum.prepare(self)
 		Geo.prepare(self)
@@ -320,6 +325,16 @@ func _ready() -> void:
 		theatre.town = self
 		add_child(theatre)
 		theatre.build()
+		sights = Sights.new()
+		sights.name = "Sights"
+		sights.town = self
+		add_child(sights)
+		sights.build()
+		finds = Finds.new()
+		finds.name = "Finds"
+		finds.town = self
+		add_child(finds)
+		finds.build()
 		_tick("playground.build()")
 	critters = Critters.new()
 	critters.name = "Critters"

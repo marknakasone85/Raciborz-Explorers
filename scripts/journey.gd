@@ -19,6 +19,7 @@ const BYE := {
 	"alicja": ["Send me a postcard. One with ą and ę in it!", "Przyślij mi kartkę. Taką z ą i ę!"], "lila": ["The hedgehogs are asleep. I'll tell them in spring that you say hello.", "Jeże jeszcze śpią. Na wiosnę przekażę im pozdrowienia."],
 	"gustaw": ["Liczyrzepa sends you his regards. He's still counting!", "Liczyrzepa pozdrawia. Dalej liczy!"], "zenek": ["The big one's still in the canal. I'll leave it for you!", "Ten największy dalej pływa w kanale. Zostawię go dla ciebie!"],
 	"antoni": ["I'll water your plot. And I'll tell you when the radishes are up.", "Podleję twoją działkę. I dam znać, kiedy wzejdą rzodkiewki."], "stach": ["A drop of honey from every bee. That's what they said.", "Po kropelce miodu od każdej pszczoły. Tak kazały przekazać."],
+	"wiola": ["Shall I lift the whole train for you? Say the word, and you'll stay!", "Podnieść ci ten pociąg dźwigiem? Jedno słowo i zostajesz!"], "weronika": ["A piece of blue glass. Hold it up to the sun when it rains.", "Kawałek niebieskiego szkła. Spójrz przez niego, kiedy pada."],
 	"fryderyk": ["When you hear a piano somewhere, that's me, saying hello.", "Gdy usłyszysz gdzieś pianino, to ja się kłaniam."], "romek": ["If you need a hand moving, just ring!", "Gdyby trzeba było coś przewieźć, dzwoń!"]}
 var step_ := 0
 var shown := 0.0                             # how long this one's been up

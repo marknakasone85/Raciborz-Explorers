@@ -142,14 +142,6 @@ func _emma(on: Node3D, p: Vector3) -> Node3D:
 	return q[0]
 
 
-func offer(_p: Vector3) -> Array:
-	return []
-
-
-func use(_what: String) -> void:
-	pass
-
-
 func talk(_who: String) -> void:
 	var life: Node = town.life
 	if not life.told.has("turnips"):                                     # (the story comes first)

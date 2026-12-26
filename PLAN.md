@@ -290,12 +290,16 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 
 - **The story round it all** *(asked)*: one minute past midnight on New Year's Day you come with a suitcase and a key; Grandma's letter gives you the flat and a year. After next New Year's Eve three pages sum it up (what you did, whom you met, what you know now), and you can take the morning train: everybody you've made friends with waves from the platform. You go home happy, and the key stays in your pocket.
 
+- **The Matka Polka monument** *(asked)*: `sights.gd`, on its real square by the Zamkowy bridge, shaped after a photograph; Pani Wiola's crane puts it together piece by piece.
+- **Stained glass** *(asked: art)*: Pani Weronika before the castle's chapel, three windows to piece together.
+- **Ten small surprises among the blocks of flats** *(asked)*: `finds.gd`: a carpet beater to hang from, a goal with a cardboard bear in it, a telephone that rings, a wall to paint, a box of books, a cat, chalk, a gnome who moves every night, a bird table, a puddle.
+
+- **The owner's list of sights** *(asked, 26 December 2026)*, checked one by one: added St Paschal's, the Pentecostal church, the Pieczka square and the castle park (where they are: OpenStreetMap). The Enchanted Garden of 2012 is a green labyrinth, about 270 m north of our maze and just off the map: the maze stands for it. Everything else on the list was in already.
+
 **Next, each with its own game** *(suggested, in this order)*:
 
 | Place | What you'd do there | What's true |
 |---|---|---|
-| **The Matka Polka monument** | It's made of thirty pieces: put them together with a crane, the heavy ones first | unveiled in 1973, 6.7 m high, thirty pieces |
-| **The castle chapel's coloured windows** | A broken window: fit the pieces by colour and shape, then the sun shines through and paints the floor | around 1290; new stained glass at the last renovation; "the Silesian Sainte-Chapelle" |
 | **The Łężczok reserve** (off the map: a small place of its own, by bus) | Sit quietly in the hide and find birds with binoculars; measure the oak with your arms | the Sobieski Oak: over 400 years old, the thickest tree in Racibórz |
 | **The little railway to Rudy** (its own small place too) | Drive the train: whistle at crossings, stop where the passengers stand | narrow-gauge, 785 mm, opened piece by piece up to 1903; part of it still runs for visitors |
 | **The prison tower** | A guard's round: remember which windows were lit | the tower's from 1574. The working prison in ul. Eichendorffa stays something you only see from outside |
@@ -303,4 +307,4 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 | **The bridges** | Build a bridge out of matchsticks that carries the Maluch | |
 | **Tworków's castle** (off the map) | A hide-and-seek for the White Lady, who only wants to play | a ruin since the fire of 1931, with a rebuilt clock tower |
 
-**Small surprises in the quiet blocks of flats** *(asked: "some of the areas are kind of dead", "the science centre's kind of buried in this area of residential blocks", and that's how the real town is)*: no big buildings, but something every few minutes on foot: a mural to finish painting, a cat on a windowsill to wave to, a football goal between two trees, somebody beating a carpet, a swap shelf for books, chalk drawings after a dry day, a lost glove on a fence.
+More small surprises whenever somebody in the town has an idea: a line in SPOTS or GNOME of `finds.gd`, a `_make_x`, a line in DO and ALL.

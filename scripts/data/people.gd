@@ -108,6 +108,11 @@ const LIST := {
 		"hi": ["Hi!", "Cześć!"], "gift": ["Hi!", "Cześć!"]},
 	"gustaw": {"name": "Pan Gustaw", "pl": ["pana Gustawa", "panu Gustawowi", "panem Gustawem"], "age": "old", "at": Vector2(-29.3, -354.6), "look": 95.0, "kind": "today", "n": 61, "game": "puppets", "where": ["in the old theatre by the Oder, near the castle", "w starym amfiteatrze nad Odrą, koło zamku"], "does": ["puppets: how Racibórz got its name", "kukiełki: skąd się wziął Racibórz"],
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
+	# monuments and fine things (sights.gd)
+	"wiola": {"name": "Pani Wiola", "pl": ["pani Wioli", "pani Wioli", "panią Wiolą"], "at": Vector2(121.6, -235.6), "look": 200.0, "kind": "today_w", "n": 12, "game": "sights", "where": ["at the Matka Polka monument, by the Zamkowy bridge", "przy pomniku Matki Polki, koło mostu Zamkowego"], "does": ["drives a crane", "operatorka dźwigu"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
+	"weronika": {"name": "Pani Weronika", "pl": ["pani Weroniki", "pani Weronice", "panią Weroniką"], "at": Vector2(66.6, -422.6), "look": 235.0, "kind": "today_w", "n": 21, "game": "sights", "where": ["in front of the castle's chapel", "przed kaplicą zamkową"], "does": ["mends stained-glass windows", "naprawia witraże"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	# people without a home, and the sister who helps them (wanderers.gd)
 	"heniek": {"name": "Pan Heniek", "pl": ["pana Heńka", "panu Heńkowi", "panem Heńkiem"], "at": Vector2(-51.0, 634.5), "look": 60.0, "kind": "today", "n": 35, "age": "old", "game": "street", "where": ["by the old hospital", "przy starym szpitalu"], "does": ["three cups and a ball", "trzy kubki i kulka"], "hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	"zbyszek": {"name": "Pan Zbyszek", "pl": ["pana Zbyszka", "panu Zbyszkowi", "panem Zbyszkiem"], "at": Vector2(-62.0, 653.5), "look": 40.0, "kind": "today", "n": 42, "game": "street", "where": ["by the old hospital", "przy starym szpitalu"], "does": ["matchsticks", "zapałki"], "hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
@@ -123,8 +128,9 @@ const LIST := {
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["A gingerbread heart, for whoever finds the way!", "Piernikowe serce dla kogoś, kto zawsze trafi!"]},
 }
 ## In this order on the page of friends
-const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
+const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "wiola", "weronika", "finds", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
 const OTHERS := {"feasts": {"name": ["The feasts of the year", "Święta w ciągu roku"], "where": ["all over the town", "w całym mieście"], "does": ["somebody always needs a hand", "ktoś zawsze potrzebuje pomocy"]},
+	"finds": {"name": ["Small surprises", "Małe niespodzianki"], "where": ["among the blocks of flats", "między blokami"], "does": ["ten things to find", "dziesięć rzeczy do znalezienia"]},
 	"sky": {"name": ["The night sky", "Nocne niebo"], "where": ["at the observatory, after dark", "w obserwatorium, po zmroku"], "does": ["constellations with Pan Jerzy", "gwiazdozbiory z panem Jerzym"]},
 	"street": {"name": ["People who need a friend", "Ktoś, kto potrzebuje przyjaciela"], "where": ["by the old hospital, and on the Rynek", "przy starym szpitalu i na Rynku"], "does": ["beat them at their funny games, then help them", "wygraj w ich zabawne gry i pomóż im"]},
 	"dorota": {"name": ["Pani Dorota", "Pani Dorota"], "where": ["in the restaurant on the Rynek", "w restauracji przy Rynku"], "does": ["order politely, and check the bill", "grzeczne zamówienia i rachunki"]},

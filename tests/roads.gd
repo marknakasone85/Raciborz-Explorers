@@ -23,6 +23,8 @@ func _ready() -> void:
 		for k: String in ["photo", "bakery", "deli", "milkbar"]:
 			all.append(["shop " + k, town.life.shop_at(k)])
 		all.append(["my shelves", town.flat.shelves()])
+		for id: String in town.finds.ALL:
+			all.append(["find " + id, town.finds.where(id)])
 	else:
 		for q: Array in town.forest.PATCHES:
 			all.append([q[0], Vector3(q[1].x, 0, q[1].y)])

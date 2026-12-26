@@ -15,6 +15,7 @@ const LEARNT := {
 	"grzegorz": ["what bison like to eat", "co lubią jeść żubry"], "ruta": ["how to stay on a horse", "jak utrzymać się w siodle"], "tomek": ["the lifeguard's three rules", "trzy zasady ratownika"],
 	"ewa": ["what the great dam's for", "do czego służy wielka zapora"], "kasia": ["how to count birds in flight", "jak liczyć ptaki w locie"], "antoni": ["when to sow and when to harvest", "kiedy siać, a kiedy zbierać"],
 	"krysia": ["that bread's best while it's warm", "że chleb jest najlepszy, póki ciepły"], "magda": ["how to make friends with a stray", "jak zdobyć zaufanie bezpańskiego psa"], "lila": ["what a hedgehog needs", "czego potrzebuje jeż"],
+	"wiola": ["how a monument's put together", "jak się składa pomnik"], "weronika": ["what coloured windows are made of", "z czego robi się witraże"], "finds": ["what's hidden among the blocks of flats", "co się kryje między blokami"],
 	"zuzia": ["how to hop to the sky and back", "jak doskoczyć do nieba i z powrotem"], "iga": ["how light bounces off a mirror", "jak światło odbija się od lustra"], "history": ["what happened here long ago", "co się tu działo dawno temu"], "street": ["that everybody needs a friend", "że każdy potrzebuje przyjaciela"]}
 
 

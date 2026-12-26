@@ -597,8 +597,8 @@ func _grow(n: int) -> void:
 	var cups := 0                                                         # a golden cup on top of the shelves for every friend whose hardest game you've beaten
 	for who: String in town.life.People.FRIENDS:
 		if int(town.life.stars.get(who, 0)) >= 3:
-			var side := s if cups % 2 == 0 else -s                          # (left, right, left: twenty-two on each side)
-			var p := at(side * (half - 0.22), 2.053, 3.05 + 0.295 * float(cups / 2) + (0.25 if side < 0.0 else 0.0))
+			var side := s if cups % 2 == 0 else -s                          # (left, right, left: twenty-three on each side)
+			var p := at(side * (half - 0.22), 2.053, 3.05 + 0.280 * float(cups / 2) + (0.25 if side < 0.0 else 0.0))
 			var gold := Color(0.95, 0.74, 0.24)
 			k.turn(p, [[0.055, 0.0], [0.060, 0.012], [0.060, 0.030], [0.030, 0.036], [0.016, 0.060], [0.016, 0.085], [0.045, 0.105], [0.068, 0.140], [0.076, 0.190], [0.071, 0.190], [0.060, 0.140], [0.0001, 0.115]], gold, Kit.METAL, 26)
 			for e: float in [-1.0, 1.0]:

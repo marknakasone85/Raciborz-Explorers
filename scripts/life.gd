@@ -584,7 +584,7 @@ func _offers() -> Array:
 		if n:
 			add.call(n.offer(w.global_position))
 	add.call(_to_say(near_person()))
-	for n: Node in [town.garden, town.stars, town.playground, town.theatre] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
+	for n: Node in [town.garden, town.stars, town.playground, town.finds] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
 		if n:
 			add.call(n.offer(w.global_position))
 	if town.rooms:
@@ -652,7 +652,7 @@ func use(second := false) -> void:
 		"critters": town.critters.use(arg)
 		"lido": town.lido.use(arg)
 		"play": town.playground.use(arg)
-		"puppets": town.theatre.use(arg)
+		"finds": town.finds.use(arg)
 		"sowa": town.sowa.use(arg)
 		"museum": town.museum.use(arg)
 		"gear": town.gear.use(arg)
@@ -846,6 +846,7 @@ func _talk(who: String, usual := false) -> void:
 		"lido": town.lido.talk(who)
 		"play": town.playground.talk(who)
 		"puppets": town.theatre.talk(who)
+		"sights": town.sights.talk(who)
 		"sowa": town.sowa.talk(who)
 		"dam": town.dam.talk(who)
 		"museum": town.museum.talk(who)
@@ -1218,6 +1219,10 @@ func ideas() -> Array:
 		out.append([["Go to the restaurant on the Rynek", "Zajrzyj do restauracji przy Rynku"], ["Order politely, and check the bill with Pani Dorota.", "Zamów grzecznie i sprawdź rachunek u pani Doroty."], town.rooms._counter("restaurant"), ""])
 	if day % 3 == 2 and town.stars.have() < 12 and town.stars.nearest_new(here) != null:
 		out.append([["Look for a sign with a golden star", "Poszukaj tablicy ze złotą gwiazdą"], ["Every one has a story and a stamp for your book (J).", "Przy każdej jest historia i znaczek do klasera (J)."], town.stars.nearest_new(here), ""])
+	if town.finds and day % 3 == 0 and loaves > 1 and town.finds.have().size() < 10:
+		var fi: String = town.finds.nearest(here)
+		if fi != "":
+			out.append([["Go exploring among the blocks of flats", "Wybierz się między bloki"], ["There's a small surprise hidden there. You've found %d of 10." % town.finds.have().size(), "Jest tam ukryta mała niespodzianka. Znalezione: %d z 10." % town.finds.have().size()], town.finds.where(fi), ""])
 	if not today.has("forest") and ["ania", "hela", "stefan"].any(func(k: String) -> bool: return int(stars.get(k, 0)) < 3) and loaves > 0:
 		out.append([["Take the bus to the forest", "Pojedź autobusem do lasu"], (["Goats to feed, mushrooms, and a maze. A ticket is 2 zł.", "Kozy do nakarmienia, grzyby i labirynt. Bilet kosztuje 2 zł."] if is_open("mushrooms") else ["Goats to feed, and a maze. A ticket is 2 zł.", "Kozy do nakarmienia i labirynt. Bilet kosztuje 2 zł."]), town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""])
 	if din.is_empty() and loaves > 1 and int(stars.get("party", 0)) < 3 and day % 2 == 1:

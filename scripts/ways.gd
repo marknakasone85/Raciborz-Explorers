@@ -33,6 +33,7 @@ func _ready() -> void:
 		for h: Node3D in _halls():
 			shut.append_array(h.blocks)
 		shut.append_array(town.fishing.blocks)
+		shut.append_array((town.sights.blocks if town.sights else []) + (town.finds.blocks if town.finds else []))
 		shut.append_array(town.feasts.blocks if town.feasts else [])
 		var sh: Array = town._shell_place()                      # the concert shell in Park Roth
 		for i in 9:
@@ -131,6 +132,8 @@ func _make(pics: Array[Image], cars: Array, shut: Array) -> void:
 				for u in int(ceilf(town.cell / _side)) + 1:
 					grid.set_point_solid(cell(minf(o.x + u * _side, o.x + town.cell - 0.1), minf(o.y + v * _side, o.y + town.cell - 0.1)))
 	for d: Dictionary in town.head["decks"]:
+		if d.get("rail", false):
+			continue
 		var pts: Array = d["pts"]
 		for i in pts.size() - 1:
 			var a := Vector2(pts[i][0], pts[i][2])
@@ -154,6 +157,23 @@ func _make(pics: Array[Image], cars: Array, shut: Array) -> void:
 	if town.arboretum:                                       # (the toboggan run has sides)
 		for q: Vector2 in town.arboretum.RUN:
 			shut.append([q.x, q.y])
+	for d: Dictionary in town.head["decks"]:                               # a railway bridge over a street that isn't dug out as deep as it really is: too low to walk under, too high to step onto. Round it
+		if not d.get("rail", false):
+			continue
+		var pts: Array = d["pts"]
+		for i in pts.size() - 1:
+			var a := Vector3(pts[i][0], pts[i][1], pts[i][2])
+			var bb := Vector3(pts[i + 1][0], pts[i + 1][1], pts[i + 1][2])
+			var long := Vector2(bb.x - a.x, bb.z - a.z).length()
+			var side := Vector2(bb.z - a.z, a.x - bb.x).normalized()
+			for j in ceili(long) + 1:
+				var o := a.lerp(bb, float(j) / ceili(long))
+				for k: float in [-2.9, -1.9, -1.0, 0.0, 1.0, 1.9, 2.9]:
+					var u := o.x + side.x * k
+					var v := o.z + side.y * k
+					var over: float = o.y - town.height(u, v)
+					if over > 0.45 and over < 3.0:
+						grid.set_point_solid(cell(u, v))
 	for q: Array in shut + SNAGS[town.map]:
 		grid.set_point_solid(cell(q[0], q[1]))
 	for q: Vector2 in OPEN if town.map == "centre" else []:
