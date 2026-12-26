@@ -691,7 +691,7 @@ func grandma() -> void:
 	var on := Node3D.new()
 	F.add_child(on)
 	_own.append(on)
-	var who: Array = life.People.LIST.keys().filter(func(k: String) -> bool: return not life.People.LIST[k].has("summer") and life.People.LIST[k].has("kind") and k in life.People.FRIENDS)
+	var who: Array = life.People.LIST.keys().filter(func(k: String) -> bool: return not life.People.LIST[k].has("summer") and life.People.LIST[k].has("kind") and not life.People.LIST[k].has("kid") and k in life.People.FRIENDS)          # (children are in bed by then)
 	who.sort_custom(func(a: String, b: String) -> bool: return int(life.stars.get(a, 0)) > int(life.stars.get(b, 0)))          # (your best friends)
 	_seat(F, "today_w", 97, "old", [0.0, 0.86, PI, true])
 	for i in mini(SEATS.size(), who.size()):

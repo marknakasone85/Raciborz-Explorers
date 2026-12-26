@@ -279,3 +279,26 @@ The science centre: [the list of SOWA centres](https://wartowiedziec.pl/edukacja
 ## 0.9.1: five reviews (25 December 2026, asked)
 The owner played it, and found the bicycle that couldn't be got on beside somebody. Then five reviewers read everything: the logic, all the small games, every text in both languages, a newcomer's first hour, and safety. What came of it: E beside F, Grandma's dinner as the ending her letter promises, the page of what's missing,
 "What now?" that knows the far friends, a save that can't be cut short, a visit that can't harm your garden, about 80 better lines, fairer small games. Still open: no child has played it yet; a Polish reader should go through `tests/lines.gd`; Windows and Linux haven't been tried on a real computer; Wi-Fi only between copies on one Mac.
+
+## After 0.9.1: the town's own touches *(asked, 26 December 2026)*
+
+People who know the town are trying the game: what they miss goes in here. "Any kind of museum, monument... this is mainly for kids to explore, so any creative games attached to that would be really nice." Every place gets something to *do*, never only a sign to read.
+
+**Built:**
+- **The playground in Park Roth** (`playground.gd`): the swing you push off on in time, the slide, the roundabout, a sandpit with something new in it every day; Zuzia's hopscotch and Antek's tag, three stars each. The real park has one; how ours looks is made up. *Which real playground ours should be like is still open: AT moves all of it.*
+- **The legend of the Turnip Counter** (`theatre.gd`): Pan Gustaw's puppets in the old open-air theatre: how Emma got away to Racibor. Count quicker than Liczyrzepa: rows times columns.
+
+**Next, each with its own game** *(suggested, in this order)*:
+
+| Place | What you'd do there | What's true |
+|---|---|---|
+| **The Matka Polka monument** | It's made of thirty pieces: put them together with a crane, the heavy ones first | unveiled in 1973, 6.7 m high, thirty pieces |
+| **The castle chapel's coloured windows** | A broken window: fit the pieces by colour and shape, then the sun shines through and paints the floor | around 1290; new stained glass at the last renovation; "the Silesian Sainte-Chapelle" |
+| **The Łężczok reserve** (off the map: a small place of its own, by bus) | Sit quietly in the hide and find birds with binoculars; measure the oak with your arms | the Sobieski Oak: over 400 years old, the thickest tree in Racibórz |
+| **The little railway to Rudy** (its own small place too) | Drive the train: whistle at crossings, stop where the passengers stand | narrow-gauge, 785 mm, opened piece by piece up to 1903; part of it still runs for visitors |
+| **The prison tower** | A guard's round: remember which windows were lit | the tower's from 1574. The working prison in ul. Eichendorffa stays something you only see from outside |
+| **The town walls** | Find the pieces that are left, and draw the line between them on the map | a piece stands by the tower |
+| **The bridges** | Build a bridge out of matchsticks that carries the Maluch | |
+| **Tworków's castle** (off the map) | A hide-and-seek for the White Lady, who only wants to play | a ruin since the fire of 1931, with a rebuilt clock tower |
+
+**Small surprises in the quiet blocks of flats** *(asked: "some of the areas are kind of dead", "the science centre's kind of buried in this area of residential blocks", and that's how the real town is)*: no big buildings, but something every few minutes on foot: a mural to finish painting, a cat on a windowsill to wave to, a football goal between two trees, somebody beating a carpet, a swap shelf for books, chalk drawings after a dry day, a lost glove on a fence.

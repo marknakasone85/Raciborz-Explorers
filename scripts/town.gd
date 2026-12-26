@@ -28,6 +28,8 @@ const Wanderers := preload("res://scripts/wanderers.gd")
 const Wardrobe := preload("res://scripts/wardrobe.gd")
 const Decor := preload("res://scripts/decor.gd")
 const Makers := preload("res://scripts/makers.gd")
+const Playground := preload("res://scripts/playground.gd")
+const Theatre := preload("res://scripts/theatre.gd")
 const Maluch := preload("res://scripts/maluch.gd")
 const House := preload("res://scripts/house.gd")
 const Stars := preload("res://scripts/stars.gd")
@@ -85,6 +87,8 @@ var fishing: Node3D                # jetties, the village shop, the fish stall (
 var wanderers: Node3D              # people without a home, and what becomes of them (wanderers.gd)
 var wardrobe: Node3D               # your clothes, and how cold you are (wardrobe.gd)
 var decor: Node3D                  # things for the flat (decor.gd)
+var playground: Node3D             # Park Roth: swings, hopscotch, tag (playground.gd)
+var theatre: Node3D                # the puppets in the old open-air theatre (theatre.gd)
 var makers: Node3D                 # jars, pierogi, ping-pong, the van, the yard market (makers.gd)
 var houses: Array = []               # simple houses to go into (house.gd)
 var stars: Node3D                  # the history signs and the stamp book (stars.gd)
@@ -131,6 +135,7 @@ func _ready() -> void:
 	_tick("_read()")
 	if map == "centre":
 		Lido.prepare(self)
+		Playground.prepare(self)
 		Sowa.prepare(self)
 		Museum.prepare(self)
 		Geo.prepare(self)
@@ -304,6 +309,18 @@ func _ready() -> void:
 	add_child(makers)
 	makers.build()
 	_tick("makers.build()")
+	if map == "centre":
+		playground = Playground.new()
+		playground.name = "Playground"
+		playground.town = self
+		add_child(playground)
+		playground.build()
+		theatre = Theatre.new()
+		theatre.name = "Theatre"
+		theatre.town = self
+		add_child(theatre)
+		theatre.build()
+		_tick("playground.build()")
 	critters = Critters.new()
 	critters.name = "Critters"
 	critters.town = self
@@ -576,7 +593,7 @@ func floor_at(x: float, z: float) -> float:
 			return q
 	if sowa != null:
 		y = maxf(y, sowa.floor_in(x, z))
-	for h: Node3D in [museum, geo, fishing] + houses:
+	for h: Node3D in [museum, geo, fishing, playground] + houses:
 		if h != null:
 			y = maxf(y, h.floor_in(x, z))
 	if rooms != null and x > 25.0 and x < 60.0 and z < -445.0 and z > -482.0:          # (the brewery's hall)

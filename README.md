@@ -17,11 +17,13 @@ It takes you through a whole year, winter to winter, to a great parade at the en
 | ![Winter on the Rynek](previews/winter.jpg) | ![Your flat](previews/flat.jpg) |
 | ![The little red car](previews/maluch.jpg) | ![Your own allotment](previews/allotment.jpg) |
 | ![Stamps of famous Poles](previews/stamps.jpg) | ![Racibórz from a balloon](previews/balloon.jpg) |
+| ![The playground in Park Roth](previews/playground.jpg) | ![Puppets in the old theatre](previews/puppets.jpg) |
 | ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
 
 ## What there is to do
-- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, fishing (through the ice, too), riding, swimming, slides and surfing.
+- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, fishing (through the ice, too), riding, swimming, slides and surfing.
 - **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools.
+- **An old legend:** puppets by the Oder show how Emma got away from the Turnip Counter, and how Racibórz got its name.
 - **A stamp book:** 38 stamps of Racibórz and of famous Poles, and a big surprise when it's full.
 - **Things of your own:** clothes and folk costumes, furniture, a bicycle, a little red car, an allotment to sow in spring and harvest in summer.
 - **Play together** on the same Wi-Fi: up to four in one town.

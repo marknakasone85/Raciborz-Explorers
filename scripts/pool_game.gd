@@ -23,7 +23,7 @@ var _say_t := 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	lido = town.lido
+	lido = home()
 	cam.fov = 70.0
 	cam.near = 0.05
 	cam.far = 2500.0
@@ -32,6 +32,11 @@ func _ready() -> void:
 	town.walker.frozen = true
 	town.walker.velocity = Vector3.ZERO
 	begin()
+
+
+## Whose place it is: its things go in there, and "once more" is asked of it (playground.gd has games like these too)
+func home() -> Node3D:
+	return town.lido
 
 
 func begin() -> void:

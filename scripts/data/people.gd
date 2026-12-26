@@ -101,6 +101,13 @@ const LIST := {
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	"bronia": {"name": "Pani Bronia", "pl": ["pani Broni", "pani Broni", "panią Bronią"], "at": Vector2(-88.0, 61.0), "look": 180.0, "kind": "today_w", "n": 71, "age": "old", "game": "garden", "where": ["at the yard market off ul. Długa", "na targu w podwórku przy ulicy Długiej"], "does": ["buys what you grow", "kupuje to, co wyhodujesz"],
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
+	# the playground in Park Roth, and the puppets (playground.gd, theatre.gd). "kid": as tall as a child
+	"zuzia": {"name": "Zuzia", "pl": ["Zuzi", "Zuzi", "Zuzią"], "kid": true, "at": Vector2(-158.4, 738.0), "look": 280.0, "kind": "today_w", "n": 3, "game": "play", "where": ["at the playground in Park Roth", "na placu zabaw w Parku Roth"], "does": ["hopscotch", "gra w klasy"],
+		"hi": ["Hi!", "Cześć!"], "gift": ["Hi!", "Cześć!"]},
+	"antek": {"name": "Antek", "pl": ["Antka", "Antkowi", "Antkiem"], "kid": true, "at": Vector2(-159.4, 728.6), "look": 200.0, "kind": "today", "n": 1, "game": "play", "where": ["at the playground in Park Roth", "na placu zabaw w Parku Roth"], "does": ["plays tag", "gra w berka"],
+		"hi": ["Hi!", "Cześć!"], "gift": ["Hi!", "Cześć!"]},
+	"gustaw": {"name": "Pan Gustaw", "pl": ["pana Gustawa", "panu Gustawowi", "panem Gustawem"], "age": "old", "at": Vector2(-29.3, -354.6), "look": 95.0, "kind": "today", "n": 61, "game": "puppets", "where": ["in the old theatre by the Oder, near the castle", "w starym amfiteatrze nad Odrą, koło zamku"], "does": ["puppets: how Racibórz got its name", "kukiełki: skąd się wziął Racibórz"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	# people without a home, and the sister who helps them (wanderers.gd)
 	"heniek": {"name": "Pan Heniek", "pl": ["pana Heńka", "panu Heńkowi", "panem Heńkiem"], "at": Vector2(-51.0, 634.5), "look": 60.0, "kind": "today", "n": 35, "age": "old", "game": "street", "where": ["by the old hospital", "przy starym szpitalu"], "does": ["three cups and a ball", "trzy kubki i kulka"], "hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	"zbyszek": {"name": "Pan Zbyszek", "pl": ["pana Zbyszka", "panu Zbyszkowi", "panem Zbyszkiem"], "at": Vector2(-62.0, 653.5), "look": 40.0, "kind": "today", "n": 42, "game": "street", "where": ["by the old hospital", "przy starym szpitalu"], "does": ["matchsticks", "zapałki"], "hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
@@ -116,7 +123,7 @@ const LIST := {
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["A gingerbread heart, for whoever finds the way!", "Piernikowe serce dla kogoś, kto zawsze trafi!"]},
 }
 ## In this order on the page of friends
-const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
+const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
 const OTHERS := {"feasts": {"name": ["The feasts of the year", "Święta w ciągu roku"], "where": ["all over the town", "w całym mieście"], "does": ["somebody always needs a hand", "ktoś zawsze potrzebuje pomocy"]},
 	"sky": {"name": ["The night sky", "Nocne niebo"], "where": ["at the observatory, after dark", "w obserwatorium, po zmroku"], "does": ["constellations with Pan Jerzy", "gwiazdozbiory z panem Jerzym"]},
 	"street": {"name": ["People who need a friend", "Ktoś, kto potrzebuje przyjaciela"], "where": ["by the old hospital, and on the Rynek", "przy starym szpitalu i na Rynku"], "does": ["beat them at their funny games, then help them", "wygraj w ich zabawne gry i pomóż im"]},

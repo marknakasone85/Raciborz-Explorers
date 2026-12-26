@@ -208,7 +208,7 @@ func _draw_bar() -> void:
 
 func _draw_aim() -> void:
 	var g: Array = town.life.guide
-	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else (town.lido.status() if town.lido.task > 0 else town.critters.status())          # what's being done: "fed: 3 of 5", the maze's clock
+	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else (town.lido.status() if town.lido.task > 0 else (town.playground.status() if town.playground.task > 0 else town.critters.status()))          # what's being done: "fed: 3 of 5", the maze's clock
 	if doing_ == "" and town.feasts:
 		doing_ = town.feasts.status()
 	if doing_ == "" and town.party:                          # (last: it's there all day, and it hid St Nicholas's riddles)

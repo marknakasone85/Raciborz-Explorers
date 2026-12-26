@@ -163,7 +163,7 @@ func _make(pics: Array[Image], cars: Array, shut: Array) -> void:
 
 ## Something solid that no picture shows (tests/roads.gd found them: its "stuck at", and the square ahead of it)
 ## Places full of small things (the column, seats, huts at Christmas, the piece of town wall, the cemetery): there every square is felt for with the hand, once everything stands: whatever's solid within 1.2 m of its middle shuts it
-const FEEL := {"centre": [Rect2(-30, -36, 66, 96), Rect2(4, 300, 48, 32), Rect2(234, -720, 34, 34), Rect2(-76, 610, 42, 56), Rect2(43, 14, 26, 24), Rect2(-110, 60, 32, 32), Rect2(-122, 762, 23, 20), Rect2(-704, -478, 21, 20), Rect2(58, -636, 20, 20)], "east": []}
+const FEEL := {"centre": [Rect2(-30, -36, 66, 96), Rect2(4, 300, 48, 32), Rect2(234, -720, 34, 34), Rect2(-76, 610, 42, 56), Rect2(43, 14, 26, 24), Rect2(-110, 60, 32, 32), Rect2(-122, 762, 23, 20), Rect2(-171, 720, 22, 22), Rect2(-37, -362, 14, 12), Rect2(-704, -478, 21, 20), Rect2(58, -636, 20, 20)], "east": []}
 var _felt: Array = []
 func _feel_first() -> void:
 	await get_tree().physics_frame

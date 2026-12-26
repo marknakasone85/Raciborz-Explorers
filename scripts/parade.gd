@@ -148,6 +148,8 @@ func _parade() -> void:
 			them.append(k)
 	for k: String in them.slice(0, 18):
 		var f := _put(P[k]["kind"], P[k]["n"], str(P[k].get("age", "")))
+		if P[k].has("kid"):
+			town.Playground.small(f)
 		if absi(hash(k)) % 4 == 0:
 			_on(f, f._head, _crown)
 		add.call(f, 1.9 if side < 0 else 0.0, side, [P[k]["name"], P[k]["name"]])

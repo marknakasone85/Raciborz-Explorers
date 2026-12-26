@@ -48,6 +48,8 @@ func _apply() -> void:
 	town.set_season(d[2])
 	if town.makers:
 		town.makers.season(d[2])
+	if town.playground:
+		town.playground.season(d[2])
 	var winter: bool = d[2] == "winter"
 	var mesh := QuadMesh.new()
 	var m := StandardMaterial3D.new()

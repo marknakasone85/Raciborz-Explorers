@@ -401,6 +401,8 @@ func _stand(who: String) -> void:
 	var f := Folk.new()
 	f.setup(q["kind"], q["n"], str(q.get("age", "")))
 	f.hold("")
+	if q.has("kid"):
+		town.Playground.small(f)
 	if q.has("summer"):
 		preload("res://scripts/summer.gd").wear(f, q["summer"], q.get("shorts", Color(0.12, 0.18, 0.36)), q["kind"] == "today_w", q.get("top", "shirt"))
 		if who == "tomek":                                            # what lifeguards have on their backs
@@ -554,7 +556,7 @@ func _offers() -> Array:
 		if n:
 			add.call(n.offer(w.global_position))
 	add.call(_to_say(near_person()))
-	for n: Node in [town.garden, town.stars] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
+	for n: Node in [town.garden, town.stars, town.playground, town.theatre] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
 		if n:
 			add.call(n.offer(w.global_position))
 	if town.rooms:
@@ -621,6 +623,8 @@ func use(second := false) -> void:
 		"forest": town.forest.use(arg)
 		"critters": town.critters.use(arg)
 		"lido": town.lido.use(arg)
+		"play": town.playground.use(arg)
+		"puppets": town.theatre.use(arg)
 		"sowa": town.sowa.use(arg)
 		"museum": town.museum.use(arg)
 		"gear": town.gear.use(arg)
@@ -807,6 +811,8 @@ func _talk(who: String, usual := false) -> void:
 		"forest": town.forest.talk(who)
 		"critters": town.critters.talk(who)
 		"lido": town.lido.talk(who)
+		"play": town.playground.talk(who)
+		"puppets": town.theatre.talk(who)
 		"sowa": town.sowa.talk(who)
 		"dam": town.dam.talk(who)
 		"museum": town.museum.talk(who)
