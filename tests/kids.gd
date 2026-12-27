@@ -35,7 +35,7 @@ func _go() -> void:
 		f.position = Vector3(-3.0 + (j % 12) * 0.5, 0.15 if j < 12 else -1.55, 0)
 		f.rotation.y = PI + (0.3 if j % 2 == 0 else -0.35)
 	var cam := Camera3D.new()
-	cam.fov = 26
+	cam.fov = 29
 	cam.position = Vector3(0, 0.1, 7.9)
 	w.add_child(cam)
 	cam.look_at(Vector3(0, -0.10, 0))

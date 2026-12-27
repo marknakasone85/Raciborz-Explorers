@@ -23,6 +23,21 @@ func _go() -> void:
 	sun.light_energy = 1.7
 	w.add_child(sun)
 	var i := 0
+	var near := ""                                          # -- --kinds=nun,nun,kacper,melchior,baltazar: these kinds of folk.gd instead, nearer; kings with their crowns
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--kinds="):
+			near = a.trim_prefix("--kinds=")
+	for k: String in near.split(",", false):
+		var f: Node3D = load("res://scripts/folk.gd").new()
+		f.setup(k, i)
+		w.add_child(f)
+		f.position = Vector3(-1.75 + i * 0.86, -0.9, 0)
+		f.rotation.y = PI + [0.35, 2.6, -0.2, 0.3, -0.3][i % 5]
+		if k in ["kacper", "melchior", "baltazar"]:
+			var c: RefCounted = load("res://scripts/kit.gd").new()
+			load("res://scripts/parade.gd")._crown(c)
+			c.put(f._head)
+		i += 1
 	if "--heads" in OS.get_cmdline_user_args():
 		for j in 18:
 			var f: Node3D = load("res://scripts/folk.gd").new()
@@ -32,7 +47,7 @@ func _go() -> void:
 			f.position = Vector3(-3.9 + (j % 9) * 0.98, 0 if j < 9 else -2.15, 0)
 			f.rotation.y = PI
 			print(j, " ", n)
-	for id: String in (D.ORDER if not "--heads" in OS.get_cmdline_user_args() else []):
+	for id: String in (D.ORDER if not "--heads" in OS.get_cmdline_user_args() and near == "" else []):
 		for k in 2:
 			var f: Node3D = C.figure(k, id)
 			w.add_child(f)
@@ -41,12 +56,12 @@ func _go() -> void:
 			f.pace = 0.0 if i % 2 == 0 else 1.2
 		i += 1
 	var cam := Camera3D.new()
-	cam.fov = 34
+	cam.fov = 34 if near == "" else 17
 	cam.position = Vector3(0, 0.1, 7.9)
 	w.add_child(cam)
 	cam.look_at(Vector3(0, -0.10, 0))
 	await create_timer(1.2).timeout
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_jpg("res://shots/%s.jpg" % ("heads" if "--heads" in OS.get_cmdline_user_args() else "costumes"), 0.92)
+	root.get_texture().get_image().save_jpg("res://shots/%s.jpg" % ("heads" if "--heads" in OS.get_cmdline_user_args() else ("kinds" if near != "" else "costumes")), 0.92)
 	print("RESULT ALL GOOD")
 	quit()

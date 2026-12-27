@@ -6,8 +6,8 @@ const Words := preload("res://scripts/data/words.gd")
 const Places := preload("res://scripts/data/places.gd")
 const Foods := preload("res://scripts/data/foods.gd")
 const UI := preload("res://scripts/ui.gd")
-const HALF := {"centre": 1200.0, "east": 2000.0, "north": 600.0}
-const AT := {"centre": Rect2(40, 96, 700, 700), "east": Rect2(780, 96, 480, 480), "north": Rect2(1296, 96, 264, 264)}
+const HALF := {"centre": 1200.0, "east": 2000.0, "north": 600.0, "south": 549.0}
+const AT := {"centre": Rect2(40, 96, 700, 700), "east": Rect2(780, 96, 480, 480), "north": Rect2(1314, 96, 228, 228), "south": Rect2(1314, 358, 228, 228)}
 var hud: CanvasLayer
 var town: Node3D
 var _pins: Array = []                 # [map, [English, Polish], x, z, way, [line, line], kind]
@@ -143,9 +143,11 @@ func _draw() -> void:
 	var f := get_theme_default_font()
 	draw_string(f, Vector2(40, 66), Words.two("The map of Racibórz", "Mapa Raciborza"), HORIZONTAL_ALIGNMENT_LEFT, -1, 38, Color.WHITE)
 	draw_string(f, Vector2(780, 78), Words.two("East of the town: the forest, Obora, Brzezie", "Na wschód od miasta: las, Obora, Brzezie"), HORIZONTAL_ALIGNMENT_LEFT, 400, 19, Color.WHITE)
-	draw_string(f, Vector2(1296, 78), Words.two("North: Łężczok, Rudy", "Na północ: Łężczok, Rudy"), HORIZONTAL_ALIGNMENT_LEFT, 210, 19, Color.WHITE)
+	draw_string(f, Vector2(1300, 80), "Łężczok, Rudy", HORIZONTAL_ALIGNMENT_LEFT, 200, 17, Color.WHITE)
+	draw_string(f, Vector2(1300, 347), "Tworków", HORIZONTAL_ALIGNMENT_LEFT, 250, 17, Color.WHITE)
 	for m: String in AT:
 		draw_rect((AT[m] as Rect2).grow(5.0), UI.GOLD if m == town.map else UI.PAPER, false, 6.0)
+	_draw_wall()
 	for i in _pins.size():
 		var q: Array = _pins[i]
 		var p := _spots[i]
@@ -171,6 +173,26 @@ func _draw() -> void:
 		var o := Vector2(clampf(_spots[_over].x - tw * 0.5, 10.0, size.x - tw - 10.0), _spots[_over].y - 58.0)
 		draw_style_box(UI.style(UI.PAPER, 12, 0.0, UI.INK, 2), Rect2(o, Vector2(tw, 36)))
 		draw_string(f, o + Vector2(12, 26), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UI.INK)
+
+
+## The old town wall: the pieces you've found, and once you've drawn it on Pani Cecylia's plan, all of it (walls.gd)
+func _draw_wall() -> void:
+	var W := preload("res://scripts/walls.gd")
+	var r: Rect2 = AT["centre"]
+	var on := func(p: Vector2) -> Vector2: return r.position + (p / 2400.0 + Vector2.ONE * 0.5) * r.size
+	var told: Dictionary = town.life.told
+	if told.has("ring"):
+		var l := PackedVector2Array(W.RING.map(on))
+		l.append(l[0])
+		draw_polyline(l, Color(0.24, 0.07, 0.04, 0.85), 5.0, true)
+		draw_polyline(l, Color(0.86, 0.46, 0.30), 2.6, true)
+		for g: Array in W.GATES:
+			var p: Vector2 = on.call(g[0])
+			draw_rect(Rect2(p - Vector2(4, 4), Vector2(8, 8)), UI.INK)
+			draw_rect(Rect2(p - Vector2(2.6, 2.6), Vector2(5.2, 5.2)), UI.GOLD)
+	for id: String in (told.get("walls", []) if told.get("walls") is Array else []):
+		if W.PIECES.get(id, {}).has("line"):
+			draw_polyline(PackedVector2Array((W.PIECES[id]["line"] as Array).map(on)), UI.RED, 5.0, true)
 
 
 class Dot extends Control:

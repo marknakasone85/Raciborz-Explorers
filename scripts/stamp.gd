@@ -22,7 +22,7 @@ func _init(i := "", h := true, t: Node3D = null, n := "", v := 5) -> void:
 
 
 static func file(place: String) -> String:
-	return "res://art/stamps/%s.jpg" % place.to_lower().replace("'", "").replace(" ", "_")
+	return "res://art/stamps/%s.jpg" % place.to_lower().replace("'", "").replace("ó", "o").replace(" ", "_")
 
 
 func _pic() -> Texture2D:

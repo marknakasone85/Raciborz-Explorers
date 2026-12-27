@@ -238,7 +238,7 @@ func _pose(feet: int, air: float) -> void:
 		if not up:
 			_me._leg[i].rotation.x = 0.10 + 0.45 * air
 			_me._shin[i].rotation.x = -0.14 - 0.75 * air
-		Summer.arm(_me, i, 0.5 + 0.9 * air)
+		Summer.arm(_me, i, 0.5 + 0.9 * air)          # (this bends the knees as well)
 
 
 func _eye(dt: float) -> void:

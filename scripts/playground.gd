@@ -28,6 +28,7 @@ const SAND_HAS := [["A blue glass marble. Somebody's been looking for it for a l
 	["A stone, quite round. The Oder rolled it smooth, for hundreds of years.", "Kamyk, zupełnie okrągły. Odra toczyła go i gładziła przez setki lat."], ["A button with an anchor on it. From a sailor? In Racibórz? Well, there are boats on the Oder.", "Guzik z kotwicą. Marynarz w Raciborzu? No cóż, po Odrze też się pływa."],
 	["Another tunnel! Somebody's dug towards you from the other side.", "Drugi tunel! Ktoś kopał z naprzeciwka."], ["A dinosaur. Plastic, five centimetres long, very dangerous.", "Dinozaur. Plastikowy, pięć centymetrów długości, bardzo groźny."]]
 const NAMES := ["Antek", "Tosia", "Franio", "Zuzia"]
+const Heads := preload("res://scripts/heads.gd")
 const KIDS := [["today", 1], ["today_w", 2], ["today", 12], ["today_w", 3]]          # (the same as people.gd's Antek and Zuzia)
 var town: Node3D
 var seats: Array[Node3D] = []
@@ -377,16 +378,19 @@ static func on_swing(f: Node3D, tall: float) -> void:
 		f._shin[i].rotation = Vector3(-0.75, 0, 0)
 		f._arm[i].rotation = Vector3(1.15, 0, s * 0.28)
 		f._elbow[i].rotation = Vector3(1.35, 0, 0)
+	f._bends()
 
 
 ## As tall as an eight-year-old, and a child's head is bigger for its body
 static func small(f: Node3D) -> void:
 	f.scale = Vector3.ONE * 0.72
 	f._torso.scale = Vector3(0.90, 0.98, 0.92)
+	f._wide *= 0.86
+	Heads.child(f)
 	for i in 2:
 		f._arm[i].position.x *= 0.86
 		f._leg[i].position.x *= 0.80
-	f._head.position.y -= 0.035
+	f._head.position.y -= 0.062
 	for c: Node3D in f._head.get_children():                              # (what's on the head: the head itself is turned afresh in every picture)
 		c.transform = Transform3D(Basis.from_scale(BIG), Vector3.ZERO) * c.transform
 	f.set_meta("bare", f._head.get_child_count())

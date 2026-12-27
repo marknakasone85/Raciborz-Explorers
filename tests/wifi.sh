@@ -28,11 +28,11 @@ code() {
   for i in {1..80}; do grep -q "Wrong code\|TOWN ready" "$OUT/w_0wrong.log" 2>/dev/null && break; sleep 0.5; done; sleep 1; pkill -f -- "--port=$((B+9)) "; wait 2>/dev/null
 }
 bad() {
-  python3 -I tests/badwifi.py $((B+13)) $((B+12)) ${LOSS:-6} ${LATE:-90} > "$OUT/proxy.log" 2>&1 & local p=$!
+  python3 -I tests/badwifi.py $((B+13)) $((B+12)) ${LOSS:-6} ${LATE:-90} 0 0 135 > "$OUT/proxy.log" 2>&1 & local p=$!
   run 1badhost --host --port=$((B+12)) --profile=t_hostb --name=Boss & local h=$!
   sleep 4
   run 1badfriend --join=127.0.0.1 --port=$((B+13)) --profile=t_palb --name=Pal
-  wait $h; kill $p
+  wait $h; kill $p 2>/dev/null          # (the bad link lives longer than they may: at 90 s a long match outlived it, 27 December 2026)
 }
 if [[ -n $1 ]]; then $1; else one & four & code & bad & wait; fi
 rm -f "$HOME/Library/Application Support/Godot/app_userdata/Racibórz Explorers"/profile_t_*.json(N)

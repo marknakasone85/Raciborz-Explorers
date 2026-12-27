@@ -26,8 +26,7 @@ func _ready() -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("res://shots/%s.jpg" % q[0], 0.93)
 	for f in get_children():
-		f._blink = 0.1
-		f._lids.visible = true
+		f._mouth(-1.0)
 		f.set_process(false)
 	w.cam.fov = 34.0
 	w.look_from(o + Vector3(0.3, 1.62, 1.1), 0.0, 0.0)

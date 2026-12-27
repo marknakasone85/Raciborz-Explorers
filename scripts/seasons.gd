@@ -48,6 +48,8 @@ func _apply() -> void:
 	town.set_season(d[2])
 	if town.makers:
 		town.makers.season(d[2])
+	if town.castle:
+		town.castle.season(d[2])
 	if town.reserve:
 		town.reserve.season(d[2])
 	if town.playground:

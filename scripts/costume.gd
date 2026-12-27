@@ -4,6 +4,7 @@ extends RefCounted
 
 const F := preload("res://scripts/folk.gd")
 const Face := preload("res://scripts/face.gd")
+const Heads := preload("res://scripts/heads.gd")
 const Clothes := preload("res://scripts/data/clothes.gd")
 static var _made := {}
 const WHITE := Color(0.93, 0.92, 0.88)
@@ -21,6 +22,8 @@ static func figure(look: int, id: String) -> Node3D:
 	var f: Node3D = F.new()
 	f.setup(q[0], q[1])
 	f.hold("")
+	Heads.bare(f)
+	Heads.become(f, ["y1", "y3", "y2", "y4", "y5", "y6"][posmod(look, 6)], [Color(0.36, 0.24, 0.12), Color(0.16, 0.11, 0.08), Color(0.30, 0.20, 0.12), Color(0.60, 0.46, 0.27), Color(0.44, 0.22, 0.10), Color(0.24, 0.16, 0.10)][posmod(look, 6)], false)
 	wear(f, id, q[0] == "today_w")
 	return f
 
@@ -49,9 +52,10 @@ static func wear(f: Node3D, id: String, she: bool) -> void:
 		f._parts[i + 2].mesh = m["thigh"]
 		f._parts[i + 3].mesh = m["shin"]
 		f._parts[i + 4].mesh = m["foot"]
+	Heads.hat(f, 0.207 if m.has("hat") else 9.0)
 	if m.has("hat"):
-		var big := 1.075 if she else 1.03                                  # (a little larger over long hair, and tipped back so that it's off the eyes)
-		f._put(f._head, m["hat"], Vector3.ZERO).transform = Transform3D(Basis(Vector3.RIGHT, 0.20) * Basis.from_scale(Vector3(big, 1.02, big)), Vector3(0, 0.030, 0.004))
+		var big := 1.075 if she else 1.03                                  # (a little larger over long hair, and tipped back so that it's off the eyes; longer than it's wide, like a skull)
+		f._put(f._head, m["hat"], Vector3.ZERO).transform = Transform3D(Basis(Vector3.RIGHT, 0.10) * Basis.from_scale(Vector3(big + 0.02, 1.02, big + 0.09)), Vector3(0, 0.030, -0.004))
 	if id == "hussar":
 		f._back_wings()
 
@@ -116,24 +120,23 @@ static func _parts(id: String, she: bool) -> Dictionary:
 	F._loft(t, F._smooth([F._y(1.40, 0.060, 0.060, F.SKIN, 0, 0.012), F._y(1.46, 0.057, 0.059, F.SKIN, 0, 0.010), F._y(1.53, 0.055, 0.058, F.SKIN, 0, 0.004)], 2), 18)
 	var sl: Color = q["sleeve"]
 	for s: float in [-1.0, 1.0]:
-		F._ball(t, Vector3(0.158 * s * n, 1.366, 0.004), Vector3(0.082, 0.056, 0.068), sl if sl != top and id != "silesia" or she else top, 16)
+		F._ball(t, Vector3(0.158 * s * n, 1.366, 0.004), Vector3(0.074, 0.050, 0.060) if not she else Vector3(0.058, 0.034, 0.050), sl if sl != top and id != "silesia" or she else top, 16)
 	if hem > 0.55:
 		F._loft(t, F._smooth([F._y(0.735, 0.030, 0.060, q["legs"]), F._y(0.765, 0.095, 0.088, q["legs"]), F._y(0.81, 0.158, 0.112, q["legs"]), F._y(0.93, 0.172, 0.128, q["legs"])], 2), 20)
 	_front(t, id, she, q, n)
 	F._cloth = false
 	F._on_body = false
-	out["torso"] = F._done(t)
+	out["torso"] = F._done(F._grown(t, "today", 0, she))
 	for i in 2:
 		var side := 1.0 if i == 0 else -1.0
 		var ar: SurfaceTool = F._new()
 		var fo: SurfaceTool = F._new()
 		var w := 1.12 if sl == WHITE else (1.0 if id in ["warm", "rain"] else 0.90)          # (folk shirts are wide in the sleeve)
-		F._loft(ar, F._smooth([F._y(0.044, 0.016 * w, 0.022 * w, sl, -0.026 * side), F._y(0.030, 0.041 * w, 0.046 * w, sl, -0.016 * side), F._y(-0.006, 0.058 * w, 0.063 * w, sl, -0.005 * side), F._y(-0.05, 0.062 * w, 0.066 * w, sl), F._y(-0.19, 0.056 * w, 0.060 * w, sl), F._y(-0.27, 0.050, 0.054, sl), F._y(-0.300, 0.030, 0.033, sl)], 3), 18)
-		F._loft(fo, F._smooth([F._y(-0.250, 0.008, 0.009, sl, 0, -0.004), F._y(-0.263, 0.032, 0.035, sl, 0, -0.005), F._y(-0.295, 0.0485 * w, 0.052 * w, sl, 0, -0.007), F._y(-0.36, 0.052 * w, 0.054 * w, sl, 0, -0.028), F._y(-0.44, 0.046 * w, 0.048 * w, sl, 0, -0.063), F._y(-0.485, 0.036, 0.038, sl.darkened(0.08), 0, -0.084), F._y(-0.505, 0.035, 0.037, sl.darkened(0.12), 0, -0.095)], 3), 18)
+		F.sleeve(ar, fo, side, she, sl, sl, sl.darkened(0.10), w)
 		if id == "sport":
 			for e in 2:
-				F._loft(ar, [F._y(0.0, 0.006, 0.008, WHITE, 0.049 * side, -0.014 + 0.028 * e), F._y(-0.26, 0.006, 0.008, WHITE, 0.043 * side, -0.014 + 0.028 * e)], 6)
-				F._loft(fo, [F._y(-0.28, 0.006, 0.008, WHITE, 0.043 * side, -0.016 + 0.024 * e), F._y(-0.45, 0.006, 0.008, WHITE, 0.040 * side, -0.080 + 0.024 * e)], 6)
+				F._loft(ar, [F._y(0.0, 0.006, 0.008, WHITE, 0.049 * side, -0.014 + 0.028 * e), F._y(-0.17, 0.006, 0.008, WHITE, 0.045 * side, -0.014 + 0.028 * e)], 6)
+				F._loft(fo, [F._y(-0.158, 0.006, 0.008, WHITE, 0.046 * side, -0.014 + 0.028 * e), F._y(-0.30, 0.006, 0.008, WHITE, 0.043 * side, -0.018 + 0.024 * e), F._y(-0.45, 0.006, 0.008, WHITE, 0.040 * side, -0.080 + 0.024 * e)], 6)
 		if id == "hussar":                                                # a painted plate on the shoulder and the forearm
 			F._loft(ar, F._smooth([F._y(-0.09, 0.070, 0.074, F.IRON), F._y(-0.02, 0.073, 0.077, F.IRON), F._y(0.030, 0.052, 0.056, F.IRON, -0.012 * side), F._y(0.050, 0.020, 0.024, F.IRON, -0.02 * side)], 2), 16, false)
 			F._loft(fo, [F._y(-0.33, 0.056, 0.060, F.IRON, 0, -0.020), F._y(-0.47, 0.046, 0.048, F.IRON, 0, -0.078)], 16, false)
@@ -156,16 +159,16 @@ static func _legs(out: Dictionary, id: String, q: Dictionary) -> void:
 	var shoe: Color = q["shoe"]
 	var hid := 0.72 if float(q["hem"]) < 0.66 else 1.0
 	var th: SurfaceTool = F._new()
-	F._loft(th, F._smooth([F._y(0.02, 0.080 * hid, 0.092 * hid, legs), F._y(-0.10, 0.086 * hid, 0.094 * hid, legs), F._y(-0.20, 0.081 * hid, 0.088 * hid, legs), F._y(-0.34, 0.067, 0.072, legs, 0, -0.002), F._y(-0.43, 0.060, 0.064, legs, 0, -0.003), F._y(-0.468, 0.040, 0.043, legs, 0, -0.003)], 3), 18)
+	F._loft(th, F._smooth([F._y(0.02, 0.080 * hid, 0.092 * hid, legs), F._y(-0.10, 0.086 * hid, 0.094 * hid, legs), F._y(-0.20, 0.081 * hid, 0.088 * hid, legs), F._y(-0.305, 0.070, 0.0755, legs, 0, -0.002), F._y(-0.325, 0.066, 0.071, legs, 0, -0.002), F._y(-0.360, 0.046, 0.050, legs, 0, -0.002), F._y(-0.385, 0.010, 0.011, legs)], 4), 18)
 	var sh: SurfaceTool = F._new()
 	var high := shin != legs
 	var thin := 0.020 if high else 0.0                                     # (what's inside a boot)
-	F._loft(sh, F._smooth([F._y(0.046, 0.012, 0.013, legs), F._y(0.034, 0.040, 0.043, legs), F._y(0.0, 0.059, 0.063, legs, 0, 0.001), F._y(-0.06, 0.060, 0.066, legs, 0, 0.010), F._y(-0.16, 0.059 - thin, 0.067 - thin, legs, 0, 0.015), F._y(-0.28, 0.052 - thin, 0.058 - thin, legs, 0, 0.009), F._y(-0.40, 0.052 - thin, 0.062 - thin, legs, 0, 0.0)], 3), 18)
+	F._loft(sh, F._smooth([F._y(0.128, 0.0712, 0.0767, legs, 0, -0.002), F._y(0.090, 0.0675, 0.0728, legs, 0, -0.002), F._y(0.045, 0.0625, 0.0675, legs, 0, -0.003), F._y(0.0, 0.059, 0.063, legs, 0, 0.001), F._y(-0.06, 0.060, 0.066, legs, 0, 0.010), F._y(-0.16, 0.059 - thin, 0.067 - thin, legs, 0, 0.015), F._y(-0.28, 0.052 - thin, 0.058 - thin, legs, 0, 0.009), F._y(-0.40, 0.052 - thin, 0.062 - thin, legs, 0, 0.0)], 3), 18, false)
 	if high:                                                              # boots to under the knee
 		F._loft(sh, F._smooth([F._y(-0.035, 0.066, 0.073, shin.darkened(0.15), 0, 0.007), F._y(-0.050, 0.068, 0.075, shin, 0, 0.009), F._y(-0.16, 0.065, 0.073, shin, 0, 0.014), F._y(-0.28, 0.056, 0.063, shin, 0, 0.009), F._y(-0.38, 0.050, 0.058, shin, 0, 0.003), F._y(-0.425, 0.050, 0.062, shin, 0, 0.0)], 3), 18, false)
 	for i in 9 if q.has("stripes") else 0:                                  # red stripes down white trousers
 		var a := TAU * (i + 0.5) / 9.0
-		for pt: Array in [[th, [[0.0, 0.0805, 0.092], [-0.10, 0.0865, 0.0945], [-0.20, 0.0815, 0.0885], [-0.34, 0.0675, 0.0725], [-0.44, 0.0585, 0.0625]]], [sh, [[0.02, 0.0525, 0.0565], [-0.05, 0.0605, 0.0660]]]]:
+		for pt: Array in [[th, [[0.0, 0.0805, 0.092], [-0.10, 0.0865, 0.0945], [-0.20, 0.0815, 0.0885], [-0.31, 0.0705, 0.0760]]], [sh, [[0.128, 0.0717, 0.0772], [0.090, 0.0680, 0.0733], [0.045, 0.0630, 0.0680], [0.0, 0.0595, 0.0635], [-0.05, 0.0605, 0.0660]]]]:
 			var rings: Array = []
 			for y: Array in pt[1]:
 				var k := hid if y[0] > -0.25 and pt[0] == th else 1.0
@@ -174,8 +177,8 @@ static func _legs(out: Dictionary, id: String, q: Dictionary) -> void:
 	if q.has("seam"):                                                      # the blue braid down a highlander's trousers, and the parzenica: a heart of it on each thigh
 		var c: Color = q["seam"]
 		for s: float in [-1.0, 1.0]:
-			F._loft(th, [F._y(0.0, 0.004, 0.012, c, 0.082 * s), F._y(-0.20, 0.004, 0.012, c, 0.082 * s), F._y(-0.44, 0.004, 0.010, c, 0.060 * s)], 6)
-			F._loft(sh, [F._y(0.0, 0.004, 0.010, c, 0.060 * s), F._y(-0.38, 0.004, 0.010, c, 0.053 * s, 0.006)], 6)
+			F._loft(th, [F._y(0.0, 0.004, 0.012, c, 0.082 * s), F._y(-0.20, 0.004, 0.012, c, 0.082 * s), F._y(-0.31, 0.004, 0.010, c, 0.070 * s)], 6)
+			F._loft(sh, [F._y(0.128, 0.004, 0.010, c, 0.0715 * s), F._y(0.0, 0.004, 0.010, c, 0.060 * s), F._y(-0.38, 0.004, 0.010, c, 0.053 * s, 0.006)], 6)
 		for i in 14:
 			var a := TAU * i / 14.0
 			var x := 0.030 * pow(sin(a), 3.0)
@@ -184,8 +187,8 @@ static func _legs(out: Dictionary, id: String, q: Dictionary) -> void:
 	if id == "sport":
 		for s: float in [-1.0, 1.0]:
 			for e in 2:
-				F._loft(th, [F._y(0.0, 0.005, 0.007, WHITE, 0.081 * s, -0.012 + 0.024 * e), F._y(-0.20, 0.005, 0.007, WHITE, 0.081 * s, -0.012 + 0.024 * e), F._y(-0.44, 0.005, 0.007, WHITE, 0.060 * s, -0.012 + 0.024 * e)], 6)
-				F._loft(sh, [F._y(0.0, 0.005, 0.007, WHITE, 0.060 * s, -0.010 + 0.024 * e), F._y(-0.38, 0.005, 0.007, WHITE, 0.053 * s, -0.004 + 0.024 * e)], 6)
+				F._loft(th, [F._y(0.0, 0.005, 0.007, WHITE, 0.081 * s, -0.012 + 0.024 * e), F._y(-0.20, 0.005, 0.007, WHITE, 0.081 * s, -0.012 + 0.024 * e), F._y(-0.31, 0.005, 0.007, WHITE, 0.0705 * s, -0.012 + 0.024 * e)], 6)
+				F._loft(sh, [F._y(0.128, 0.005, 0.007, WHITE, 0.0715 * s, -0.012 + 0.024 * e), F._y(0.0, 0.005, 0.007, WHITE, 0.060 * s, -0.010 + 0.024 * e), F._y(-0.38, 0.005, 0.007, WHITE, 0.053 * s, -0.004 + 0.024 * e)], 6)
 	out["thigh"] = F._done(th)
 	out["shin"] = F._done(sh)
 	var ft: SurfaceTool = F._new()
@@ -256,10 +259,10 @@ static func _front(t: SurfaceTool, id: String, she: bool, q: Dictionary, _n: flo
 				F._sewn(t, 0.0, 1.05, 1.44, 0.050, 0.0025, WHITE, 0.0, 0.35)                 # the blouse in the opening of the bodice
 				for i in 5:
 					F._sewn(t, 0.0, 1.09 + i * 0.058, 1.097 + i * 0.058, 0.040 - 0.004 * (4 - i), 0.006, Color(0.80, 0.16, 0.22))
-				F._sewn(t, 0.0, 0.22, 1.02, 0.130, 0.020, Color(0.22, 0.34, 0.62, F.A_HIDE), 0.0, 1.15)      # a silk apron, its ribbon and flowers
+				F._sewn(t, 0.0, 0.22, 1.02, 0.130, 0.034, Color(0.22, 0.34, 0.62, F.A_HIDE), 0.0, 1.15)      # a silk apron, its ribbon and flowers
 				for i in 4:
 					for j in 3:
-						F._ball(t, Vector3(-0.075 + 0.05 * i, 0.32 + 0.035 * float(i % 2) + j * 0.028, F._front(-0.075 + 0.05 * i, 0.34 + j * 0.028) - 0.023), Vector3(0.012, 0.012, 0.004), [Color(0.90, 0.30, 0.42), Color(0.95, 0.82, 0.35), Color(0.92, 0.92, 0.90)][(i + j) % 3], 8)
+						F._ball(t, Vector3(-0.075 + 0.05 * i, 0.32 + 0.035 * float(i % 2) + j * 0.028, F._front(-0.075 + 0.05 * i, 0.34 + j * 0.028) - 0.037), Vector3(0.012, 0.012, 0.004), [Color(0.90, 0.30, 0.42), Color(0.95, 0.82, 0.35), Color(0.92, 0.92, 0.90)][(i + j) % 3], 8)
 				_ring(t, 0.985, 1.030, Color(0.78, 0.18, 0.24, F.A_HIDE), 0.006)
 				F._loft(t, F._smooth([F._y(1.395, 0.172, 0.112, Color(0.80, 0.12, 0.16, F.A_HIDE), 0, 0.010), F._y(1.440, 0.122, 0.094, Color(0.84, 0.16, 0.18, F.A_HIDE), 0, 0.010), F._y(1.470, 0.084, 0.080, Color(0.72, 0.10, 0.14, F.A_HIDE), 0, 0.008)], 2), 24, false)
 			else:
@@ -294,12 +297,12 @@ static func _front(t: SurfaceTool, id: String, she: bool, q: Dictionary, _n: flo
 						var rr := 0.066 + 0.015 * r
 						F._ball(t, Vector3(cos(a) * rr, 1.452 - sin(a) * (0.030 + 0.026 * r), -0.074 - sin(a) * (0.022 + 0.012 * r)), Vector3.ONE * (0.0085 + 0.001 * r), Color(0.80, 0.10, 0.08, F.A_HIDE), 8)
 			else:
-				F._sewn(t, 0.0, 0.49, 1.44, 0.030, 0.0025, WHITE, 0.0, 0.9)
+				F._sewn(t, 0.0, 0.49, 1.44, 0.030, 0.0110, WHITE, 0.0, 0.9)
 				for s: float in [-1.0, 1.0]:                                                      # crimson edges and rows of tassels
-					F._sewn(t, 0.036 * s, 0.49, 1.43, 0.006, 0.005, RED)
+					F._sewn(t, 0.036 * s, 0.49, 1.43, 0.006, 0.0135, RED)
 					for i in 7:
 						var y := 0.86 + i * 0.075
-						F._sewn(t, 0.072 * s, y, y + 0.010, 0.030, 0.006, RED)
+						F._sewn(t, 0.072 * s, y, y + 0.010, 0.030, 0.012, RED)
 						F._ball(t, Vector3(0.100 * s, y - 0.012, F._front(0.100 * s, y) - 0.007), Vector3(0.007, 0.017, 0.006), RED, 8)
 				_ring(t, 0.995, 1.050, LEATHER, 0.010)
 				for i in 13:                                                                      # brass rings hanging on the belt

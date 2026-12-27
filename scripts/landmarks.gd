@@ -611,14 +611,6 @@ func _prison_tower() -> void:
 				var m: Vector3 = o + Vector3.UP * 11.3 + q[0] * (i - 3) * 1.18 + q[1] * 4.35 * s
 				arch(m, q[0], q[1] * s, 0.86, 1.5, white.darkened(0.12), 0.03)
 			arch(o + Vector3.UP * 8.0 + q[1] * 4.3 * s, q[0], q[1] * s, 0.8, 1.0, white.darkened(0.18), 0.03)
-	var w := o + x * 4.3
-	for i in 10:                                            # the wall steps down as it leaves the tower
-		var h: float = [7.6, 7.6, 5.6, 5.4, 5.3, 5.3, 5.1, 5.0, 4.2, 3.4][i]
-		var g := ground(w.x + x.x * (i * 3.0 + 1.5), w.z + x.z * (i * 3.0 + 1.5))
-		box(g - Vector3.UP * 0.4, x, z, Vector3(3.02, h, 1.1), Color(0.60, 0.40, 0.30).darkened(0.06 * float(i % 3)))
-		box(g + Vector3.UP * (h - 0.4), x, z, Vector3(3.02, 0.16, 1.4), TILE)
-		if i % 2 == 1:
-			box(g + Vector3.UP * (h - 2.4), x, z, Vector3(0.22, 0.8, 1.14), DARK)
 
 
 ## Park Roth: the round square on the shore, the wooded islet, the concert shell

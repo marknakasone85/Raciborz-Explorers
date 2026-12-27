@@ -8,7 +8,8 @@ const BLUE := Color(0.13, 0.38, 0.70)
 ## [where, x, z, which way they stand]
 const RACKS := {"centre": [["the Rynek", -13.0, 46.0, 0.3], ["the bakery", -25.5, 4.5, 1.3], ["the castle", 52.0, -386.0, 0.0], ["the station", 392.0, 236.0, 0.9], ["Park Roth", -160.0, 746.0, 0.4], ["the museum", -201.0, -127.0, 0.5], ["the prison tower", 42.0, 322.0, 0.2]],
 	"east": [["the zoo", 401.0, -1631.0, 0.4], ["the maze", 462.0, -1909.0, 0.0], ["Obora", -150.0, -1138.0, 0.6], ["the lakes", -554.0, 556.0, 0.0], ["the dam", -1068.0, 1594.6, 0.0]],
-	"north": [["Łężczok", 44.0, 70.0, 0.0], ["Rudy", 214.0, 38.0, 0.6]]}
+	"north": [["Łężczok", 44.0, 70.0, 0.0], ["Rudy", 214.0, 38.0, 0.6]],
+	"south": [["the castle", 12.0, 78.0, 0.2]]}
 var town: Node3D
 var left: Node3D                      # the one you've got off, waiting for you
 var own_now := false                  # the one you're on, or have left, is yours

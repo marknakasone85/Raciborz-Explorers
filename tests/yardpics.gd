@@ -71,6 +71,136 @@ func _ready() -> void:
 			h._page.page_ = 5
 			await wait(0.6)
 			await snap("home")
+		"lady":                                                                # (for the README)
+			var C: Node3D = town.castle
+			h.visible = false
+			C.start(1)
+			C.here_ = 3
+			C.lady.global_position = C._spot(3)
+			C._look_t = -99.0
+			w.place(Vector3(-31.6, C.Y + 0.1, 10.6), PI)
+			w.look_at_from_position(w.global_position, Vector3(-30.4, w.global_position.y, 14.6))
+			await wait(1.2)
+			await snap("lady")
+			w.place(Vector3(-30.7, C.Y + 0.1, 12.6), PI)
+			w.look_at_from_position(w.global_position, Vector3(-30.4, w.global_position.y, 14.6))
+			await wait(0.8)
+			await snap("lady2")
+			C.stop()
+		"tower":
+			for n in 3:
+				town.walls.game("tower", n + 1)
+				await wait(0.8)
+				var g: Control = h._page
+				g.where = g.size * [Vector2(0.42, 0.45), Vector2(0.75, 0.42), Vector2(0.2, 0.55)][n]
+				await wait(0.3)
+				await snap("tower%d" % n)
+				g.next()
+				await wait(2.5)
+				g.where = g.on_screen(g.answer[0])
+				g.pick(g.where)
+				await wait(0.3)
+				await snap("tower%d" % (n + 3))
+				h.close()
+				await wait(0.2)
+			town.walls.game("tower", 1)
+			await wait(0.2)
+			h._page._go_up()
+			await wait(2.5)
+			await snap("roof")
+			h.close()
+			town.walls.game("tower", 0)
+			await wait(0.6)
+			await snap("roof0")
+			h.close()
+		"bricks":
+			for n in 3:
+				town.walls.play(n + 1)
+				await wait(0.3)
+				var g: Control = h._page
+				for i in 7:
+					g.lay(g.answer()[0])
+				if n == 1:
+					g.lay("short" if g.answer()[0] == "long" else "long")
+				await wait(0.35)
+				await snap("bricks%d" % n)
+				h.close()
+			town.life.told["walls"] = town.walls.ALL.duplicate()
+			town.walls._ring()
+			await wait(0.3)
+			for i in range(1, 9):
+				h._page.go(i)
+			h._page.click(h._page.at(h._page.OFF[3][0]), false)
+			await wait(0.3)
+			await snap("ring")
+			for i in range(9, 18):
+				h._page.go(i % h._page.ON.size())
+			await wait(0.6)
+			await snap("ring2")
+			h.close()
+			town.life.told["ring"] = true
+			h.open("map")
+			await wait(0.4)
+			await snap("map")
+			h.close()
+			town.life.told["walls"] = []
+			for id: String in ["hand", "crown", "fish"]:
+				for k: String in town.walls.PIECES:
+					if town.walls.PIECES[k]["mark"] == id:
+						w.place(town.walls.where(k) + Vector3.UP * 0.1, town.walls._tiles[k].basis.get_euler().y)
+						w._pitch = -0.1
+						await wait(0.8)
+						await snap("tile_" + id)
+						town.walls._rub(k)
+						for i in 60:
+							h._page.rub(h._page._snake(i / 100.0), h._page._snake((i + 1) / 100.0))
+						h._page._last = h._page._snake(0.6)
+						await wait(0.3)
+						await snap("rub_" + id)
+						h.close()
+			town.walls.talk("cecylia")
+			await wait(0.4)
+			await snap("ask")
+			h.close()
+			h.open("bus")
+			await wait(0.4)
+			await snap("bus")
+			h.close()
+		"dama":
+			var C: Node3D = town.castle
+			w.place(Vector3(4.4, C.Y + 0.1, 28), 0.0)
+			C.start(1)
+			await wait(1.4)
+			await snap("dama0")
+			for q: Array in [[0, Vector2(18.0, -11.0)], [7, Vector2(20.6, 19.6)], [3, Vector2(-31.0, 9.4)]]:
+				C.here_ = q[0]
+				var p: Vector3 = C._spot(q[0])
+				C.lady.global_position = p
+				C.lady.rotation.y = atan2(q[1].x - p.x, q[1].y - p.z) + PI
+				C._look_t = -9.0
+				w.place(Vector3(q[1].x, C.Y + 0.1, q[1].y), atan2(q[1].x - p.x, q[1].y - p.z))
+				await wait(0.6)
+				C._look_t = -9.0
+				await snap("dama_%d" % q[0])
+			C._look_t = 1.0
+			await wait(0.9)
+			await snap("found")
+			C.stop()
+			C.use("up")
+			await wait(0.6)
+			await snap("up")
+			w.place(Vector3(-7.0, C.Y + 0.1, 26.4), 0.45)
+			await wait(0.6)
+			await snap("clockmaker")
+			for n in 3:
+				C.game("clock", n + 1)
+				await wait(0.3)
+				h._page.add(20 + n * 95)
+				if n == 1:
+					h._page.check()
+				await wait(0.6)
+				await snap("clock%d" % n)
+				h.close()
 		"crane":
 			for n in 2:
 				town.sights.play("crane", 1 + n * 2)

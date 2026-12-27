@@ -618,7 +618,7 @@ func _set_roster(r: Dictionary) -> void:
 # ---------------------------------------------------------------- starting and ending
 static func _clean_cfg(c: Dictionary) -> Dictionary:
 	# "run": a new number for every game started, so a message meant for the last one isn't taken for this one
-	return {"seed": _int(c.get("seed"), 1), "run": _int(c.get("run"), 0), "map": str(c.get("map", "")) if str(c.get("map", "")) in ["east", "north"] else "centre"}
+	return {"seed": _int(c.get("seed"), 1), "run": _int(c.get("run"), 0), "map": str(c.get("map", "")) if str(c.get("map", "")) in ["east", "north", "south"] else "centre"}
 
 
 ## On your own (no Wi-Fi).

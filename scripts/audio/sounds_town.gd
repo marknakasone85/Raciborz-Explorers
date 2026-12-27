@@ -6,7 +6,7 @@ const R := 22050
 
 ## name -> [variants, loudness in dB, how near it's at full volume (m), how far it's heard (m)]
 const LIST := {
-	"whistle": [1, -9.0, 6.0, 90.0], "bikebell": [1, -6.0, 3.0, 60.0], "honk": [1, -5.0, 3.0, 60.0], "putt": [1, -13.0, 3.0, 40.0], "purr": [1, -10.0, 1.5, 12.0], "chitter": [3, -6.0, 3.0, 40.0], "clap": [2, -4.0, 4.0, 60.0], "piece": [2, -6.0, 2.0, 20.0],
+	"lull": [2, -7.0, 5.0, 60.0], "giggle": [2, -5.0, 6.0, 60.0], "whistle": [1, -9.0, 6.0, 90.0], "bikebell": [1, -6.0, 3.0, 60.0], "honk": [1, -5.0, 3.0, 60.0], "putt": [1, -13.0, 3.0, 40.0], "purr": [1, -10.0, 1.5, 12.0], "chitter": [3, -6.0, 3.0, 40.0], "clap": [2, -4.0, 4.0, 60.0], "piece": [2, -6.0, 2.0, 20.0],
 	"swing": [3, -10.0, 2.0, 30.0], "clang": [4, -5.0, 4.0, 120.0], "hit": [4, -4.0, 3.0, 60.0], "twang": [3, -7.0, 3.0, 70.0], "thunk": [3, -6.0, 3.0, 80.0],
 	"hurt": [3, -5.0, 3.0, 60.0], "shout": [4, -5.0, 7.0, 200.0], "horn": [2, 0.0, 40.0, 900.0], "bell": [1, 0.0, 40.0, 1200.0], "groan": [4, -6.0, 5.0, 90.0], "splash": [2, -5.0, 4.0, 90.0],
 	"hoof": [4, -7.0, 5.0, 120.0], "step": [5, -17.0, 2.0, 25.0], "shutter": [1, -7.0, 1.0, 1.0], "coin": [2, -9.0, 3.0, 30.0], "boom": [3, 0.0, 14.0, 300.0], "break": [1, 1.0, 20.0, 400.0], "cheer": [2, -3.0, 14.0, 300.0], "eat": [2, -11.0, 2.0, 15.0],
@@ -53,6 +53,15 @@ static func make(name: String, v: int) -> AudioStreamWAV:
 			b = S.lowpass_loop(b, R, 3500)
 			b = S.am_loop(b, R, 0.67, 0.6)
 			return S.to_wav(S.finish_loop(b, 0.5), R, true)
+		"lull":                                          # the White Lady humming to herself: a few soft notes
+			b = S.make(3.6, R)
+			var notes: Array = [[587.3, 0.0], [698.5, 0.45], [880.0, 0.9], [784.0, 1.5], [698.5, 1.95]] if v == 0 else [[880.0, 0.0], [784.0, 0.45], [698.5, 0.9], [587.3, 1.5], [659.3, 1.95]]
+			for q: Array in notes:
+				b = S.ring(b, R, q[1], 0.34, PackedFloat32Array([q[0], 1.0, 0.55, float(q[0]) * 2.0, 0.22, 0.35, float(q[0]) * 1.004, 0.7, 0.60]))
+		"giggle":                                        # and laughing: like little bells running downstairs
+			b = S.make(1.5, R)
+			for i in 9:
+				b = S.ring(b, R, i * 0.085 + 0.05 * float(i / 3), 0.34, PackedFloat32Array([(1568.0 if v == 0 else 1396.9) * pow(0.944, float([0, 2, 4, 1, 3, 5, 2, 4, 7][i])), 1.0, 0.10, 3136.0 - i * 90.0, 0.25, 0.06]))
 		"whistle":                                       # the lifeguard's, with a pea in it
 			b = S.make(0.6, R)
 			for i in 22:

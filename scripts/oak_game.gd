@@ -52,6 +52,7 @@ func _child(i: int) -> void:
 		var e := 1.0 if s == 0 else -1.0
 		f._arm[s].rotation = Vector3(0.25, 0, e * 1.42)
 		f._elbow[s].rotation = Vector3(0.35, 0, 0)
+	Summer.bent(f)
 	kids.append(f)
 	Sfx.near("coin", -6.0)
 

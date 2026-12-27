@@ -78,7 +78,7 @@ func _ready() -> void:
 				h.close()
 			else:
 				await key(KEY_E)
-	ok(n >= int({"centre": 21, "east": 9, "north": 2}[town.map]), "a bicycle beside %d people: on, off; and %d times by looking at it" % [n, looked])
+	ok(n >= int({"centre": 21, "east": 9, "north": 2, "south": 2}[town.map]), "a bicycle beside %d people: on, off; and %d times by looking at it" % [n, looked])
 	ok(looked > n / 3, "looked at it often enough")
 	_end()
 

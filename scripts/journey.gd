@@ -21,6 +21,7 @@ const BYE := {
 	"antoni": ["I'll water your plot. And I'll tell you when the radishes are up.", "Podleję twoją działkę. I dam znać, kiedy wzejdą rzodkiewki."], "stach": ["A drop of honey from every bee. That's what they said.", "Po kropelce miodu od każdej pszczoły. Tak kazały przekazać."],
 	"olga": ["The bittern sends his love: booom!", "Bąk przesyła ukłony: buuum!"], "ksawery": ["A big train, that one! But it hasn't got a whistle like mine.", "Duży ten pociąg! Ale takiego gwizdka jak mój to on nie ma."],
 	"wiola": ["Shall I lift the whole train for you? Say the word, and you'll stay!", "Podnieść ci ten pociąg dźwigiem? Jedno słowo i zostajesz!"], "leszek": ["One match for the road. From the bridge that held!", "Jedna zapałka na drogę. Z tego mostu, który wytrzymał!"], "weronika": ["A piece of blue glass. Hold it up to the sun when it rains.", "Kawałek niebieskiego szkła. Spójrz przez niego, kiedy pada."],
+	"baltazar": ["I'll put a light in the tower for you. Look back from the train!", "Postawię ci światło w baszcie. Wyjrzyj z pociągu!"], "cecylia": ["Here, a brick for the journey. A small one!", "Masz, cegiełka na drogę. Taka mała!"], "klementyna": ["She came along, too. No, you can't see her. But isn't it cold here?", "Ona też przyszła. Nie, nie widać jej. Ale prawda, że tu chłodno?"], "wincenty": ["Set your watch by my clock: it's time to come back!", "Nastaw zegarek według mojego zegara: pora wracać!"],
 	"fryderyk": ["When you hear a piano somewhere, that's me, saying hello.", "Gdy usłyszysz gdzieś pianino, to ja się kłaniam."], "romek": ["If you need a hand moving, just ring!", "Gdyby trzeba było coś przewieźć, dzwoń!"]}
 var step_ := 0
 var shown := 0.0                             # how long this one's been up
@@ -162,6 +163,8 @@ func _process(dt: float) -> void:
 			if on == -2:
 				speed = minf(11.0, speed + dt * 0.85)
 				along += speed * dt
+			for i in actors.size():
+				actors[i][0].talking = i == on and shown < 1.0 + Words.pick(said).length() * 0.055
 			_eye(minf(1.0, dt * 2.6))
 	if shown > 6.5 + Words.pick(said).length() * 0.055:
 		_next()

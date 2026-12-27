@@ -573,6 +573,7 @@ func build() -> void:
 func _show_ghost() -> void:
 	var g := grave(3)
 	_ghost = Folk.new()
+	_ghost.painted = true
 	_ghost.setup("today", 15, "old")
 	_ghost.hold("")
 	_ghost.process_mode = Node.PROCESS_MODE_ALWAYS

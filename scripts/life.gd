@@ -204,7 +204,10 @@ func part_of_day() -> String:
 
 
 ## The hour as the sun sees it: in winter it's dark at four, in June light until nine. Everything about light and dusk asks this
+var mood := -1.0                       # (a game that wants its own hour: the tower at night, the White Lady's dusk)
 func sun_minute() -> float:
+	if mood >= 0.0:
+		return mood
 	var s := float(Year.sunset(day))
 	if minute <= 720.0:
 		return minute
@@ -420,6 +423,7 @@ func _process(dt: float) -> void:
 		var f: Node3D = folk[who]
 		var d: Vector3 = town.walker.global_position - f.global_position
 		var near_: bool = Vector2(d.x, d.z).length() < 5.0 and f.state == "talk"
+		f.talking = near_ and town.hud.speaker == People.LIST[who]["name"] and town.hud._speech_t > 2.5
 		f.rotation.y = lerp_angle(f.rotation.y, atan2(-d.x, -d.z) if near_ else float(f.get_meta("way")), minf(1.0, dt * 4.0))
 
 
@@ -584,7 +588,7 @@ func _offers() -> Array:
 		if n:
 			add.call(n.offer(w.global_position))
 	add.call(_to_say(near_person()))
-	for n: Node in [town.garden, town.stars, town.playground, town.finds, town.reserve, town.rails] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
+	for n: Node in [town.garden, town.stars, town.playground, town.finds, town.walls, town.castle, town.reserve, town.rails] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
 		if n:
 			add.call(n.offer(w.global_position))
 	if town.rooms:
@@ -653,6 +657,8 @@ func use(second := false) -> void:
 		"lido": town.lido.use(arg)
 		"play": town.playground.use(arg)
 		"finds": town.finds.use(arg)
+		"walls": town.walls.use(arg)
+		"castle": town.castle.use(arg)
 		"reserve": town.reserve.use(arg)
 		"rails": town.rails.use(arg)
 		"sowa": town.sowa.use(arg)
@@ -849,6 +855,8 @@ func _talk(who: String, usual := false) -> void:
 		"play": town.playground.talk(who)
 		"puppets": town.theatre.talk(who)
 		"sights": town.sights.talk(who)
+		"walls": town.walls.talk(who)
+		"castle": town.castle.talk(who)
 		"reserve": town.reserve.talk(who)
 		"rails": town.rails.talk(who)
 		"sowa": town.sowa.talk(who)
@@ -1212,7 +1220,7 @@ func ideas() -> Array:
 	var them: Array = _friends_here()
 	if not them.is_empty():
 		out.append(_friend_idea(them[(day - 1) * 5 % them.size()]))          # (somebody else every day)
-	const FAR := [["north", ["olga", "ksawery"], ["Take the bus to the woods in the north", "Pojedź autobusem do lasów na północy"], ["Birds through binoculars at Łężczok, and a steam engine to drive at Rudy.", "Ptaki przez lornetkę w Łężczoku i parowóz do poprowadzenia w Rudach."]], ["bison", ["grzegorz", "ruta"], ["Visit the bison and Kasztan the horse", "Odwiedź żubry i konia Kasztana"], ["Bus: \"The bison farm and the ranch\".", "Autobus: „Zagroda żubrów i ranczo”."]], ["dam", ["ewa", "adam", "kasia", "wiktor"], ["Take the bus to the great dam", "Pojedź autobusem na wielką zaporę"], ["Four friends with puzzles, birds and a bicycle ride. Bus: \"The great dam\".", "Czworo znajomych, zagadki, ptaki i przejażdżka rowerem. Autobus: „Wielka zapora”."]],
+	const FAR := [["south", ["klementyna", "wincenty"], ["Take the bus to the castle in Tworków", "Pojedź autobusem do zamku w Tworkowie"], ["A ruin with a tower to climb, and a White Lady who likes hide-and-seek.", "Ruiny, wieża z widokiem i Biała Dama, która lubi bawić się w chowanego."]], ["north", ["olga", "ksawery"], ["Take the bus to the woods in the north", "Pojedź autobusem do lasów na północy"], ["Birds through binoculars at Łężczok, and a steam engine to drive at Rudy.", "Ptaki przez lornetkę w Łężczoku i parowóz do poprowadzenia w Rudach."]], ["bison", ["grzegorz", "ruta"], ["Visit the bison and Kasztan the horse", "Odwiedź żubry i konia Kasztana"], ["Bus: \"The bison farm and the ranch\".", "Autobus: „Zagroda żubrów i ranczo”."]], ["dam", ["ewa", "adam", "kasia", "wiktor"], ["Take the bus to the great dam", "Pojedź autobusem na wielką zaporę"], ["Four friends with puzzles, birds and a bicycle ride. Bus: \"The great dam\".", "Czworo znajomych, zagadki, ptaki i przejażdżka rowerem. Autobus: „Wielka zapora”."]],
 		["zenek", ["zenek"], ["Go fishing with Pan Zenek", "Pojedź na ryby do pana Zenka"], ["Bus: \"The Ulga canal: fishing\".", "Autobus: „Kanał Ulga: ryby”."]]]
 	var far: Array = FAR.filter(func(q: Array) -> bool: return (q[1] as Array).any(func(k: String) -> bool: return int(stars.get(k, 0)) < 3))
 	if loaves > 1 and not far.is_empty() and day % 2 == 1 and money >= 2:          # (one of them every other day: from the town nobody ever said that they're there)
@@ -1227,6 +1235,9 @@ func ideas() -> Array:
 		var fi: String = town.finds.nearest(here)
 		if fi != "":
 			out.append([["Go exploring among the blocks of flats", "Wybierz się między bloki"], ["There's a small surprise hidden there. You've found %d of 10." % town.finds.have().size(), "Jest tam ukryta mała niespodzianka. Znalezione: %d z 10." % town.finds.have().size()], town.finds.where(fi), ""])
+	if town.walls and day % 3 == 1 and loaves > 1 and not told.has("ring"):
+		var wa: String = town.walls.nearest(here)
+		out.append([["Look for the old town wall", "Poszukaj starego muru"], ["%d of 8 pieces found. The nearest is %s." % [town.walls.have().size(), town.walls.PIECES[wa]["name"][0]], "Znalezione kawałki: %d z 8. Najbliższy jest %s." % [town.walls.have().size(), town.walls.PIECES[wa]["name"][1]]], town.walls.where(wa), ""] if wa != "" else [["Draw the old wall on the plan", "Narysuj stary mur na planie"], ["You've found all eight pieces. Pani Cecylia is waiting for you.", "Masz już wszystkie osiem kawałków. Pani Cecylia czeka na ciebie."], folk["cecylia"].global_position, ""])
 	if not today.has("forest") and ["ania", "hela", "stefan"].any(func(k: String) -> bool: return int(stars.get(k, 0)) < 3) and loaves > 0:
 		out.append([["Take the bus to the forest", "Pojedź autobusem do lasu"], (["Goats to feed, mushrooms, and a maze. A ticket is 2 zł.", "Kozy do nakarmienia, grzyby i labirynt. Bilet kosztuje 2 zł."] if is_open("mushrooms") else ["Goats to feed, and a maze. A ticket is 2 zł.", "Kozy do nakarmienia i labirynt. Bilet kosztuje 2 zł."]), town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""])
 	if din.is_empty() and loaves > 1 and int(stars.get("party", 0)) < 3 and day % 2 == 1:

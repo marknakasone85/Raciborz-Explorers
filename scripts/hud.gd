@@ -38,6 +38,7 @@ var _then: Callable                  # after it's closed
 var _next := 0.0
 var _speech: PanelContainer
 var _speech_t := 0.0
+var speaker := ""                 # who's saying something right now (their mouth moves: life.gd)
 var _coins := 0                      # in the shop: what you've counted out
 var _want := ""
 
@@ -152,6 +153,7 @@ func _process(dt: float) -> void:
 	_tell_t -= dt
 	_tell.visible = _tell_t > 0.0
 	_tell.modulate.a = clampf(_tell_t * 2.0, 0.0, 1.0)
+	speaker = speaker if _speech else ""
 	if _speech:
 		_speech_t -= dt
 		var far: bool = town.life.near_person() == ""
@@ -208,7 +210,7 @@ func _draw_bar() -> void:
 
 func _draw_aim() -> void:
 	var g: Array = town.life.guide
-	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else ("" if town.lido == null else town.lido.status() if town.lido.task > 0 else (town.playground.status() if town.playground.task > 0 else town.critters.status()))          # what's being done: "fed: 3 of 5", the maze's clock
+	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else (town.castle.status() if town.castle else "" if town.lido == null else town.lido.status() if town.lido.task > 0 else (town.playground.status() if town.playground.task > 0 else town.critters.status()))          # what's being done: "fed: 3 of 5", the maze's clock
 	if doing_ == "" and town.feasts:
 		doing_ = town.feasts.status()
 	if doing_ == "" and town.party:                          # (last: it's there all day, and it hid St Nicholas's riddles)
@@ -338,6 +340,7 @@ func say(who: String, lines: Array, pay := 0) -> void:
 	v.add_child(UI.text(Words.other(lines), 17, Color(UI.INK, 0.55), 720))
 	if pay > 0:
 		v.add_child(UI.text("+ %d zł" % pay, 30, UI.GREEN))
+	speaker = who
 	_speech_t = 5.0 + Words.pick(lines).length() * 0.07
 	Sfx.read(Words.pick(lines))
 
@@ -1004,7 +1007,7 @@ static func thanks_into(v: VBoxContainer, again: Callable) -> void:
 		c.queue_free()
 	v.add_child(UI.text(Words.two("Thank you", "Podziękowania"), 36))
 	v.add_child(UI.text(Words.two("The town was built from open data of GUGiK, the Polish national mapping agency (geoportal.gov.pl).", "Miasto powstało z otwartych danych GUGiK, Głównego Urzędu Geodezji i Kartografii (geoportal.gov.pl)."), 20, UI.INK, 640))
-	v.add_child(UI.text(Words.two("The outline of the pools: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).", "Zarys basenów: © autorzy OpenStreetMap, ODbL (openstreetmap.org/copyright)."), 20, UI.INK, 640))
+	v.add_child(UI.text(Words.two("The outlines of the pools, of some of the town wall and of Tworków: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).", "Zarysy basenów, części muru miejskiego i Tworkowa: © autorzy OpenStreetMap, ODbL (openstreetmap.org/copyright)."), 20, UI.INK, 640))
 	v.add_child(UI.text(Words.two("Racibórz Explorers is free, under the MIT licence. The people in it are made up, except the famous ones on the stamps.", "Odkrywcy Raciborza to darmowa gra na licencji MIT. Postacie są zmyślone, oprócz sławnych ludzi na znaczkach."), 20, UI.INK, 640))
 	v.add_child(UI.text(Words.two("Made with Godot Engine:", "Zrobione w silniku Godot:"), 20, UI.SKY))
 	var q := ScrollContainer.new()

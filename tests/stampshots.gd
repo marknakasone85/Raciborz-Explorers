@@ -2,7 +2,7 @@ extends Node
 ## The pictures on the place stamps (--test=stampshots --day=14 [--map=east], a window of 960x680) -> art/stamps/*.jpg; then godot --headless --path . --import
 var town: Node3D
 ## place -> [x, z, height over the ground, which way (0 north, 90 east), up or down] where the place itself isn't the best view
-const BEST := {"The Rynek": [-6.0, 27.0, 8.5, 12.0, 3.0], "The Zamkowy bridge": [150.0, -225.0, 26.0, 22.0, -14.0], "The bridge over the Ulga canal": [-440.0, -1186.0, 7.0, 20.0, -4.0], "The great dam": [-1150.0, 1590.0, 34.0, 105.0, -13.0], "Park Roth": [-186.0, 771.0, 1.8, 285.0, 2.0],
+const BEST := {"The castle in Tworków": [6.0, 36.0, 3.2, -28.0, 9.0], "The Rynek": [-6.0, 27.0, 8.5, 12.0, 3.0], "The Zamkowy bridge": [150.0, -225.0, 26.0, 22.0, -14.0], "The bridge over the Ulga canal": [-440.0, -1186.0, 7.0, 20.0, -4.0], "The great dam": [-1150.0, 1590.0, 34.0, 105.0, -13.0], "Park Roth": [-186.0, 771.0, 1.8, 285.0, 2.0],
 	"Obora": [466.0, -1893.0, 11.0, 0.0, -24.0], "The prison tower": [26.0, 322.0, 1.8, 285.0, 14.0], "The Church of the Assumption": [2.0, 100.0, 1.8, 88.0, 16.0], "The observatory": [-972.0, 897.0, 1.8, -28.0, 8.0]}
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

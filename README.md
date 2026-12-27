@@ -19,17 +19,19 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 | ![Stamps of famous Poles](previews/stamps.jpg) | ![Racibórz from a balloon](previews/balloon.jpg) |
 | ![New Year's night on the Rynek](previews/newyear.jpg) | ![Goodbye at the station](previews/goodbye.jpg) |
 | ![The Matka Polka monument](previews/monument.jpg) | ![A stained-glass window, mended](previews/glass.jpg) |
+| ![Hide-and-seek with the White Lady of Tworków](previews/lady.jpg) | ![The watchman's room in the prison tower, by lantern light](previews/tower.jpg) |
 | ![Driving the little steam engine at Rudy](previews/train.jpg) | ![Watching a heron from the hide at Łężczok](previews/hide.jpg) |
 | ![A bridge made of matches](previews/matches.jpg) | ![How many children does it take to hug the Sobieski Oak?](previews/oak.jpg) |
 | ![The playground in Park Roth](previews/playground.jpg) | ![Puppets in the old theatre](previews/puppets.jpg) |
+| ![Some of the people you'll meet](previews/people.jpg) | ![The White Lady's castle in Tworków](previews/tworkow.jpg) |
 | ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
 
 ## What there is to do
 - **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, watching birds from a hide, driving a steam engine, building a bridge out of matches, fishing (through the ice, too), riding, swimming, slides and surfing.
-- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools, the Matka Polka monument, the ponds of Łężczok and the little railway of Rudy.
+- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools, the Matka Polka monument, the ponds of Łężczok, the little railway of Rudy, the eight last pieces of the town wall and the castle ruin of Tworków.
 - **Small surprises among the blocks of flats:** ten of them, off the beaten track. One moves every night.
 - **An old legend:** puppets by the Oder show how Emma got away from the Turnip Counter, and how Racibórz got its name.
-- **A stamp book:** 38 stamps of Racibórz and of famous Poles, and a big surprise when it's full.
+- **A stamp book:** 39 stamps of Racibórz and of famous Poles, and a big surprise when it's full.
 - **Things of your own:** clothes and folk costumes, furniture, a bicycle, a little red car, an allotment to sow in spring and harvest in summer.
 - **Play together** on the same Wi-Fi: up to four in one town.
 
@@ -41,5 +43,5 @@ The Windows and Linux versions are built the same way as the Mac one, but have n
 Or with [Godot](https://godotengine.org) 4.8: open the folder, or double-click `Play Explorers.command` on a Mac.
 
 ## Thanks and licence
-Code and pictures: [MIT](LICENSE). The town is built from open data of **GUGiK**, the Polish national mapping agency; the outline of the swimming pools comes from **© OpenStreetMap contributors** (ODbL). The people in it are made up, except the famous ones on the stamps.
+Code and pictures: [MIT](LICENSE). The town is built from open data of **GUGiK**, the Polish national mapping agency; the outline of the swimming pools, three pieces of the town wall and the ruin, park, ponds and church of Tworków come from **© OpenStreetMap contributors** (ODbL). The people in it are made up, except the famous ones on the stamps. Their heads come from the **MakeHuman** project's free data (CC0): [who and what](art/heads/LICENSE.md).
 What's planned: [PLAN.md](PLAN.md).

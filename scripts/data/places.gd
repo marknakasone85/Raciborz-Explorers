@@ -53,6 +53,9 @@ const LIST := [
 	["north", ["The Sobieski Oak", "Dąb Sobieskiego"], -300.0, 49.0, 180.0, ["Over 400 years old and 33 metres tall. How many children does it take to hug it?", "Ma ponad 400 lat i 33 metry wysokości. Ilu dzieci potrzeba, żeby go objąć?"]],
 	["north", ["Rudy: the little railway", "Rudy: kolejka wąskotorowa"], 252.0, 26.0, 60.0, ["A station from 1899 and a real steam engine. You may drive it!", "Stacja z 1899 roku i prawdziwy parowóz. Możesz go poprowadzić!"]],
 	["north", ["The halt at Paproć", "Przystanek Paproć"], 408.0, -254.0, 0.0, ["A bench in the forest, where the little train stops.", "Ławka w środku lasu, przy której staje kolejka."]],
+	["south", ["The castle in Tworków", "Zamek w Tworkowie"], 0.0, 34.0, 0.0, ["A ruin since the great fire of 1931. Go in under the arches, climb the tower, and mind the White Lady: she likes to play!", "Ruiny od wielkiego pożaru w 1931 roku. Przejdź pod arkadami, wejdź na wieżę i uważaj na Białą Damę: lubi się bawić!"]],
+	["south", ["The Trzeciok pond", "Staw Trzeciok"], -300.0, -36.0, -80.0, ["At the end of the avenue of lindens in the castle's park. Ducks, swans and quiet.", "Na końcu lipowej alei w zamkowym parku. Kaczki, łabędzie i cisza."]],
+	["south", ["The church in Tworków", "Kościół w Tworkowie"], -78.0, 346.0, 60.0, ["St Peter and Paul's. The lords of the castle are buried here, in painted coffins.", "Kościół św. Piotra i Pawła. Spoczywają tu dawni panowie zamku, w malowanych trumnach."]],
 ]
 const BOOK := [
 	["Racibórz had its own dukes from the 1200s. The castle is older than the town's charter.", "Racibórz miał własnych książąt od XIII wieku. Zamek jest starszy niż prawa miejskie."],

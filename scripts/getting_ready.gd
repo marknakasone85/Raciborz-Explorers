@@ -106,6 +106,10 @@ func _go() -> void:
 			_put(m, true))
 	for n: String in Made.CODES:
 		steps.append(func() -> void: _put(mat_of.call(Made.shader(n))))
+	steps.append(func() -> void:                         # a real head (heads.gd)
+		var h := Node3D.new()
+		_world.add_child(h)
+		preload("res://scripts/heads.gd").put(h, {"who": "m1", "skin": Color(0.8, 0.6, 0.5), "hair": Color(0.2, 0.15, 0.1), "bald": false, "hat": 9.0, "beard": 0.4, "tash": false}, 1))
 	steps.append(func() -> void: pass)
 	var worst := 0
 	for i in steps.size():

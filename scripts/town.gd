@@ -34,6 +34,8 @@ const Sights := preload("res://scripts/sights.gd")
 const Reserve := preload("res://scripts/reserve.gd")
 const Rails := preload("res://scripts/rails.gd")
 const Finds := preload("res://scripts/finds.gd")
+const TownWalls := preload("res://scripts/walls.gd")
+const Castle := preload("res://scripts/castle.gd")
 const Maluch := preload("res://scripts/maluch.gd")
 const House := preload("res://scripts/house.gd")
 const Stars := preload("res://scripts/stars.gd")
@@ -66,6 +68,7 @@ var level_name := ""             # which of LEVELS is being played, if any
 var map := "centre"              # which map book: "centre" (the town) or "east" (Obora, Brzezie, the Widok hill: phase 2), with --map=east
 ## Places to jump to in the eastern map (keys 1-9 there), in its own metres: it counts from x 2800, z 1200 of the town's
 ## The woods in the north (tools/north.py)
+const SOUTH_PLACES := [["Tworków", 2.0, 60.0, 0.0], ["The church", -72.0, 340.0, 60.0]]          # (tools/south.py)
 const NORTH_PLACES := [["Łężczok", 44.0, 62.0, -90.0], ["Rudy", 222.0, 28.0, 90.0]]
 const EAST_PLACES := [
 	["The long bridge over the Ulga canal", -545.0, -1265.0, 99.0], ["Obora", -155.5, -1141.0, 120.0], ["The canal allotments", -500.0, 280.0, -135.0],
@@ -95,6 +98,8 @@ var wardrobe: Node3D               # your clothes, and how cold you are (wardrob
 var decor: Node3D                  # things for the flat (decor.gd)
 var playground: Node3D             # Park Roth: swings, hopscotch, tag (playground.gd)
 var reserve: Node3D                # Łężczok, on the northern map (reserve.gd)
+var walls: Node3D                  # what's left of the town wall (walls.gd)
+var castle: Node3D                 # Tworków, on the southern map (castle.gd)
 var rails: Node3D                  # the little railway of Rudy, there too (rails.gd)
 var sights: Node3D                 # the Matka Polka monument, the stained glass (sights.gd)
 var finds: Node3D                  # small surprises among the blocks of flats (finds.gd)
@@ -139,7 +144,7 @@ func _ready() -> void:
 	var t0 := Time.get_ticks_msec()
 	_tick_at = t0
 	map = str(Settings.arg("map", Net.cfg.get("map", "centre")))
-	if not map in ["centre", "east", "north"]:
+	if not map in ["centre", "east", "north", "south"]:
 		map = "centre"
 	_read()
 	_tick("_read()")
@@ -287,6 +292,13 @@ func _ready() -> void:
 		add_child(rails)
 		rails.build()
 		_tick("north")
+	elif map == "south":
+		castle = Castle.new()                                              # Tworków: the ruin, the park, the church
+		castle.name = "Castle"
+		castle.town = self
+		add_child(castle)
+		castle.build()
+		_tick("south")
 	else:
 		dam = Dam.new()
 		dam.name = "Dam"
@@ -306,7 +318,7 @@ func _ready() -> void:
 		add_child(ranch)
 		ranch.build()
 		_tick("ranch.build()")
-	if map != "north":
+	if not map in ["north", "south"]:
 		fishing = Fishing.new()
 		fishing.name = "Fishing"
 		fishing.town = self
@@ -354,6 +366,11 @@ func _ready() -> void:
 		finds.town = self
 		add_child(finds)
 		finds.build()
+		walls = TownWalls.new()
+		walls.name = "Walls"
+		walls.town = self
+		add_child(walls)
+		walls.build()
 		_tick("playground.build()")
 	critters = Critters.new()
 	critters.name = "Critters"
@@ -464,7 +481,7 @@ func _shell_place() -> Array:
 
 
 func places() -> Array:
-	return PLACES if map == "centre" else (EAST_PLACES if map == "east" else NORTH_PLACES)
+	return PLACES if map == "centre" else (EAST_PLACES if map == "east" else (NORTH_PLACES if map == "north" else SOUTH_PLACES))
 
 
 func go_to(i: int) -> void:
@@ -627,7 +644,7 @@ func floor_at(x: float, z: float) -> float:
 			return q
 	if sowa != null:
 		y = maxf(y, sowa.floor_in(x, z))
-	for h: Node3D in [museum, geo, fishing, playground, reserve, rails] + houses:
+	for h: Node3D in [museum, geo, fishing, playground, reserve, rails, castle] + houses:
 		if h != null:
 			y = maxf(y, h.floor_in(x, z))
 	if rooms != null and x > 25.0 and x < 60.0 and z < -445.0 and z > -482.0:          # (the brewery's hall)
@@ -670,7 +687,7 @@ func _walk_decks() -> void:
 	if map == "haiti":                   # the jetty
 		_floors = [[head["decks"][0], Rect2(-4.0, -394.0, 8.0, 80.0)]]
 		return
-	if map in ["grom", "north"]:
+	if map in ["grom", "north", "south"]:
 		return
 	if map == "volhynia":                # the bridge over the Bug
 		_floors = [[head["decks"][0], Rect2(-472.0, 34.0, 84.0, 12.0)]]
@@ -1166,14 +1183,14 @@ func _plants() -> void:
 			spots.append(Transform3D(Basis(Vector3.UP, float(h % 628) / 100.0).scaled(Vector3(s, s * (0.9 + float(h % 23) / 100.0), s)), Vector3(t[0], height(t[0], t[1]) - 0.05, t[1])))
 		var groups := {}
 		var far: float = {1241: 620.0}.get(year, 1100.0)
-		if map in ["east", "north"]:       # out east the woods are thick: whole trees near you, simple ones further off
+		if map in ["east", "north", "south"]:       # out east the woods are thick: whole trees near you, simple ones further off
 			far = 110.0
 		if map == "haiti":                   # (the forest up in the hills the same; the palms are few)
 			far = 90.0 if k == 2 else 420.0
 		for q: Array in _many(Trees.tree_mesh(biome(), k), spots, TREE_TILE if far > 400.0 else 200.0, far):
 			groups[q[0]] = true
 		_tree_groups.append(groups.keys())
-		if map in ["east", "north"] or (map == "haiti" and k == 2):
+		if map in ["east", "north", "south"] or (map == "haiti" and k == 2):
 			var simple := {}
 			for q: Array in _many(_far_tree(k), spots, 200.0, 1100.0):
 				simple[q[0]] = true

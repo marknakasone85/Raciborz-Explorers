@@ -20,7 +20,7 @@ func facts() -> void:
 		var hole: String = (w[1] as String).substr(w[2], w[3])
 		if hole.length() != int(w[3]) or hole in w[4]:
 			ok(false, "%s: the hole's wrong" % w[1])
-	ok(S.Data.LIST.size() == 22 and S.all_stamps().size() == 38, "%d signs, %d stamps, %d words" % [S.Data.LIST.size(), S.all_stamps().size(), W.size()])
+	ok(S.Data.LIST.size() == 23 and S.all_stamps().size() == 39, "%d signs, %d stamps, %d words" % [S.Data.LIST.size(), S.all_stamps().size(), W.size()])
 	ok(not S.full() and S.have() == 0, "an empty book")
 	for id: String in S.Data.LIST:
 		var had: Array = S.stamps()

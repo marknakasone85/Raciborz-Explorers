@@ -298,7 +298,12 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 - **The matchstick bridge**, Pan Leszek's table by the Zamkowy bridge: three bridges, for the Maluch, the bus and the steam engine. It's worked out for real, so squares fold and triangles hold.
 - **The owner's list of sights** *(asked, 26 December 2026)*, checked one by one: added St Paschal's, the Pentecostal church, the Pieczka square and the castle park (where they are: OpenStreetMap). The Enchanted Garden of 2012 is a green labyrinth, about 270 m north of our maze and just off the map: the maze stands for it. Everything else on the list was in already.
 
-**Next, each with its own game** *(suggested, in this order)*:
+- **The prison tower, the town wall, the White Lady** *(asked, 27 December 2026)*. The tower: Pan Baltazar's round by lantern light, "what's different?", then the roof and the watchman's horn. The wall: eight pieces, a clay tile on each to rub over with a crayon, the ring on the old plan, Pani Cecylia's bricks (the Polish and the Wendish bond).
+  Tworków: a map of its own in the south, the ruin with its real outline, hide-and-seek with a candle that turns blue, a tower to climb, Pan Wincenty's clock ("wpół do czwartej"). Sources: R. Turakiewicz in *Eunomia* 1(96)/2019 (everything about the wall), OpenStreetMap (where things are), zabytek.pl, slaskie.travel, Polish Wikipedia (Tworków).
+
+- **Faces and bodies like real people's** *(asked, 27 December 2026)*: the heads of the big game (MakeHuman, CC0), mixed into 31 of our own: friendlier, with six children's heads, six young ones for you, grandmas with buns and grandpas without hair. They blink, and their mouths move when they talk to you. Arms and legs bend in one piece. Siostra Maria has a habit and a veil, and each of the Three Kings his own colour and face.
+
+**What was planned for these three** *(done)*:
 
 | Place | What you'd do there | What's true |
 |---|---|---|
@@ -306,4 +311,4 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 | **The town walls** | Find the pieces that are left, and draw the line between them on the map | a piece stands by the tower |
 | **Tworków's castle** (off the map) | A hide-and-seek for the White Lady, who only wants to play | a ruin since the fire of 1931, with a rebuilt clock tower |
 
-More small surprises whenever somebody in the town has an idea: a line in SPOTS or GNOME of `finds.gd`, a `_make_x`, a line in DO and ALL.
+**Next:** nothing fixed. The best ideas now come from the people in the town. More small surprises whenever somebody in the town has an idea: a line in SPOTS or GNOME of `finds.gd`, a `_make_x`, a line in DO and ALL.

@@ -140,7 +140,12 @@ func _look(f: Node3D, id: String, s: int) -> void:
 		grey.albedo_color = Color(0.30, 0.25, 0.18, 0.36)
 		grey.roughness = 1.0
 	for m: Node in f.find_children("*", "MeshInstance3D", true, false):
-		(m as MeshInstance3D).material_overlay = grey
+		(m as MeshInstance3D).material_overlay = grey if m != f._real else null          # (not over a real head: it would show the cards its hair is painted on)
+	if f._real:                                                        # dust on the face, hair that nobody has cut
+		f._real.set_instance_shader_parameter("skin", Color(0.60, 0.44, 0.34) if s < 5 else Color(0.78, 0.58, 0.46))
+		f._real.set_instance_shader_parameter("beard", 0.0 if id == "lucyna" else (1.0 if s < 5 else 0.12))
+		f._real.set_instance_shader_parameter("hair", {"heniek": Color(0.46, 0.42, 0.36), "zbyszek": Color(0.26, 0.20, 0.15), "lucyna": Color(0.62, 0.60, 0.57), "rudi": Color(0.62, 0.30, 0.13)}[id])
+		preload("res://scripts/heads.gd").hat(f, 0.196 if s < 5 or id != "lucyna" else 9.0)
 	var n := Node3D.new()
 	f._head.add_child(n)
 	f.set_meta("rough", n)
@@ -148,7 +153,7 @@ func _look(f: Node3D, id: String, s: int) -> void:
 	var she := id == "lucyna"
 	if s < 5:
 		var hair: Color = {"heniek": Color(0.46, 0.42, 0.36), "zbyszek": Color(0.26, 0.20, 0.15), "lucyna": Color(0.62, 0.60, 0.57), "rudi": Color(0.62, 0.30, 0.13)}[id]
-		if not she:                                                    # a beard that's grown as it liked
+		if not she and f._real == null:                                # a beard that's grown as it liked
 			for i in 60:
 				var a := (float(i % 15) / 14.0 - 0.5) * 2.9
 				var y := 0.088 - 0.020 * float(i / 15)

@@ -83,11 +83,11 @@ func _on(f: Node3D, bone: Node3D, what: Callable) -> void:
 
 
 static func _crown(k: Kit) -> void:
-	k.turn(Vector3(0, 0.215, 0), [[0.135, 0.0], [0.141, 0.05], [0.135, 0.05]], Color(0.95, 0.75, 0.25), Kit.METAL, 24, Vector2(0.92, 1.08))
+	k.turn(Vector3(0, 0.206, -0.002), [[0.135, 0.0], [0.141, 0.05], [0.135, 0.05]], Color(0.95, 0.75, 0.25), Kit.METAL, 24, Vector2(0.84, 0.99))
 	for i in 8:
 		var a := TAU * i / 8.0
-		k.limb([Vector3(cos(a) * 0.130, 0.255, sin(a) * 0.146), Vector3(cos(a) * 0.142, 0.36, sin(a) * 0.158)], [0.018, 0.004], Color(0.95, 0.75, 0.25), Kit.METAL, 6)
-		k.ball(Vector3(cos(a) * 0.137, 0.24, sin(a) * 0.154), Vector3.ONE * 0.011, [Color(0.85, 0.1, 0.2), Color(0.1, 0.4, 0.85), Color(0.1, 0.65, 0.3)][i % 3], Kit.GLAZE, 8)
+		k.limb([Vector3(cos(a) * 0.119, 0.246, sin(a) * 0.134), Vector3(cos(a) * 0.130, 0.350, sin(a) * 0.146)], [0.018, 0.004], Color(0.95, 0.75, 0.25), Kit.METAL, 6)
+		k.ball(Vector3(cos(a) * 0.125, 0.231, sin(a) * 0.142), Vector3.ONE * 0.011, [Color(0.85, 0.1, 0.2), Color(0.1, 0.4, 0.85), Color(0.1, 0.65, 0.3)][i % 3], Kit.GLAZE, 8)
 
 
 static func _star(k: Kit) -> void:                                    # a big star on a pole
@@ -132,7 +132,7 @@ func _parade() -> void:
 		var f := _put("hussar", i)
 		add.call(f, 4.6 if i % 2 == 0 else 0.0, -1.3 if i % 2 == 0 else 1.3, ["The winged hussars, as at Vienna in 1683", "Husaria, jak pod Wiedniem w 1683 roku"])
 	for i in 3:
-		var f := _put("king", i)
+		var f := _put(["kacper", "melchior", "baltazar"][i], i)
 		_on(f, f._head, _crown)
 		add.call(f, 4.4 if i == 0 else 1.9, 0.0, ["Caspar, Melchior and Balthazar", "Kacper, Melchior i Baltazar"])
 	var w := _put(P["walenty"]["kind"], P["walenty"]["n"], "old")
