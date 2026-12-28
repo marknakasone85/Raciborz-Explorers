@@ -16,7 +16,7 @@ const LIST := [
 	["centre", ["The Piast castle", "Zamek Piastowski"], 48.0, -392.0, 8.0, ["The dukes of Racibórz lived here. The chapel of St Thomas is open.", "Tu mieszkali książęta raciborscy. Kaplica św. Tomasza jest otwarta."]],
 	["centre", ["The castle brewery", "Browar Zamkowy"], 44.5, -450.5, -30.0, ["Great copper kettles. There's been a brewery here since at least 1567.", "Wielkie miedziane kotły. Browar działał tu już w 1567 roku."]],
 	["centre", ["The old open-air theatre", "Stary amfiteatr"], -26.4, -357.4, -105.0, ["A little open-air theatre by the river. Pan Gustaw plays with his puppets here.", "Mały amfiteatr nad rzeką. Pan Gustaw pokazuje tu teatrzyk kukiełek."]],
-	["centre", ["The H2Ostróg pools", "Baseny H2Ostróg"], -19.0, -645.6, -55.0, ["The outdoor pools behind the castle: slides, a water castle, lily pads and a wave to surf on.", "Letnie baseny za zamkiem: zjeżdżalnie, wodny zamek, liście lilii i fala do surfowania."]],
+	["centre", ["The H2Ostróg pools", "Baseny H2Ostróg"], -19.0, -645.6, -55.0, ["Behind the castle. The indoor pools are open all year. From April to September there are slides, a water castle and lily pads outside, too.", "Za zamkiem. Kryta pływalnia działa cały rok, a od kwietnia do września czekają też zjeżdżalnie, wodny zamek i liście lilii na dworze."]],
 	["centre", ["The science centre SOWA", "Centrum nauki SOWA"], -1041.0, 868.0, 90.0, ["Racibórz has a small science centre: everything in it may be touched.", "Racibórz ma małe centrum nauki. Wszystkiego wolno tu dotykać."]],
 	["centre", ["The observatory", "Obserwatorium"], -980.0, 886.0, 0.0, ["A yellow wooden house that has listened to the Earth since 1929.", "Żółty drewniany dom, który od 1929 roku słucha Ziemi."]],
 	["centre", ["The station", "Dworzec"], 401.0, 241.0, 58.0, ["The new station, open since 2024.", "Nowy dworzec, otwarty w 2024 roku."]],
@@ -67,7 +67,7 @@ const BOOK := [
 static var arrive: Array = []             # where to stand when the other map has loaded
 
 
-static func near(map: String, p: Vector3, been: Array, n: int, summer := true) -> Array:
-	var l: Array = LIST.filter(func(q: Array) -> bool: return q[0] == map and not q[1][0] in been and (summer or not "H2O" in str(q[1][0])))
+static func near(map: String, p: Vector3, been: Array, n: int) -> Array:
+	var l: Array = LIST.filter(func(q: Array) -> bool: return q[0] == map and not q[1][0] in been)
 	l.sort_custom(func(a: Array, b: Array) -> bool: return Vector2(a[2] - p.x, a[3] - p.z).length() < Vector2(b[2] - p.x, b[3] - p.z).length())
 	return l.slice(0, n)

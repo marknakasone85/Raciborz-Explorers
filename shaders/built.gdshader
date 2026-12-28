@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley;
 uniform sampler2D noise_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float snow = 0.0;          // on whatever lies flat (fronts.gd)
 varying vec3 wp;
 varying vec3 wn;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = mat3(MODEL_MATRIX) * NORMAL; }
@@ -28,6 +29,7 @@ void fragment() {
 		vec3 g3 = (VIEW_MATRIX * vec4(ax * sl.x + ay * sl.y, 0.0)).xyz;
 		NORMAL = normalize(N - (g3 - N * dot(g3, N)) * near);
 	}
+	c = mix(c, vec3(0.74, 0.78, 0.84), smoothstep(0.5, 0.8, wn.y) * snow);
 	ALBEDO = c;
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.35;

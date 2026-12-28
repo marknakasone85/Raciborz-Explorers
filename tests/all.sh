@@ -23,6 +23,7 @@ rm -f $O/*.txt(N) $O/_*.out(N)
   for p in klasy tag rides turnips reach; do echo "10_$p|--test=play10 --part=$p"; done
   for p in hide oak train slack handcar tower lines; do echo "13_$p|--test=play13 --map=north --part=$p"; done; echo "13_trip|--test=play13 --part=trip"; echo "away_n|--test=away --map=north"
   for p in tower bricks rub ring; do echo "14_$p|--test=play14 --part=$p"; done; for p in dama dama2 dama3 clock climb lost places; do echo "14_$p|--test=play14 --map=south --part=$p"; done; echo "14_trip|--test=play14 --part=trip"; echo "away_s|--test=away --map=south"; echo "14_across|--test=runside --map=east --part=across"
+  for p in winter dive water tube puddles; do echo "15_$p|--test=play15 --part=$p"; done
   for p in crane glass bridge finds ways; do echo "12_$p|--test=play12 --part=$p"; done
   for p in begin end empty home; do echo "11_$p|--test=story --story --part=$p"; done
   echo "9_signs_e|--test=play9 --part=signs --map=east"

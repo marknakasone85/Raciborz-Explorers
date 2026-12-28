@@ -23,7 +23,7 @@ func _ready() -> void:
 		var c: Vector2i = town.ways.cell(p.x, p.z)
 		var gap: float = town.ways._mid(town.ways._open(c)).distance_to(q[1])
 		var at_: String = town.rooms.inside(p + Vector3.UP * 0.5) if town.rooms else ""
-		if at_ in ["sowa", "museum", "geo"] or at_.begins_with("house_"):          # (in one of our own houses: in by the door, ways.gd)
+		if at_ in ["sowa", "museum", "geo", "aqua"] or at_.begins_with("house_"):          # (in one of our own houses: in by the door, ways.gd)
 			gap = 0.0
 			house = false
 		var ok: bool = not house and not town.walker.shut_in() and gap < 5.0 and end < 200.0 and (town.walker.fits(p) or town.life.folk.has(q[0]))

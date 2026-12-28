@@ -81,6 +81,7 @@ static func holes(year: int) -> Array:
 		out.append(Chapel.hole())
 	out.append(preload("res://scripts/museum.gd").hole())
 	out.append_array(load("res://scripts/house.gd").holes())
+	out.append_array(load("res://scripts/aqua.gd").holes())
 	if shops_open(year):
 		for k: String in SHOPS:
 			var c := shop_plan(k)
@@ -169,7 +170,7 @@ static func cut(b: PackedByteArray, key: String, doors: Array, town_: Node3D) ->
 				left.append_array(tri)
 		more = left
 		var half: float = float(d[2]) * 0.5
-		var top: float = town_.height(p.x, p.y) + float(d[3])
+		var top: float = _top(d, town_)
 		var al: Vector2 = d[1]
 		var s := func(q: PackedFloat32Array) -> float: return (Vector2(q[0], q[2]) - p).dot(al)
 		for tri: Array in todo:
@@ -198,6 +199,11 @@ static func cut(b: PackedByteArray, key: String, doors: Array, town_: Node3D) ->
 	return out
 
 
+## How high a doorway goes: so much above the ground, or up to a height of its own (a fifth number: where the ground's been dug away)
+static func _top(d: Array, town_: Node3D) -> float:
+	return float(d[4]) if d.size() > 4 else town_.height((d[0] as Vector2).x, (d[0] as Vector2).y) + float(d[3])
+
+
 ## Is this triangle part of the wall a doorway goes through?
 static func _in_way(tri: Array, d: Array, town_: Node3D) -> bool:
 	var p: Vector2 = d[0]
@@ -213,7 +219,7 @@ static func _in_way(tri: Array, d: Array, town_: Node3D) -> bool:
 		lo = minf(lo, q.dot(al))
 		hi = maxf(hi, q.dot(al))
 		low = minf(low, q3.y)
-	return hi > -float(d[2]) * 0.5 and lo < float(d[2]) * 0.5 and low < town_.height(p.x, p.y) + float(d[3])
+	return hi > -float(d[2]) * 0.5 and lo < float(d[2]) * 0.5 and low < _top(d, town_)
 
 
 ## The part of a flat shape where how() is above nought
@@ -265,6 +271,8 @@ func inside(p: Vector3) -> String:
 func name_of(k: String) -> String:
 	if k == "sowa":
 		return "The science centre SOWA"
+	if k == "aqua":
+		return "The indoor pools"
 	if k == "museum":
 		return "The museum"
 	if k.begins_with("house_"):

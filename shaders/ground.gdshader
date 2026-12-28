@@ -10,6 +10,7 @@ uniform float half_size = 1200.0;
 uniform float river = 3.0;
 uniform float snow = 0.0;          // the season (scripts/town.gd set_season): snow lying, and grass gone dry
 uniform float dry = 0.0;
+uniform float wet = 0.0;           // it rained in the night: puddles on whatever's hard (town.gd puddle() does the same sum)
 uniform float rynek = 0.0;         // the market square as rebuilt in 2026 (scripts/rynek.gd): sandstone in the middle, dark bands
 uniform float old_streets = 0.0;   // before asphalt (1920 to 1945): stone setts instead
 varying vec3 wp;
@@ -145,11 +146,23 @@ void fragment() {
 	float lies = snow * smoothstep(0.25, 0.55, n1.r * 0.6 + n0.g * 0.6 - as * 0.55 - k * 0.25 + 0.2);          // snow: thinner where people walk and drive
 	col = mix(col, vec3(0.70, 0.74, 0.80) * (0.88 + 0.14 * n2.g), lies);
 	rough = mix(rough, 0.8, lies);
+	float pud = 0.0;
+	if (wet > 0.0) {
+		float hard = clamp(max(max(as, k), max(cb, max(y, d))), 0.0, 1.0);
+		float lo = 0.90 - 0.26 * wet;
+		float pm = texture(noise_tex, wp.xz * 0.047 + 0.17).r;
+		pud = smoothstep(lo, lo + 0.018, pm) * smoothstep(0.6, 0.9, hard) * step(river + 0.6, wp.y);
+		col *= 1.0 - 0.28 * wet * smoothstep(lo - 0.22, lo, pm);
+		rough = mix(rough, rough * 0.72, wet * hard);
+		col = mix(col, col * 0.42, pud);
+		rough = mix(rough, 0.035, pud);
+	}
 	ALBEDO = col;
 	ROUGHNESS = rough;
-	SPECULAR = 0.25;
+	SPECULAR = mix(0.25, 0.55, pud);
 	if (near > 0.0) {
 		sl = mix(sl, (r1.rg - 0.5) * 0.35, lies);
+		sl *= 1.0 - 0.97 * pud;
 		vec3 N = normalize(NORMAL);
 		vec3 g3 = (VIEW_MATRIX * vec4(sl.x, 0.0, sl.y, 0.0)).xyz;
 		NORMAL = normalize(N - (g3 - N * dot(g3, N)) * near);

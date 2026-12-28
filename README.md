@@ -24,11 +24,12 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 | ![A bridge made of matches](previews/matches.jpg) | ![How many children does it take to hug the Sobieski Oak?](previews/oak.jpg) |
 | ![The playground in Park Roth](previews/playground.jpg) | ![Puppets in the old theatre](previews/puppets.jpg) |
 | ![Some of the people you'll meet](previews/people.jpg) | ![The White Lady's castle in Tworków](previews/tworkow.jpg) |
+| ![Swimming out of the hall into the snow](previews/pool.jpg) | ![Puddles after a rainy night](previews/rain.jpg) |
 | ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
 
 ## What there is to do
-- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, watching birds from a hide, driving a steam engine, building a bridge out of matches, fishing (through the ice, too), riding, swimming, slides and surfing.
-- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools, the Matka Polka monument, the ponds of Łężczok, the little railway of Rudy, the eight last pieces of the town wall and the castle ruin of Tworków.
+- **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, watching birds from a hide, driving a steam engine, building a bridge out of matches, fishing (through the ice, too), riding, swimming, slides, diving for rings and surfing.
+- **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools (indoors all year, slides outside from April to September), the Matka Polka monument, the ponds of Łężczok, the little railway of Rudy, the eight last pieces of the town wall and the castle ruin of Tworków.
 - **Small surprises among the blocks of flats:** ten of them, off the beaten track. One moves every night.
 - **An old legend:** puppets by the Oder show how Emma got away from the Turnip Counter, and how Racibórz got its name.
 - **A stamp book:** 39 stamps of Racibórz and of famous Poles, and a big surprise when it's full.

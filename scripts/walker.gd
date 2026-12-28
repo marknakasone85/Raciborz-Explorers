@@ -458,5 +458,7 @@ func _physics_process(dt: float) -> void:
 	_bob += pace() * dt * 1.9
 	if int(_bob / PI) != was and is_on_floor():
 		Sfx.at(town.underfoot(), global_position)
+		if town.prints:
+			town.prints.stepped()
 	_lag = _lag.lerp(Vector3.ZERO, minf(1.0, 11.0 * dt))
 	cam.position = Vector3(0, 1.66 + sin(_bob * 2.0) * 0.022 * minf(1.0, pace() / 3.0), 0) + global_basis.inverse() * _lag

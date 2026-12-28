@@ -46,6 +46,7 @@ var _bucket_t := 0.0
 var _pour: CPUParticles3D
 var _edge := 0.0
 var _was_wet := false
+var _palms: MeshInstance3D
 var _stroke := 0.0
 var _told_run := 0.0
 var _t := 0.0
@@ -103,6 +104,14 @@ func inside(p: Vector3) -> bool:
 
 func ground(x: float, z: float) -> Vector3:
 	return Vector3(x, town.floor_at(x, z), z)
+
+
+var _paved: Array[ShaderMaterial] = []
+func season(s: String) -> void:                        # snow on the paving, and nobody's palm trees out in it
+	for m in _paved:
+		m.set_shader_parameter("snow", 1.0 if s == "winter" else 0.0)
+	if _palms:
+		_palms.visible = s in ["summer", "autumn"]
 
 
 static func _mat(which: String) -> ShaderMaterial:
@@ -184,7 +193,8 @@ func _pools() -> void:
 				boxes.append([Vector3(q.get_center().x, Y - 0.2, q.get_center().y), Vector3(q.size.x, 0.4, q.size.y)])
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = _mat("paving")
+	_paved.append(_mat("paving"))
+	mi.material_override = _paved[0]
 	add_child(mi)
 	st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -196,6 +206,7 @@ func _pools() -> void:
 	grey.set_shader_parameter("c", Vector3(0.40, 0.41, 0.43))
 	grey.set_shader_parameter("size", Vector2(0.4, 0.2))
 	mi.material_override = grey
+	_paved.append(grey)
 	add_child(mi)
 	st = SurfaceTool.new()                                        # the basins
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -343,8 +354,9 @@ static func _drop() -> Mesh:
 
 
 ## Something falls in
-func splash(at: Vector3, big := 1.0) -> void:
-	Sfx.at("splash", at)
+func splash(at: Vector3, big := 1.0, water := true) -> void:          # (water false: snow, or a puddle: just where it says)
+	if water:
+		Sfx.at("splash", at)
 	var p := CPUParticles3D.new()
 	p.one_shot = true
 	p.explosiveness = 0.95
@@ -359,7 +371,7 @@ func splash(at: Vector3, big := 1.0) -> void:
 	p.emission_sphere_radius = 0.35
 	p.mesh = _drop()
 	add_child(p)
-	p.global_position = Vector3(at.x, W + 0.05, at.z)
+	p.global_position = Vector3(at.x, W + 0.05, at.z) if water else at
 	p.emitting = true
 	get_tree().create_timer(1.6).timeout.connect(p.queue_free)
 
@@ -369,7 +381,7 @@ func curve(id: String) -> Curve3D:
 	if not curves.has(id):
 		var c := Curve3D.new()
 		c.bake_interval = 0.4
-		var p: Array = SLIDES[id][0]
+		var p: Array = SLIDES[id][0] if id != "tube" else town.aqua.tube_points()
 		for i in p.size():
 			var t: Vector3 = ((p[mini(p.size() - 1, i + 1)] as Vector3) - (p[maxi(0, i - 1)] as Vector3)) / 6.0
 			c.add_point(p[i], -t, t)
@@ -389,13 +401,13 @@ func along(id: String, s: float) -> Transform3D:
 	return Transform3D(Basis(side, side.cross(d), -d), c.sample_baked(s, true))
 
 
-func _slides() -> void:
+func _slides() -> void:                    # (after aqua.gd: town.gd)
 	var steel := Color(0.62, 0.64, 0.66)
 	var k := Kit.new()
-	for id: String in SLIDES:
-		var q: Array = SLIDES[id]
+	for id: String in SLIDES.keys() + ["tube"]:                        # (the last one's indoors: aqua.gd)
+		var q: Array = SLIDES[id] if id != "tube" else [[], 0.62, Color(0.96, 0.46, 0.10), 1]
 		var half: float = q[1]
-		var high := 0.55 if id != "red" else 0.95
+		var high: float = {"red": 0.95, "tube": 0.70}.get(id, 0.55)
 		var prof: Array = [Vector2(-half - 0.10, high - 0.03), Vector2(-half - 0.05, high), Vector2(-half, high - 0.03), Vector2(-half * 0.98, high * 0.35), Vector2(-half + 0.22, 0.03)]
 		var lanes: int = q[3]
 		for i in range(1, lanes):
@@ -628,9 +640,11 @@ func _things() -> void:
 			for e: Vector2 in [Vector2(-0.18, -0.18), Vector2(0.18, -0.18), Vector2(-0.18, 0.18), Vector2(0.18, 0.18)]:
 				k.tube([c + Vector3(e.x, 0, e.y), c + Vector3(e.x, 0.43, e.y)], 0.016, Color(0.22, 0.23, 0.25), Kit.PAINT, 6)
 		boxes.append([o + Vector3.UP * 0.5, Vector3(0.9, 1.0, 0.9)])
+	var pk := Kit.new()
 	for q: Vector2 in [Vector2(-5.6, -634.0), Vector2(-15.8, -653.4), Vector2(-15.8, -632.0), Vector2(-69.0, -683.0)]:
-		_palm(k, q)
+		_palm(pk, q)
 		boxes.append([Vector3(q.x, Y + 1.0, q.y), Vector3(0.7, 2.0, 0.7)])
+	_palms = pk.put(self)
 	for i in 7:                                                    # loungers by the big pool and by the other one
 		_lounger(k, Vector2(-45.0 + i * 2.6, -644.6), PI, [Color(0.95, 0.95, 0.93), Color(0.96, 0.80, 0.30), Color(0.36, 0.62, 0.84)][i % 3])
 	for i in 5:
@@ -852,6 +866,8 @@ func _bathe() -> void:
 
 # ------------------------------------------------------------------ in the water
 func wet(p: Vector3) -> bool:
+	if town.aqua and p.x > -20.0 and p.x < 4.0 and town.aqua.wet(p):
+		return true
 	if p.y > W - 0.72 or p.x > -20.0 or p.x < -66.5:
 		return false
 	for id: String in ["big", "lanes", "rec"]:
@@ -865,6 +881,8 @@ func swim(w: CharacterBody3D, want: Vector3, fast: bool, dt: float) -> bool:
 	if not wet(w.global_position):
 		if _was_wet:
 			_was_wet = false
+			if town.prints:
+				town.prints.soak()
 			_edge = 0.0
 		return false
 	if not _was_wet:
@@ -889,7 +907,7 @@ func swim(w: CharacterBody3D, want: Vector3, fast: bool, dt: float) -> bool:
 		for far_: float in [0.7, 1.0]:
 			for turn: float in [0.0, 0.5, -0.5, 1.0, -1.0]:              # (at a slant too)
 				var p := w.global_position + out.rotated(Vector3.UP, turn) * far_
-				if floor_in(p.x, p.z) == Y and w.fits(Vector3(p.x, Y + 0.05, p.z)):
+				if (floor_in(p.x, p.z) == Y or town.aqua and town.aqua.deck(p)) and w.fits(Vector3(p.x, Y + 0.05, p.z)):
 					var old := w.global_position
 					w.global_position = Vector3(p.x, Y + 0.04, p.z)
 					w._lag = old - w.global_position

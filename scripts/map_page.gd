@@ -91,8 +91,7 @@ func choose(i: int) -> void:
 		return
 	var q: Array = _pins[i]
 	v.add_child(UI.text(Words.pick(q[1]), 32))
-	var shut: bool = "H2O" in str(q[1][0]) and not town.life.is_open("pools")
-	var says: Array = town.life.Year.SAYS["pools"] if shut else q[5]
+	var says: Array = q[5]
 	v.add_child(UI.text(Words.pick(says), 23, UI.INK, 720))
 	Sfx.read(Words.pick(q[1]) + ". " + Words.pick(says))
 	var h := UI.row(14)
@@ -103,7 +102,7 @@ func choose(i: int) -> void:
 			town.life.lead([q[1], Vector3(q[2], town.floor_at(q[2], q[3]), q[3])]), UI.GOLD, 25, 62)
 		b.name = "Way"
 		h.add_child(b)
-	if q[4] != null and not shut and (q[0] == town.map or not Net.is_online()):
+	if q[4] != null and (q[0] == town.map or not Net.is_online()):
 		var b := UI.button(Words.two("Take me there", "Zabierz mnie tam"), go.bind(i), UI.GREEN, 25, 62)
 		b.name = "Go"
 		h.add_child(b)

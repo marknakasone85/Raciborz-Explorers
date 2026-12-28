@@ -712,9 +712,6 @@ func _bus() -> void:
 			town.bus.ride(q), UI.GREEN if far else UI.SKY, 24, 56)
 		b.name = "To_" + str(q[1][1]).get_slice(":", 0)
 		b.disabled = far and Net.is_online()
-		if q[1][1] == "Baseny H2Ostróg" and not town.life.is_open("pools"):
-			b.text = Words.two("The pools: shut until 1 June", "Baseny: zamknięte do 1 czerwca")
-			b.disabled = true
 		b.custom_minimum_size.x = 520
 		g.add_child(b)
 	Sfx.read(Words.two("Where to?", "Dokąd jedziemy?"))

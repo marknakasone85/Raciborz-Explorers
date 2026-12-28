@@ -42,6 +42,9 @@ const LIST := {
 		"hi": ["Hi!", "Hej!"], "gift": ["Surfers' breakfast. My mum fries them!", "Śniadanie surfera. Mama je smaży!"]},
 	"hania": {"name": "Hania", "pl": ["Hani", "Hani", "Hanią"], "at": Vector2(-20.0, -649.6), "look": 230.0, "kind": "today_w", "n": 38, "summer": Color(0.40, 0.70, 0.30), "game": "lido", "where": ["at the pools, by the lily pads", "na basenach, przy liściach lilii"], "does": ["jumps from pad to pad like a frog", "skacze po liściach jak żaba"],
 		"hi": ["Hi!", "Hej!"], "gift": ["From Grandma's garden. She puts them in jars every July.", "Z ogrodu babci. Co roku w lipcu zamyka je w słoikach."]},
+	# in the indoor pools, all year (aqua.gd)
+	"beata": {"name": "Pani Beata", "pl": ["pani Beaty", "pani Beacie", "panią Beatą"], "at": Vector2(-8.24, -673.62), "look": 180.0, "kind": "today_w", "n": 12, "summer": Color(0.10, 0.44, 0.72), "game": "aqua", "where": ["at the indoor pools", "na krytej pływalni"], "does": ["teaches swimming and diving", "uczy pływać i nurkować"],
+		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	# in the science centre, and at the reservoir
 	"iga": {"name": "Pani Iga", "pl": ["pani Igi", "pani Idze", "panią Igą"], "at": Vector2(-1032.8, 861.4), "look": 90.0, "kind": "today_w", "n": 48, "game": "sowa", "where": ["in the science centre SOWA", "w centrum nauki SOWA"], "does": ["five exhibits, three levels each", "pięć eksponatów, każdy na trzy poziomy"],
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Even scientists need something sweet!", "Naukowcy też potrzebują czegoś słodkiego!"]},
@@ -144,7 +147,7 @@ const LIST := {
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["A gingerbread heart, for whoever finds the way!", "Piernikowe serce dla kogoś, kto zawsze trafi!"]},
 }
 ## In this order on the page of friends
-const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "wiola", "weronika", "leszek", "baltazar", "cecylia", "walls", "finds", "olga", "ksawery", "klementyna", "wincenty", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
+const FRIENDS := ["feasts", "krysia", "walenty", "bolek", "ania", "hela", "stefan", "lila", "magda", "tomek", "nela", "igor", "hania", "beata", "iga", "ewa", "adam", "kasia", "wiktor", "klara", "jerzy", "sky", "grzegorz", "ruta", "dorota", "zenek", "wanda", "street", "zuzia", "antek", "gustaw", "wiola", "weronika", "leszek", "baltazar", "cecylia", "walls", "finds", "olga", "ksawery", "klementyna", "wincenty", "kuba", "roza", "jadzia", "romek", "alicja", "fryderyk", "teofil", "stach", "antoni", "history", "party", "photo", "book"]
 const OTHERS := {"feasts": {"name": ["The feasts of the year", "Święta w ciągu roku"], "where": ["all over the town", "w całym mieście"], "does": ["somebody always needs a hand", "ktoś zawsze potrzebuje pomocy"]},
 	"finds": {"name": ["Small surprises", "Małe niespodzianki"], "where": ["among the blocks of flats", "między blokami"], "does": ["ten things to find", "dziesięć rzeczy do znalezienia"]},
 	"walls": {"name": ["The old town wall", "Stary mur miejski"], "where": ["all round the old town", "wokół starego miasta"], "does": ["eight pieces to find", "osiem kawałków do znalezienia"]},

@@ -46,6 +46,7 @@ func _apply() -> void:
 	_day = life.day
 	var d := Year.at(_day)
 	town.set_season(d[2])
+	town.set_wet(Year.wet(_day))
 	if town.makers:
 		town.makers.season(d[2])
 	if town.castle:
@@ -54,6 +55,8 @@ func _apply() -> void:
 		town.reserve.season(d[2])
 	if town.playground:
 		town.playground.season(d[2])
+	if town.aqua:
+		town.aqua.season(d[2])
 	var winter: bool = d[2] == "winter"
 	var mesh := QuadMesh.new()
 	var m := StandardMaterial3D.new()
@@ -191,7 +194,7 @@ func _shut_pools() -> void:
 	add_child(_gate)
 	var k := Kit.new()
 	var r: Rect2 = Rect2(-84, -738, 80, 109)
-	for q: Array in [[Vector2(-4, -629), Vector2(-52, -629)], [Vector2(-4, -629), Vector2(-4, -656)]]:
+	for q: Array in [[Vector2(-17.5, -629), Vector2(-52, -629)], [Vector2(-17.5, -629), Vector2(-17.5, -659.4)]]:
 		var a: Vector2 = q[0]
 		var b: Vector2 = q[1]
 		var n := int(a.distance_to(b) / 2.5)
@@ -205,9 +208,9 @@ func _shut_pools() -> void:
 				k.tube([g + Vector3.UP * 1.15, (g + g2) * 0.5 + Vector3.UP * 0.95, g2 + Vector3.UP * 1.15], 0.02, Color(0.80, 0.20, 0.18), Kit.CLOTH, 6)
 		var m := (a + b) * 0.5
 		_box(_gate, Vector3(m.x, town.floor_at(m.x, m.y) + 1.0, m.y), Vector3(absf(a.x - b.x) + 0.2, 3.0, absf(a.y - b.y) + 0.2))
-	var s := Vector3(-8.0, town.floor_at(-8.0, -628.0), -628.6)
+	var s := Vector3(-20.0, town.floor_at(-20.0, -628.0), -628.6)
 	k.box(s + Vector3.UP * 1.0, Vector3(2.6, 1.2, 0.05), Color(0.12, 0.40, 0.66), Kit.PAINT, 0.01)
-	_text(_gate, "BASENY LETNIE\nzamknięte\nzapraszamy od 1 czerwca", s + Vector3(0, 1.62, 0.04), 0.0, 0.0044, Color.WHITE)
+	_text(_gate, "BASENY LETNIE\nzapraszamy od kwietnia\nKRYTA PŁYWALNIA: czynna  →", s + Vector3(0, 1.62, 0.04), 0.0, 0.0031, Color.WHITE)
 	k.put(_gate)
 
 
@@ -249,6 +252,6 @@ func _process(dt: float) -> void:
 		var inside: bool = town.rooms != null and town.rooms.inside(town.walker.global_position + Vector3.UP * 0.5) != ""
 		_fall.visible = not inside
 	_said -= dt
-	if _gate and _said <= 0.0 and Vector2(town.walker.global_position.x, town.walker.global_position.z).distance_to(Vector2(-10, -626)) < 6.0:
+	if _gate and _said <= 0.0 and Vector2(town.walker.global_position.x, town.walker.global_position.z).distance_to(Vector2(-14, -628)) < 7.0:
 		_said = 40.0
 		town.hud.tell(Year.SAYS["pools"][0], Year.SAYS["pools"][1])

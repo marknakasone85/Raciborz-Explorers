@@ -18,6 +18,7 @@ const LEARNT := {
 	"baltazar": ["how to notice what's different", "jak zauważyć, że coś się zmieniło"], "cecylia": ["why no joint may stand above another", "dlaczego spoina nie może stać nad spoiną"], "walls": ["where the old town wall ran", "którędy biegł stary mur"],
 	"klementyna": ["that not every ghost wants to frighten you", "że nie każdy duch chce straszyć"], "wincenty": ["when it's \"wpół do czwartej\"", "kiedy jest wpół do czwartej"],
 	"olga": ["how to tell a bittern from a reed", "jak odróżnić bąka od trzciny"], "ksawery": ["how to drive a steam engine", "jak prowadzi się parowóz"],
+	"beata": ["how to dive for a ring", "jak zanurkować po krążek"],
 	"wiola": ["how a monument's put together", "jak się składa pomnik"], "weronika": ["what coloured windows are made of", "z czego robi się witraże"], "leszek": ["why a triangle's stronger than a square", "dlaczego trójkąt jest mocniejszy od kwadratu"], "finds": ["what's hidden among the blocks of flats", "co się kryje między blokami"],
 	"zuzia": ["how to hop to the sky and back", "jak doskoczyć do nieba i z powrotem"], "iga": ["how light bounces off a mirror", "jak światło odbija się od lustra"], "history": ["what happened here long ago", "co się tu działo dawno temu"], "street": ["that everybody needs a friend", "że każdy potrzebuje przyjaciela"]}
 

@@ -30,7 +30,7 @@ const PL := {
 	"The Ulga canal, south": "Kanał Ulga, na południu",
 	"The bakery": "Piekarnia",
 	"The milk bar": "Bar mleczny",
-	"The photo shop": "Zakład fotograficzny", "The science centre SOWA": "Centrum nauki SOWA", "The museum": "Muzeum", "The observatory": "Obserwatorium", "The school": "Szkoła", "The Strzecha": "Strzecha", "The beekeeper's": "U pszczelarza",
+	"The photo shop": "Zakład fotograficzny", "The science centre SOWA": "Centrum nauki SOWA", "The museum": "Muzeum", "The indoor pools": "Kryta pływalnia", "The observatory": "Obserwatorium", "The school": "Szkoła", "The Strzecha": "Strzecha", "The beekeeper's": "U pszczelarza",
 	"The delicatessen": "Delikatesy",
 	"The bookshop": "Księgarnia",
 	"St James's church": "Kościół św. Jakuba",

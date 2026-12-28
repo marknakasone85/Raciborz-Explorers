@@ -2,6 +2,7 @@
 // clouds lit from the sun's side (with silver linings). Cheap enough for the radiance map.
 // The sun comes from the scene's DirectionalLight3D (LIGHT0).
 shader_type sky;
+render_mode use_half_res_pass;          // (the clouds with a body, puffs: drawn at half the size, nobody sees it in a cloud)
 
 uniform vec3 zenith_color : source_color = vec3(0.24, 0.43, 0.78);
 uniform vec3 horizon_color : source_color = vec3(0.70, 0.80, 0.90);
@@ -25,6 +26,7 @@ uniform vec3 cloud_lit : source_color = vec3(1.0, 0.98, 0.95);
 uniform vec3 cloud_dark : source_color = vec3(0.52, 0.57, 0.66);
 uniform float cloud_brightness = 1.6;
 uniform vec2 cloud_offset = vec2(0.0);
+uniform int puffs = 9;                    // so many steps through a cloud; 0: flat ones (town.gd _tune)
 uniform float overcast = 0.0;
 uniform vec3 overcast_color : source_color = vec3(0.78, 0.80, 0.83);
 
@@ -38,6 +40,53 @@ float cloud_field(vec2 p) {
 	vec4 b = texture(cloud_tex, p * 3.3 + vec2(0.37, 0.11));
 	vec4 c = texture(cloud_tex, p * 9.1 + vec2(0.71, 0.53));
 	return (a.r * 0.5 + a.b * 0.5) * 0.8 + b.g * 0.14 + c.g * 0.06;
+}
+
+// Clouds with a body (28 December 2026): flat underneath, heaped up on top, lit from the sun's side; a walk through a layer 1300 to 2300 m up
+const float LOW = 1300.0;
+const float TALL = 1000.0;
+float heap(vec3 q, float thr, bool fine) {
+	float h = clamp((q.y - LOW) / TALL, 0.0, 1.0);
+	vec2 p = q.xz / 15000.0 / cloud_scale + cloud_offset;
+	vec4 a = texture(cloud_tex, p);
+	vec4 b = texture(cloud_tex, p * 3.3 + vec2(0.37, 0.11) + h * 0.02);
+	float n = a.r * 0.50 + a.b * 0.30 + b.b * 0.20;
+	if (fine) {
+		vec4 c = texture(cloud_tex, p * 11.0 + vec2(0.71, 0.53) + h * 0.10);
+		n += (c.b - 0.62) * 0.13 * (0.4 + h) + (c.g - 0.5) * 0.05;
+	}
+	return smoothstep(0.0, 0.11, n - thr - h * h * 0.30) * smoothstep(0.0, 0.06, h);
+}
+
+vec4 heaps(vec3 d, vec3 sun, vec3 sun_col, vec3 behind) {
+	float cs = dot(d, sun);
+	float t0 = LOW / d.y;
+	float len = min(TALL / d.y, 5200.0);
+	float st = len / float(puffs);
+	float thr = 0.755 - cloud_coverage * 0.42;
+	vec3 lit = cloud_lit * sun_col * cloud_brightness * (0.52 + 0.9 * hg(cs, 0.55));
+	vec3 low_c = cloud_dark * (zenith_color * 0.55 + horizon_color * 0.65) * 0.95;
+	vec3 high_c = mix(horizon_color, vec3(1.0), 0.35) * 0.80;
+	vec3 sum = vec3(0.0);
+	float through = 1.0;
+	for (int i = 0; i < puffs; i++) {
+		vec3 q = d * (t0 + st * (float(i) + 0.5));
+		float de = heap(q, thr, true);
+		if (de > 0.01) {
+			float h = clamp((q.y - LOW) / TALL, 0.0, 1.0);
+			float s1 = heap(q + sun * 170.0, thr, false), s2 = heap(q + sun * 430.0, thr, false);
+			float shine = exp(-(s1 * 1.1 + s2 * 1.3)) * (1.0 - 0.45 * exp(-de * 3.0));
+			vec3 c = mix(low_c, high_c, h * 0.8 + 0.1) * 0.75 + lit * shine;
+			float a = 1.0 - exp(-de * st * 0.0052);
+			sum += through * a * c;
+			through *= 1.0 - a;
+			if (through < 0.03) { break; }
+		}
+	}
+	float cover = 1.0 - through;
+	vec3 c = cover > 0.001 ? sum / cover : vec3(0.0);
+	float far = smoothstep(0.03, 0.22, d.y);
+	return vec4(mix(behind, c, 0.25 + 0.75 * far), cover * cloud_opacity * smoothstep(0.02, 0.10, d.y));
 }
 
 void sky() {
@@ -55,6 +104,11 @@ void sky() {
 	col += sun_col * (hg(cs, mie_g) * 0.18 + hg(cs, 0.35) * 0.35) * mie * (0.35 + 0.65 * hor);
 	col = mix(col, haze_color * (0.92 + 0.2 * max(cs, 0.0)), clamp(haze * exp(-up * 10.0), 0.0, 1.0));
 
+	if (AT_HALF_RES_PASS) {
+		vec4 c = puffs > 0 && cloud_coverage > 0.001 && d.y > 0.02 ? heaps(d, sun, sun_col, col) : vec4(0.0);
+		COLOR = c.rgb * c.a;
+		ALPHA = c.a;
+	} else {
 	// ------------------------------------------------ below the horizon (only seen past the map's edge)
 	if (d.y < 0.0) {
 		float below = smoothstep(0.0, -0.15, d.y);
@@ -65,7 +119,11 @@ void sky() {
 
 	// ------------------------------------------------ clouds
 	float cover = 0.0;
-	if (cloud_coverage > 0.001 && d.y > 0.0) {
+	if (puffs > 0 && !AT_CUBEMAP_PASS) {
+		vec4 c = HALF_RES_COLOR;
+		cover = c.a;
+		col = col * (1.0 - c.a) + c.rgb;
+	} else if (cloud_coverage > 0.001 && d.y > 0.0) {
 		float tt = cloud_height / max(d.y, 0.05);
 		vec2 p = d.xz * tt / 16000.0 / cloud_scale + cloud_offset;
 		float n = cloud_field(p);
@@ -107,4 +165,5 @@ void sky() {
 	}
 
 	COLOR = col * sky_energy;
+	}
 }

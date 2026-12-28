@@ -32,7 +32,7 @@ func _ready() -> void:
 				said[o[0][0]] = int(said.get(o[0][0], 0)) + 1
 				if str(o[0][1]) == "" or str(o[1][1]) == "" or (o[2] is Vector3 and not (o[2] as Vector3).is_finite()):
 					ok(false, "day %d: %s" % [d, str(o)])
-				if ("pools" in o[0][0] or "H2O" in o[0][0]) and not l.is_open("pools") or "Antoni" in o[0][0] and not town.garden.growing() or "camera" in o[0][0] and q[0] < 24:
+				if "Antoni" in o[0][0] and not town.garden.growing() or "camera" in o[0][0] and q[0] < 24:
 					ok(false, "day %d, %d zł: %s" % [d, q[0], o[0][0]])
 			if town.map == "centre" and q[0] < 6 and not out.any(func(o: Array) -> bool: return "money" in o[0][0]):
 				ok(false, "day %d, %d zł: nobody says how to earn some (%s)" % [d, q[0], str(out.map(func(o: Array) -> String: return o[0][0]))])

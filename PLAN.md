@@ -97,7 +97,9 @@ lanes, a pool with jets, a paddling pool, a water playground with a castle, a wa
 - The lifeguard's three rules come first, as they do there.
 
 **Built, 25 December 2026:** the whole Summer Zone, laid out from its outline in OpenStreetMap and the photographs on the town's page. You can swim anywhere, and climb out anywhere. Nela races you down the slides (real gravity, a real traffic light), Pan Tomek the lifeguard swims against you,
-Igor has the wave, Hania the lily pads (the obstacle course: the real pool has them). A kiosk with ice cream, waffles and zapiekanki. The bus stops there. Left for later: diving for rings, the massage benches, the swimming hall inside.
+Igor has the wave, Hania the lily pads (the obstacle course: the real pool has them). A kiosk with ice cream, waffles and zapiekanki. The bus stops there. 
+
+**The hall inside, 28 December 2026** *(asked: open all year)*: 25-metre lanes, a pool with a slide, a hot tub, the snow grotto, and the pool you swim out of into the open air, in the snow too. From [the hall's page](https://osir-raciborz.pl/kryta-plywalnia-h20stog/): opened on 1 May 2014, slide, jacuzzi, snow grotto, saunas; the outflow pool is from 2026. How it's laid out is made up. Pani Beata's rings: five; seven in 90 seconds; seven in the order of the rainbow. The pools outside are open from April to September.
 
 ## The forest: the arboretum *(asked)*
 
@@ -302,6 +304,8 @@ People who know the town are trying the game: what they miss goes in here. "Any 
   Tworków: a map of its own in the south, the ruin with its real outline, hide-and-seek with a candle that turns blue, a tower to climb, Pan Wincenty's clock ("wpół do czwartej"). Sources: R. Turakiewicz in *Eunomia* 1(96)/2019 (everything about the wall), OpenStreetMap (where things are), zabytek.pl, slaskie.travel, Polish Wikipedia (Tworków).
 
 - **Faces and bodies like real people's** *(asked, 27 December 2026)*: the heads of the big game (MakeHuman, CC0), mixed into 31 of our own: friendlier, with six children's heads, six young ones for you, grandmas with buns and grandpas without hair. They blink, and their mouths move when they talk to you. Arms and legs bend in one piece. Siostra Maria has a habit and a veil, and each of the Three Kings his own colour and face.
+
+- **Not so blocky** *(asked, 28 December 2026)*: windows that lie back in the walls with rooms behind them, real balconies, cornices, gutters and flower boxes, warmer shade, heaped clouds, footprints in the snow, puddles to jump into after a rainy night. Learnt from the owner's [Hold the Line](https://github.com/marknakasone85/Hold-the-Line).
 
 **What was planned for these three** *(done)*:
 

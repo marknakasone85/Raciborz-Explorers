@@ -9,6 +9,7 @@ uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, re
 uniform float night = 0.0;
 uniform float worn = 0.12;         // how long since anybody painted it: today a little, in the war years a lot (town.gd)
 uniform float snow = 0.0;
+uniform vec3 sun = vec3(0.3, 0.8, 0.5);          // where it shines from (life.gd paint_sky): the wall's shadow on its windows
 
 varying vec3 wp;
 varying flat vec4 base;
@@ -54,7 +55,48 @@ vec2 blocks(vec2 p, vec2 size, float aa, out vec2 slope) {
 	return vec2((1.0 - smoothstep(0.006, 0.013 + aa, m)) * clamp(1.0 - aa * 9.0, 0.0, 1.0), hash(floor(b)));
 }
 
+// How deep things lie in a wall (28 December 2026, after Hold the Line: "blockiness"): nothing here is really set back, the picture is only moved by as much as your eye would see it move.
+// c: where you look, from the hole's middle; k: how far sideways for every metre in; gives the depth at which its side is hit, and in n which side
+float hit_side(vec2 c, vec2 hs, vec2 k, out vec2 n) {
+	vec2 sg = vec2(k.x < 0.0 ? -1.0 : 1.0, k.y < 0.0 ? -1.0 : 1.0);          // (never sign(): it's 0 for 0, and the picture goes black and white)
+	vec2 t = (sg * hs - c) / (sg * max(abs(k), vec2(1e-4)));
+	n = t.x < t.y ? vec2(-sg.x, 0.0) : vec2(0.0, -sg.y);
+	return min(t.x, t.y);
+}
+
+// A room behind the glass: walls, floor, ceiling and a back wall with something on it
+vec3 room_at(vec2 c, vec2 k, vec2 lo, vec2 hi, float deep, float r) {
+	vec2 t2 = vec2((k.x > 0.0 ? hi.x : lo.x) - c.x, (k.y > 0.0 ? hi.y : lo.y) - c.y) / (vec2(k.x > 0.0 ? 1.0 : -1.0, k.y > 0.0 ? 1.0 : -1.0) * max(abs(k), vec2(1e-4)));
+	float t = min(deep, min(t2.x, t2.y));
+	vec2 q = c + k * t;
+	vec3 wall_c = mix(vec3(0.62, 0.50, 0.34), mix(vec3(0.50, 0.56, 0.44), vec3(0.62, 0.42, 0.36), step(0.5, fract(r * 13.0))), step(0.4, fract(r * 5.0)));
+	vec3 a = wall_c;
+	if (t >= deep - 0.001) {
+		float h = q.y - lo.y;
+		vec2 pic = abs(vec2(q.x - mix(-0.5, 0.5, fract(r * 23.0)), h - 1.75)) - vec2(0.34, 0.24);
+		a = mix(a, vec3(0.14, 0.09, 0.05), step(max(pic.x, pic.y), 0.05));
+		a = mix(a, mix(vec3(0.20, 0.34, 0.42), vec3(0.50, 0.36, 0.16), fract(r * 31.0)), step(max(pic.x, pic.y), 0.0));
+		a = mix(a, vec3(0.16, 0.10, 0.06), step(h, 0.85) * step(abs(q.x + mix(-0.7, 0.7, fract(r * 41.0))), 0.8));          // a cupboard
+	} else if (t2.y < t2.x) {
+		a = k.y > 0.0 ? vec3(0.70, 0.66, 0.58) : vec3(0.26, 0.16, 0.09);
+	} else {
+		a *= 0.72;
+	}
+	return a * (1.0 - 0.45 * t / deep);
+}
+
 void fragment() {
+	vec3 Nw = normalize(NORMAL);
+	vec3 upw = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	vec3 Bw = normalize(upw - Nw * dot(upw, Nw)), Tw = cross(Bw, Nw);
+	if (dot(dFdx(VERTEX) * dFdx(UV.x) + dFdy(VERTEX) * dFdy(UV.x), Tw) < 0.0) { Tw = -Tw; }
+	vec3 vt = vec3(dot(VIEW, Tw), dot(VIEW, Bw), dot(VIEW, Nw));
+	vec2 into = FRONT_FACING ? -vt.xy / max(vt.z, 0.12) : vec2(0.0);          // sideways for every metre into the wall
+	vec3 sv = (VIEW_MATRIX * vec4(sun, 0.0)).xyz;
+	vec3 st = vec3(dot(sv, Tw), dot(sv, Bw), dot(sv, Nw));
+	vec2 to_sun = st.z > 0.02 ? st.xy / max(st.z, 0.10) : vec2(0.0);
+	vec2 turned = vec2(0.0);          // the side of a hole: which way it looks
+	vec3 room = vec3(1.0);
 	int kind = int(base.a * 16.0 + 0.5);
 	vec2 p = UV;
 	float len = wall.x, eave = wall.y;
@@ -225,10 +267,19 @@ void fragment() {
 		vec3 gf = mix(base.rgb, vec3(0.62, 0.55, 0.42), 0.45) * (0.9 + 0.2 * n1.r);
 		col = mix(gf, gf * 1.25, smoothstep(-0.30 - aa, -0.30 + aa, in_));
 		float hole = smoothstep(-aa, aa, in_);
+		vec2 ap = vec2(ax, up_) + into * 0.32;                 // the shop front stands back under the arch
+		float in2 = ap.y < 0.0 ? hw - abs(ap.x) : hw - length(ap);
+		if (in_ > 0.0 && in2 < 0.0) {
+			turned = ap.y > 0.0 ? -normalize(ap) : vec2(-sign(ap.x), 0.0);
+			col = gf * 1.1 * (0.92 + 0.1 * n1.r);
+			hole = 0.0;
+		}
 		float shop = step(0.35, hash(vec2(floor(p.x / w_), h0 * 9.0)));
 		vec3 deep = mix(vec3(0.05, 0.035, 0.025), vec3(0.03, 0.035, 0.04), shop);
-		deep *= 0.6 + 0.8 * smoothstep(1.2, -1.0, up_);
-		float bars = max(1.0 - smoothstep(0.03, 0.03 + aa, abs(abs(ax) - hw * 0.45)), 1.0 - smoothstep(0.035, 0.035 + aa, abs(p.y - 2.25)));
+		deep *= 0.6 + 0.8 * smoothstep(1.2, -1.0, ap.y);
+		float bars = max(1.0 - smoothstep(0.03, 0.03 + aa, abs(abs(ap.x) - hw * 0.45)), 1.0 - smoothstep(0.035, 0.035 + aa, abs(ap.y - 0.30)));
+		room = room_at(ap, into, vec2(-w_ * 0.5, -1.95), vec2(w_ * 0.5, 1.7), 3.4, hash(vec2(floor(p.x / w_), h0 * 9.0))) * 1.7;
+		deep += room * 0.045 * shop;
 		deep = mix(deep, vec3(0.10, 0.055, 0.03), bars);
 		col = mix(col, deep, hole);
 		rough = mix(rough, 0.25, hole * shop);
@@ -250,6 +301,15 @@ void fragment() {
 			float inwin = (1.0 - smoothstep(w - aa, w + aa, abs(x))) * smoothstep(lo - aa, lo + aa, p.y) * (1.0 - smoothstep(top - aa, top + aa, p.y));
 			float rim = (1.0 - smoothstep(w + 0.24, w + 0.24 + aa, abs(x))) * smoothstep(lo - 0.3, lo - 0.3 + aa, p.y) * (1.0 - smoothstep(top + 0.3, top + 0.3 + aa, p.y));
 			col = mix(col, vec3(0.40, 0.34, 0.25) * (0.9 + 0.2 * n2.r), rim);
+			float ox = x;
+			x += into.x * 0.30;
+			float py = p.y + into.y * 0.30;
+			float top2 = hi - pow(abs(x) / w, 1.5) * 1.5;
+			if (inwin > 0.5 && (abs(x) > w || py < lo || py > top2)) {
+				turned = abs(x) > w ? vec2(-sign(x), 0.0) : (py < lo ? vec2(0.0, 1.0) : vec2(-0.5 * sign(ox), -0.8));
+				inwin = 0.0;
+				col = vec3(0.40, 0.34, 0.25) * (0.75 + 0.2 * n2.r);
+			}
 			vec2 pane = abs(fract(vec2(x * 1.6 + 0.5, p.y * 1.1)) - 0.5);
 			float lead = smoothstep(0.43, 0.47, max(pane.x, pane.y));
 			vec3 glass = mix(vec3(0.05, 0.07, 0.11), vec3(0.10, 0.05, 0.06), hash(floor(vec2(x * 1.6 + 0.5, p.y * 1.1)) + cx));
@@ -284,6 +344,25 @@ void fragment() {
 		float crown = arched && !door ? 1.0 - smoothstep(-aa, aa, c.y - (hs.y - 0.30 * pow(abs(c.x) / hs.x, 2.0) * 1.0)) : 1.0;
 		hole *= crown;
 		sl = mix(sl, vec2(0.0), hole);
+		float back = (door ? 0.22 : (shop ? 0.20 : (kind == 2 ? 0.17 : (kind == 4 ? 0.22 : (kind == 6 ? 0.40 : 0.13))))) * (1.0 - smoothstep(0.03, 0.09, px));          // (from far off nobody sees it)
+		if (hole > 0.5 && back > 0.0) {
+			vec2 sd;
+			vec2 low = vec2(c.x, crown < 1.0 || arched ? c.y : c.y);
+			float t = hit_side(low, hs, into, sd);
+			if (t < back) {                                     // you see the side of the hole: plaster, darker further in
+				turned = sd;
+				col = min(base.rgb * 1.22 + 0.03, vec3(0.75)) * (0.90 - 0.28 * t / back) * (sd.y > 0.5 ? 0.9 : 1.0);
+				if (door) { col = mix(col, vec3(0.20, 0.18, 0.15), 0.6); }
+				hole = 0.0;
+			} else {
+				c += into * back;
+			}
+		}
+		float lit_ = 1.0;
+		if (back > 0.0) {                                       // the wall's own shadow falls on what lies behind it
+			vec2 up2 = abs(c + to_sun * back) - hs;
+			lit_ = 1.0 - 0.55 * smoothstep(-0.02, 0.015, max(up2.x, up2.y)) * step(0.02, st.z);
+		}
 		if (door) {
 			vec3 wood = mix(vec3(0.10, 0.05, 0.028), vec3(0.035, 0.07, 0.045), step(0.5, h0));
 			vec2 pn = abs(fract(vec2(c.x / hs.x * 1.0, (c.y + hs.y) / 0.72)) - 0.5);
@@ -296,7 +375,7 @@ void fragment() {
 			wood = mix(wood, vec3(0.45, 0.30, 0.09), knob);
 			if (c.y > hs.y - 0.5) { wood = vec3(0.05, 0.06, 0.07); ds = vec2(0.0); }
 			sl += ds * hole * near;
-			col = mix(col, wood, hole);
+			col = mix(col, wood * lit_, hole);
 			rough = mix(rough, 0.6, hole);
 		} else {
 			// a frame, a cross bar, and glass that sits back in the wall
@@ -306,12 +385,19 @@ void fragment() {
 			float trans = 1.0 - smoothstep(0.028, 0.028 + aa, abs(c.y - hs.y * 0.38));
 			if (jail) { mull = 1.0 - smoothstep(0.014, 0.014 + aa, abs(mod(c.x + 0.06, 0.12) - 0.06)); trans = 1.0 - smoothstep(0.014, 0.014 + aa, abs(c.y)); }
 			if (shop) { mull = 1.0 - smoothstep(0.03, 0.03 + aa, abs(abs(c.x) - hs.x * 0.5)); trans = 0.0; }
-			float gl = pane * (1.0 - max(mull, kind == 3 ? 0.0 : trans));
+			float gl = pane * hole * (1.0 - max(mull, kind == 3 ? 0.0 : trans));
 			vec3 frame = (kind == 4) ? vec3(0.06, 0.07, 0.075) : mix(vec3(0.70, 0.68, 0.64), vec3(0.12, 0.06, 0.03), arched ? 0.0 : step(0.62, h0));
 			vec3 glass = mix(vec3(0.012, 0.016, 0.02), vec3(0.03, 0.035, 0.04), r);
 			float curtain = smoothstep(0.0, 0.5, abs(c.x) / hs.x + (r - 0.62));
 			if (!shop && kind != 4) glass = mix(glass, vec3(0.20, 0.19, 0.17), curtain * step(0.35, r) * 0.55);
 			glass *= mix(1.0, 0.45, smoothstep(hs.y - 0.32, hs.y, c.y));      // the shadow of the wall on the glass
+			float thick = curtain * step(0.35, r) * (shop || kind == 4 ? 0.0 : 1.0);
+			room = room_at(c, into, vec2(-sp * 0.47, -hs.y - (shop ? 0.4 : 0.85)), vec2(sp * 0.47, hs.y + 0.35), shop ? 4.0 : 3.0, fract(r * 3.7 + h0)) * 1.9;
+			if (kind == 4 && !jail) room = vec3(1.0);
+			glass += room * 0.030 * (1.0 - thick);
+			room = mix(room, vec3(0.95, 0.82, 0.62), thick * 0.8);
+			frame *= lit_;
+			glass *= mix(1.0, lit_, 0.6);
 			col = mix(col, frame, hole);
 			col = mix(col, glass, gl);
 			sl += (edge(c, hs - fr, 0.020, -1.0) * hole * (1.0 - gl) + (r1.rg - 0.5) * 0.035 * gl) * near;          // the frame round the panes; old glass is never quite flat
@@ -344,14 +430,16 @@ void fragment() {
 	if (balcony && len > 7.0 && p.y > 3.6 && p.y < eave - 0.3) {            // a column of balconies here and there
 		float bw = 6.4;
 		float bn = max(1.0, floor(len / bw));
+		float paint = smoothstep(85.0, 95.0, -VERTEX.z);          // (near you they're real: fronts.gd)
 		float bx = mod(p.x, len / bn) - len / bn * 0.5;
 		float by = mod(p.y - 0.75, 2.8);
 		float on_ = box(vec2(bx, by - 0.62), vec2(1.45, 0.52), aa);
-		float pick = hash(vec2(floor(p.x / (len / bn)), floor((p.y - 0.75) / 2.8) + h0 * 7.0));
+		float pick = fract(floor(p.x / (len / bn)) * 0.618034 + floor((p.y - 0.75) / 2.8) * 0.414214 + len * 0.37);          // (fronts.gd does the same sum)
+		on_ *= paint;
 		vec3 pc = pick < 0.3 ? vec3(0.07, 0.24, 0.16) : (pick < 0.5 ? vec3(0.32, 0.09, 0.06) : base.rgb * 1.2);
 		float slat = 0.8 + 0.2 * step(0.25, fract(bx * 7.0));
 		float shade = box(vec2(bx, by - 1.75), vec2(1.45, 0.62), aa);
-		col = mix(col, col * 0.45, shade * 0.7);
+		col = mix(col, col * 0.45, shade * 0.7 * paint);
 		col = mix(col, pc * slat, on_);
 		rough = mix(rough, 0.85, on_);
 		glow *= 1.0 - on_;
@@ -384,14 +472,17 @@ void fragment() {
 	ALBEDO = col;
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	EMISSION = lamp * glow * night * (snow > 0.0 ? 0.35 : 1.6);
+	EMISSION = lamp * room * glow * night * (snow > 0.0 ? 0.35 : 1.6);
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
 	}
-	if (near > 0.0) {
+	if (turned != vec2(0.0)) {
+		NORMAL = normalize(Tw * turned.x + Bw * turned.y + Nw * 0.15);
+		AO = 0.62;
+		AO_LIGHT_AFFECT = 0.15;
+		ROUGHNESS = 0.92;
+		SPECULAR = 0.2;
+	} else if (near > 0.0) {
 		vec3 N = normalize(NORMAL);
-		vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
-		vec3 B = normalize(up - N * dot(up, N)), T = cross(B, N);
-		if (dot(dFdx(VERTEX) * dFdx(UV.x) + dFdy(VERTEX) * dFdy(UV.x), T) < 0.0) { T = -T; }
-		NORMAL = normalize(N - (T * sl.x + B * sl.y) * near);
+		NORMAL = normalize(N - (Tw * sl.x + Bw * sl.y) * near);
 	}
 }

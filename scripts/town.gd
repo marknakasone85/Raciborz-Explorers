@@ -38,6 +38,9 @@ const TownWalls := preload("res://scripts/walls.gd")
 const Castle := preload("res://scripts/castle.gd")
 const Maluch := preload("res://scripts/maluch.gd")
 const House := preload("res://scripts/house.gd")
+const Fronts := preload("res://scripts/fronts.gd")
+const Aqua := preload("res://scripts/aqua.gd")
+const Prints := preload("res://scripts/prints.gd")
 const Stars := preload("res://scripts/stars.gd")
 const Garden := preload("res://scripts/garden.gd")
 const Snaps := preload("res://scripts/snaps.gd")
@@ -105,6 +108,9 @@ var sights: Node3D                 # the Matka Polka monument, the stained glass
 var finds: Node3D                  # small surprises among the blocks of flats (finds.gd)
 var theatre: Node3D                # the puppets in the old open-air theatre (theatre.gd)
 var makers: Node3D                 # jars, pierogi, ping-pong, the van, the yard market (makers.gd)
+var prints: Node3D                   # footprints and puddles (prints.gd)
+var aqua: Node3D                     # the indoor pools (aqua.gd), or null
+var fronts: Node3D                   # balconies, sills, cornices (fronts.gd)
 var houses: Array = []               # simple houses to go into (house.gd)
 var stars: Node3D                  # the history signs and the stamp book (stars.gd)
 var garden: Node3D                 # your own plot (garden.gd)
@@ -156,6 +162,7 @@ func _ready() -> void:
 		Museum.prepare(self)
 		Geo.prepare(self)
 		House.prepare(self)
+		Aqua.prepare(self)
 		Fishing.prepare(self)
 		Feasts.prepare(self)
 	elif map == "east":
@@ -243,6 +250,9 @@ func _ready() -> void:
 		add_child(forest)
 		forest.build()
 	if map == "centre":
+		aqua = Aqua.new()                                                  # (built with the houses further down; the lido draws its slide)
+		aqua.name = "Aqua"
+		aqua.town = self
 		lido = Lido.new()
 		lido.name = "Lido"
 		lido.town = self
@@ -275,6 +285,9 @@ func _ready() -> void:
 			add_child(ho)
 			ho.build()
 			houses.append(ho)
+		add_child(aqua)                                                    # the indoor pools of H2Ostróg
+		aqua.build()
+		houses.append(aqua)
 		_tick("houses")
 		party = Party.new()
 		party.name = "Party"
@@ -325,6 +338,10 @@ func _ready() -> void:
 		add_child(fishing)
 		fishing.build()
 	_tick("fishing.build()")
+	prints = Prints.new()
+	prints.name = "Prints"
+	prints.town = self
+	add_child(prints)
 	gear = Gear.new()
 	gear.name = "Gear"
 	gear.town = self
@@ -771,6 +788,7 @@ func _tune() -> void:
 	env.ssao_enabled = int(Settings.of("corners")) > 0
 	RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM if int(Settings.of("corners")) > 1 else RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
 	env.ssil_enabled = Settings.of("bounce")
+	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("puffs", {"low": 0, "medium": 6, "high": 9, "ultra": 14}[Settings.picture])
 	env.volumetric_fog_enabled = Settings.of("mist")
 	env.volumetric_fog_length = 220.0 if Settings.quality >= 2 else 128.0
 
@@ -894,6 +912,9 @@ func _houses() -> void:
 	roofs.set_shader_parameter("noise_tex", _noise)
 	for m in [walls, roofs]:
 		m.set_shader_parameter("snow", 1.0 if year == 1241 else 0.0)
+	fronts = Fronts.new()
+	fronts.name = "Fronts"
+	fronts.town = self
 	var book := map if old_book == "" else old_book
 	var body := StaticBody3D.new()
 	var doorways := Rooms.holes(year)
@@ -919,9 +940,12 @@ func _houses() -> void:
 			b = Rooms.cut(b, key, doorways, self)
 		var c := b.size() / 56                                      # 14 numbers for each corner
 		var v := b.slice(0, c * 12).to_vector3_array()
-		_mesh({Mesh.ARRAY_VERTEX: v, Mesh.ARRAY_NORMAL: b.slice(c * 12, c * 24).to_vector3_array(),
+		var parts := {Mesh.ARRAY_VERTEX: v, Mesh.ARRAY_NORMAL: b.slice(c * 12, c * 24).to_vector3_array(),
 			Mesh.ARRAY_TEX_UV: b.slice(c * 24, c * 32).to_vector2_array(), Mesh.ARRAY_TEX_UV2: b.slice(c * 32, c * 40).to_vector2_array(),
-			Mesh.ARRAY_COLOR: b.slice(c * 40, c * 56).to_color_array()}, walls if key.begins_with("wall_") else roofs)
+			Mesh.ARRAY_COLOR: b.slice(c * 40, c * 56).to_color_array()}
+		if key.begins_with("wall_"):
+			fronts.add(v, parts[Mesh.ARRAY_NORMAL], parts[Mesh.ARRAY_TEX_UV], parts[Mesh.ARRAY_TEX_UV2], parts[Mesh.ARRAY_COLOR])
+		_mesh(parts, walls if key.begins_with("wall_") else roofs)
 		var sh := ConcavePolygonShape3D.new()
 		sh.backface_collision = true
 		sh.set_faces(v)
@@ -929,6 +953,8 @@ func _houses() -> void:
 		cs.shape = sh
 		body.add_child(cs)
 	add_child(body)
+	add_child(fronts)
+	fronts.start()
 
 
 ## One piece of the map's houses without some of its corners (from, to)
@@ -1274,6 +1300,10 @@ func set_season(s: String) -> void:
 	var snow := 1.0 if s == "winter" else 0.0
 	_walls.set_shader_parameter("snow", snow)
 	_roofs.set_shader_parameter("snow", snow)
+	if fronts:
+		fronts.season(s)
+	if lido:
+		lido.season(s)
 	if _ground_mat:
 		_ground_mat.set_shader_parameter("snow", snow)
 		_ground_mat.set_shader_parameter("dry", {"summer": 0.0, "bare": 0.55, "winter": 0.3, "autumn": 0.8}[s])
@@ -1282,6 +1312,27 @@ func set_season(s: String) -> void:
 		g.visible = s != "winter"
 	if rynek:
 		rynek.season(s)
+
+
+## Puddles: 0 none, 1 after a wet night (seasons.gd)
+var wet := 0.0
+func set_wet(how: float) -> void:
+	wet = how
+	if _ground_mat:
+		_ground_mat.set_shader_parameter("wet", how)
+
+
+## Is there a puddle here? The same sum as in ground.gdshader
+func puddle(x: float, z: float) -> bool:
+	var im: Image = Look.images.get("noise")
+	if wet <= 0.0 or im == null:
+		return false
+	var u := fposmod(x * 0.047 + 0.17, 1.0) * im.get_width()
+	var v := fposmod(z * 0.047 + 0.17, 1.0) * im.get_height()
+	if im.get_pixel(int(u) % im.get_width(), int(v) % im.get_height()).r < 0.90 - 0.26 * wet + 0.008:
+		return false
+	var a := pixel(0, x, z)
+	return maxf(maxf(a.r, a.g), maxf(a.b, maxf(pixel(1, x, z).r, pixel(2, x, z).g))) > 0.7
 
 
 ## The same tree with leaves in the colours of October

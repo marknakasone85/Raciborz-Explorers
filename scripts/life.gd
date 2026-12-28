@@ -334,12 +334,15 @@ func paint_sky() -> void:
 	town.sun.light_energy = v[6]
 	town.sun.rotation = Vector3(-deg_to_rad(v[8]), deg_to_rad(v[9]), 0)
 	town._walls.set_shader_parameter("night", v[11])
+	town._walls.set_shader_parameter("sun", town.sun.global_basis.z)
+	_bounce = clampf(float(v[6]) / 2.4, 0.0, 1.0) * (1.0 - float(v[11]))
 	_dark = v[11]
 	_eyes(0.0)
 
 
 ## The street lamps nearest to you give light after dark (a few lights that move with you: a lamp each would be too much for a laptop)
 var _dark := 0.0
+var _bounce := 1.0                            # by day the shade isn't only blue: walls and paving that the sun shines on throw warm light back (after Hold the Line)
 # how deep in the wood you are: your eyes get used to it
 var _shade := 0.0
 var _lit: Array[OmniLight3D] = []
@@ -384,9 +387,10 @@ func _eyes(dt: float) -> void:
 		_shade = move_toward(_shade, clampf(town.pixel(1, eye.x, eye.z).b, 0.0, 1.0), dt * 0.8)
 	var night := clampf((_dark - 0.3) / 0.6, 0.0, 1.0)            # (all the light from round about comes from the sky's picture; in the shade and at night some of our own is mixed in)
 	var env: Environment = town._env.environment
-	env.ambient_light_sky_contribution = 1.0 - 0.6 * maxf(_shade, night)
-	env.ambient_light_color = Color(0.72, 0.80, 0.70).lerp(Color(0.40, 0.52, 0.85), night)
-	env.ambient_light_energy = lerpf(2.1, 0.85, night)
+	var own := maxf(_shade, night)
+	env.ambient_light_sky_contribution = 1.0 - maxf(0.6 * own, 0.45 * _bounce)
+	env.ambient_light_color = Color(0.92, 0.83, 0.70).lerp(Color(0.72, 0.80, 0.70), _shade).lerp(Color(0.40, 0.52, 0.85), night)
+	env.ambient_light_energy = lerpf(lerpf(1.08, 2.1, _shade), 0.85, night)
 
 
 var asking := 0.0                                                          # the train, or a while longer? (after the great parade)
@@ -663,6 +667,7 @@ func use(second := false) -> void:
 		"rails": town.rails.use(arg)
 		"sowa": town.sowa.use(arg)
 		"museum": town.museum.use(arg)
+		"aqua": town.aqua.use(arg)
 		"gear": town.gear.use(arg)
 		"wear": town.hud.open("wear")
 		"maluch": town.maluch.use(arg)
@@ -862,6 +867,7 @@ func _talk(who: String, usual := false) -> void:
 		"sowa": town.sowa.talk(who)
 		"dam": town.dam.talk(who)
 		"museum": town.museum.talk(who)
+		"aqua": town.aqua.talk(who)
 		"street": town.wanderers.talk(who)
 		"fishing": town.fishing.talk(who)
 		"geo": town.geo.talk(who)
@@ -1169,8 +1175,8 @@ func _friends_here() -> Array:
 func _friend_idea(who: String) -> Array:
 	var q: Dictionary = People.LIST[who]
 	var here: Vector3 = town.walker.global_position
-	if q.get("game", "") == "lido" and folk[who].global_position.distance_to(here) > 380.0:          # (too far to walk with a towel)
-		return [["Take the bus to the pools", "Pojedź autobusem na basen"], ["Slides, a swimming race, lily pads and a wave to surf on. A ticket is 2 zł.", "Zjeżdżalnie, wyścig pływacki, liście lilii i fala do surfowania. Bilet kosztuje 2 zł."], town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""]
+	if q.get("game", "") in ["lido", "aqua"] and folk[who].global_position.distance_to(here) > 380.0:          # (too far to walk with a towel)
+		return [["Take the bus to the pools", "Pojedź autobusem na basen"], ["Slides, a swimming race, lily pads and a wave to surf on. A ticket is 2 zł.", "Zjeżdżalnie, wyścig pływacki, liście lilii i fala do surfowania. Bilet kosztuje 2 zł."] if is_open("pools") else ["The indoor pools are open all year: a slide, a snow grotto, and a pool under the open sky. A ticket is 2 zł.", "Kryta pływalnia działa cały rok: zjeżdżalnia, grota śnieżna i basen pod gołym niebem. Bilet kosztuje 2 zł."], town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""]
 	var st := "★".repeat(int(stars.get(who, 0))) + "☆".repeat(3 - int(stars.get(who, 0)))
 	return [[_to_say(who)[1], _to_say(who)[2]], ["%s, %s. %s" % [q["name"], q["where"][0], st], "%s, %s. %s" % [q["name"], q["where"][1], st]], folk[who].global_position, ""]
 
@@ -1189,7 +1195,7 @@ func ideas() -> Array:
 			out.append(_friend_idea(who))
 		if late() or not bag.is_empty():
 			out.push_front([["Take the bus home", "Wróć autobusem do domu"], ["It's late, and your bed's waiting." if late() else "You've got things for your shelves.", "Jest późno, łóżko już czeka." if late() else "Masz coś na swoje półki."], town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), bag[0] if not bag.is_empty() else ""])
-		for q: Array in Places.near(town.map, here, been, 3, is_open("pools")):
+		for q: Array in Places.near(town.map, here, been, 3):
 			out.append([["Look at: %s" % q[1][0], "Zobacz: %s" % q[1][1]], q[5], Vector3(q[2], town.floor_at(q[2], q[3]), q[3]), ""])
 		if out.is_empty():
 			out.append([["Take the bus home", "Wróć autobusem do domu"], ["You've done all there is to do here today.", "Na dziś to już wszystko w tej okolicy."], town.bus.front(town.bus.nearest(town.head["stops"], here.x, here.z)), ""])
@@ -1248,6 +1254,6 @@ func ideas() -> Array:
 		out.append([["Sell your pictures", "Sprzedaj zdjęcia"], ["Pan Edek will like these.", "Panu Edkowi na pewno się spodobają."], shop_at("photo"), ""])
 	if job == "" and not earn in out:
 		out.append(earn)
-	for q: Array in Places.near(town.map, here, been, 3, is_open("pools")):
+	for q: Array in Places.near(town.map, here, been, 3):
 		out.append([["Look at: %s" % q[1][0], "Zobacz: %s" % q[1][1]], q[5], Vector3(q[2], town.floor_at(q[2], q[3]), q[3]), ""])
 	return out.slice(0, 3)

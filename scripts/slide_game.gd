@@ -2,8 +2,8 @@ extends "res://scripts/pool_game.gd"
 ## The slides (asked): 1 the green one with four lanes, 2 the Duo Racer, both against Nela; 3 the Boomerang, on a ring: how high up the wall do you swing? 4 Kamikaze, just for fun.
 ## You go down as you really would: the steeper, the faster, and rubbing along the side slows you. Wait for the green light, push off at once, and keep in the middle with A and D.
 
-const IDS := ["", "green", "blue", "red", "yellow"]
-const RUB := {"green": [0.55, 0.012], "blue": [0.28, 0.0085], "red": [0.22, 0.0045], "yellow": [0.40, 0.010]}
+const IDS := ["", "green", "blue", "red", "yellow", "tube"]
+const RUB := {"green": [0.55, 0.012], "blue": [0.28, 0.0085], "red": [0.22, 0.0045], "yellow": [0.40, 0.010], "tube": [0.34, 0.011]}
 const MARK := 8.6                       # the Boomerang: the white line, so high over the bottom
 var id := "green"
 var phase := "light"
@@ -23,12 +23,12 @@ var _shown := 0.0
 
 
 func begin() -> void:
-	id = IDS[clampi(level, 1, 4)]
+	id = IDS[clampi(level, 1, 5)]
 	length = lido.curve(id).get_baked_length()
 	green_at = randf_range(1.6, 3.2)
 	me = {"s": 0.6, "v": 0.0, "x": 0.0, "vx": 0.0, "t": 0.0, "done": false}
 	her = me.duplicate()
-	var lanes: Dictionary = {"green": [-0.42, 0.42, 1.27], "blue": [-0.55, 0.55], "red": [0.0], "yellow": [0.0]}
+	var lanes: Dictionary = {"green": [-0.42, 0.42, 1.27], "blue": [-0.55, 0.55], "red": [0.0], "yellow": [0.0], "tube": [0.0]}
 	me["lane"] = lanes[id][0]
 	her["lane"] = lanes[id][-1] if id == "blue" else (lanes[id][1] if id == "green" else 0.0)
 	mine = Node3D.new()
@@ -68,6 +68,9 @@ func begin() -> void:
 		m.global_transform = t
 	leave = Vector3(-62.4, lido.Y, -686.0) if id != "red" else Vector3(-64.0, lido.Y, -703.4)
 	leave_way = -PI * 0.5 if id != "red" else 0.0
+	if id == "tube":
+		leave = town.aqua.at(2.5, 0.0, -11.4)
+		leave_way = PI * 0.5
 	_place(0.0)
 
 
@@ -154,7 +157,7 @@ func _go() -> void:
 
 func _place(dt: float) -> void:
 	var t: Transform3D = lido.along(id, me["s"])
-	var wide: float = {"green": 0.26, "blue": 0.34, "red": 0.75, "yellow": 0.22}[id]
+	var wide: float = {"green": 0.26, "blue": 0.34, "red": 0.75, "yellow": 0.22, "tube": 0.26}[id]
 	var tilt: float = -me["x"] * 0.22
 	mine.global_transform = t * Transform3D(Basis(Vector3.BACK, tilt), Vector3(me["lane"] + me["x"] * wide, 0.02 + 0.10 * absf(me["x"]), 0))
 	var look := mine.global_transform * Transform3D(Basis(Vector3.RIGHT, -0.10), Vector3(0, 0.80, 0.20))
@@ -179,6 +182,8 @@ func _end() -> void:
 		3:
 			var win := top >= MARK
 			finish(["Over the mark!", "Ponad kreskę!"] if win else ["Nearly!", "Prawie!"], ["%.1f metres up the wall. The deeper you fall, the higher you swing." % top, "Wysokość: %s m. Z im wyższego miejsca zjeżdżasz, tym wyżej się wzbijesz." % ("%.1f" % top).replace(".", ",")] if win else ["%.1f metres; the line's at %.1f. In the bends, lean so that you don't touch the side." % [top, MARK], "Wysokość: %s m, a kreska jest na %s m. Na zakrętach balansuj tak, żeby nie ocierać się o bok." % [("%.1f" % top).replace(".", ","), ("%.1f" % MARK).replace(".", ",")]], win, "nela", 10)
+		5:
+			finish(["Splash!", "Chlup!"], ["Once round the hall and into the water, in %s seconds." % secs, "Dookoła hali i do wody. Czas: %s s." % secs], true, "", 0)
 		_:
 			finish(["Whoosh!", "Ale jazda!"], ["Kamikaze: %d km an hour!" % kmh, "Kamikaze: %d km na godzinę!" % kmh], true, "", 0)
 

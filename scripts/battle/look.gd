@@ -526,6 +526,7 @@ static func _pack(r: PackedByteArray, g: PackedByteArray, b: PackedByteArray, a:
 
 
 ## A texture made by `maker` (a Callable returning a mipmapped Image), cached in memory by the caller and on disk here.
+static var images := {}                # the same as pictures the processor can read (town.gd puddle())
 static func cached_texture(key: String, maker: Callable) -> ImageTexture:
 	var path := "%s%s_v%d.img" % [CACHE_DIR, key, CACHE_VERSION]
 	if FileAccess.file_exists(path):
@@ -536,8 +537,10 @@ static func cached_texture(key: String, maker: Callable) -> ImageTexture:
 				and d[0] > 0 and d[0] <= 4096 and d[1] > 0 and d[1] <= 4096 and d[3] >= 0 and d[3] < Image.FORMAT_MAX:
 			var kept := Image.create_from_data(d[0], d[1], d[2], d[3], d[4])
 			if kept and not kept.is_empty():
+				images[key] = kept
 				return ImageTexture.create_from_image(kept)
 	var img: Image = maker.call()
+	images[key] = img
 	if not DirAccess.dir_exists_absolute(CACHE_DIR):
 		DirAccess.make_dir_recursive_absolute(CACHE_DIR)
 	var w := FileAccess.open_compressed(path, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)

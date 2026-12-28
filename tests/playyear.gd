@@ -15,7 +15,7 @@ func calendar() -> void:
 			ok(town.feasts.Data.LIST.has(Y.feast(d)), "%2d  %-26s %-28s %-8s sunset %d:%02d  %s" % [d, q[0], q[1], Y.at(d)[2], Y.sunset(d) / 60, Y.sunset(d) % 60, Y.feast(d)])
 	ok(seen_.size() == town.feasts.Data.LIST.size() and seen_.size() == 19, "%d feasts, every one has its day" % seen_.size())
 	ok(Y.text(6)[1] == "sobota, 27 marca" and Y.text(1)[1] == "piątek, 1 stycznia" and Y.text(30)[1] == "czwartek, 6 stycznia", "the weekdays are right")
-	ok(not Y.open("pools", 1) and Y.open("pools", 12) and Y.open("ice", 1) and not Y.open("ice", 14) and Y.open("tree", 1) and Y.open("tree", 28), "what's open when")
+	ok(not Y.open("pools", 1) and Y.open("pools", 8) and Y.open("pools", 12) and not Y.open("pools", 20) and Y.open("ice", 1) and not Y.open("ice", 14) and Y.open("tree", 1) and Y.open("tree", 28), "what's open when")
 	var P: Dictionary = l.People.LIST
 	for id: String in town.feasts.Data.LIST:
 		var f: Dictionary = town.feasts.Data.LIST[id]
