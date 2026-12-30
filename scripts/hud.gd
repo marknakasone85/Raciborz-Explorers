@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Pages (open("..."), and the game waits while you read): menu, map, now ("What now?"), bag, shop, settings; card() for a letter or something to know; say() for what somebody says.
 
 const Words := preload("res://scripts/data/words.gd")
+const Memories := preload("res://scripts/memories.gd")
 const Foods := preload("res://scripts/data/foods.gd")
 const Places := preload("res://scripts/data/places.gd")
 const Keys := preload("res://scripts/keys.gd")
@@ -213,6 +214,8 @@ func _draw_aim() -> void:
 	var doing_: String = (town.dam.status() if town.dam.task > 0 else (town.bison.status() if town.bison.task > 0 else (town.ranch.status() if town.ranch.task > 0 else town.forest.status()))) if town.forest else (town.castle.status() if town.castle else "" if town.lido == null else town.lido.status() if town.lido.task > 0 else (town.playground.status() if town.playground.task > 0 else town.critters.status()))          # what's being done: "fed: 3 of 5", the maze's clock
 	if doing_ == "" and town.feasts:
 		doing_ = town.feasts.status()
+	if doing_ == "" and town.errands:
+		doing_ = town.errands.status()
 	if doing_ == "" and town.party:                          # (last: it's there all day, and it hid St Nicholas's riddles)
 		doing_ = town.party.status()
 	if doing_ != "":
@@ -379,6 +382,7 @@ func open(what: String, arg := "") -> void:
 		"swap": town.makers.swaps(self)
 		"history": town.stars.page(self)
 		"larder": Larder.page(self)
+		"calendar": _calendar()
 		"full": Larder.the_end(self)
 		"seeds": town.garden.seeds(self)
 		"fishbook": town.fishing.page(self)
@@ -938,17 +942,59 @@ func offer_bike(price: int) -> void:
 	h.add_child(UI.stretch(UI.button(Words.two("Not today", "Nie dzisiaj"), close, UI.SKY, 28, 70)))
 
 
-func good_night(day: int) -> void:
+func good_night(day: int, slept := true) -> void:
 	open("night")
 	_shade.color = Color(0.03, 0.05, 0.14, 1.0)
-	var v := _sheet(Words.two("Good night!", "Dobranoc!"), 620, false)
-	v.add_child(UI.text(Words.two("And good morning! It's %s." % town.life.Year.text(day)[0], "I dzień dobry! Dziś %s." % town.life.Year.text(day)[1]), 30, UI.INK, 540))
-	Sfx.read(Words.two("Good night!", "Dobranoc!"))
+	var v := _sheet(Words.two("Good night!", "Dobranoc!") if slept else Words.two("The calendar turns...", "Kartki z kalendarza lecą..."), 620, false)
+	v.add_child(UI.text((Words.two("And good morning! It's %s.", "I dzień dobry! Dziś %s.") if slept else Words.two("Good morning! It's %s.", "Dzień dobry! Dziś %s.")) % Words.pick(town.life.Year.text(day)), 30, UI.INK, 540))
+	if town.life.Year.spare(day) > 0:
+		v.add_child(UI.text(Words.two("A free day.", "Wolny dzień."), 26, UI.GREEN))
+	Sfx.read(Words.two("Good night!", "Dobranoc!") if slept else "")
 	await get_tree().create_timer(2.2).timeout
 	if page == "night":
 		close()
 		town.life.morning()
 	create_tween().tween_property(_shade, "color", Color(0.05, 0.08, 0.18, 0.62), 0.1)
+
+
+# ---- the calendar and the save points (memories.gd)
+func _calendar() -> void:
+	var l: Node = town.life
+	var v := _sheet(Words.two("Calendar and save points", "Kalendarz i zapisy gry"), 1180)
+	v.add_child(UI.text(Words.two("Today: %s" % l.Year.text(l.day)[0], "Dziś: %s" % l.Year.text(l.day)[1]) + (Words.two(", a free day", ", wolny dzień") if l.Year.spare(l.day) > 0 else ""), 24, UI.GREEN))
+	l.save()
+	var again := func() -> void:
+		_clear()
+		page = ""
+		open("calendar")
+	Memories.into(v, Profile.data["life"], func(m: int) -> void:
+			close()
+			var a := Memories.about(m)
+			ask(["Turn to %s?" % l.Year.IN[m][0], "%s?" % (l.Year.IN[m][1] as String).capitalize()], a, [["Yes, let's go!", "Tak, chodźmy!", l.jump.bind(m)], ["No, stay here", "Nie, zostaję", func() -> void: open("calendar")]]),
+		func(id: int) -> void:
+			close()
+			ask(["Go back to this save?", "Wrócić do tego zapisu?"], ["Where you are now is kept as a save point, too.", "To, co masz teraz, też zostanie zapisane."], [["Yes, go back", "Tak, wracam", func() -> void:
+				if Memories.go_back(id):
+					l.gone = true
+					get_tree().paused = false
+					Settings.args.erase("map")
+					Net.start_offline({"map": "centre"})], ["No, stay here", "Nie, zostaję", func() -> void: open("calendar")]]),
+		func() -> void:
+			l.save()
+			if Memories.keep(["You saved it", "Zapis zrobiony przez ciebie"]):
+				again.call()
+				tell("Saved!", "Zapisane!")
+			else:
+				_full_up(v),
+		again, ["In a town with friends the calendar and going back have to wait: open them in your own town.", "W mieście z przyjaciółmi kalendarz i powrót do zapisu muszą poczekać: otwórz je u siebie."] if Net.is_online() else [])
+
+
+func _full_up(v: VBoxContainer) -> void:
+	if v.find_child("Full", false, false) == null:
+		var t := UI.text(Words.two("You've six save points of your own already. Throw one away first (×).", "Masz już sześć własnych zapisów. Najpierw usuń któryś (×)."), 21, UI.RED, 1080)
+		t.name = "Full"
+		v.add_child(t)
+		v.move_child(t, 2)
 
 
 # ---- the menu
@@ -958,7 +1004,7 @@ func _menu() -> void:
 		v.add_child(UI.text(Words.two("Here now: %s" % ", ".join(Net.players.values().map(func(q: Dictionary) -> String: return str(q["name"]))), "Są tu teraz: %s" % ", ".join(Net.players.values().map(func(q: Dictionary) -> String: return str(q["name"])))), 21, UI.SKY, 520))
 		if Net.is_host() and Net.join_code != "":
 			v.add_child(UI.text(Words.two("The code for friends: %s" % Net.join_code, "Kod dla przyjaciół: %s" % Net.join_code), 26, UI.RED))
-	for q: Array in [["Back to the town", "Wróć do miasta", close, UI.GREEN], ["Take me home", "Zabierz mnie do domu", go_home, UI.SKY], ["Your friends", "Twoi przyjaciele", open.bind("friends"), UI.SKY], ["I'm stuck: get me out", "Nie mogę wyjść! Pomocy!", func() -> void:
+	for q: Array in [["Back to the town", "Wróć do miasta", close, UI.GREEN], ["Take me home", "Zabierz mnie do domu", go_home, UI.SKY], ["Your friends", "Twoi przyjaciele", open.bind("friends"), UI.SKY], ["Calendar and save points", "Kalendarz i zapisy gry", open.bind("calendar"), UI.GOLD], ["I'm stuck: get me out", "Nie mogę wyjść! Pomocy!", func() -> void:
 				close()
 				town.walker.get_out(), UI.SKY], ["Settings", "Ustawienia", open.bind("settings"), UI.SKY], ["To the first screen", "Ekran początkowy", func() -> void:
 				get_tree().paused = false
@@ -1006,9 +1052,10 @@ static func thanks_into(v: VBoxContainer, again: Callable) -> void:
 	v.add_child(UI.text(Words.two("The town was built from open data of GUGiK, the Polish national mapping agency (geoportal.gov.pl).", "Miasto powstało z otwartych danych GUGiK, Głównego Urzędu Geodezji i Kartografii (geoportal.gov.pl)."), 20, UI.INK, 640))
 	v.add_child(UI.text(Words.two("The outlines of the pools, of some of the town wall and of Tworków: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).", "Zarysy basenów, części muru miejskiego i Tworkowa: © autorzy OpenStreetMap, ODbL (openstreetmap.org/copyright)."), 20, UI.INK, 640))
 	v.add_child(UI.text(Words.two("Racibórz Explorers is free, under the MIT licence. The people in it are made up, except the famous ones on the stamps.", "Odkrywcy Raciborza to darmowa gra na licencji MIT. Postacie są zmyślone, oprócz sławnych ludzi na znaczkach."), 20, UI.INK, 640))
+	v.add_child(UI.text(Words.two("Recorded sounds: Gregor Quendel (cheering, CC BY 4.0), Joseph Sardin, qubodup and others (CC0), and from Pixabay freesound_community, traian1984, vishiv and others. All of them are in SOUNDS.md on GitHub.", "Nagrane dźwięki: Gregor Quendel (wiwaty, CC BY 4.0), Joseph Sardin, qubodup i inni (CC0) oraz z Pixabay freesound_community, traian1984, vishiv i inni. Pełna lista: SOUNDS.md na GitHubie."), 17, UI.INK, 640))
 	v.add_child(UI.text(Words.two("Made with Godot Engine:", "Zrobione w silniku Godot:"), 20, UI.SKY))
 	var q := ScrollContainer.new()
-	q.custom_minimum_size = Vector2(640, 250)
+	q.custom_minimum_size = Vector2(640, 190)
 	q.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var all := Engine.get_license_text() + "\n\n"
 	for c: Dictionary in Engine.get_copyright_info():

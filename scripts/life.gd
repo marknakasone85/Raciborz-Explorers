@@ -13,6 +13,7 @@ const PACE := 1.2                     # minutes of the game in a second: a day f
 const LATE := 22 * 60                 # then the clock waits until you've gone to bed
 const MORNING := 7 * 60 + 30
 const YearEnd := preload("res://scripts/year_end.gd")
+const Memories := preload("res://scripts/memories.gd")
 const OWN_BIKE := 45                  # what the blue bicycle costs
 ## The light at each hour: [minute, zenith, horizon, haze, how bright the sky, the light from all round, the sun, its colour, how high it stands, where, fog, lit windows]
 const SKY := [
@@ -82,7 +83,7 @@ func begin() -> void:
 		put_at(to)
 	elif town.flat and not Settings.has_arg("place"):
 		town.walker.place(town.flat.start(), town.flat.start_way())
-	if not told.has("letter") and town.flat and to.is_empty() and _story() and not guest() and day == 1 and minute < 300.0:          # (one minute past midnight, on New Year's Day)
+	if not told.has("letter") and town.flat and to.is_empty() and _story() and not guest() and day == 1 and Year.slot(day) == 1 and minute < 300.0:          # (one minute past midnight, on New Year's Day)
 		YearEnd.arrive.call_deferred(town)
 	elif not told.has("letter") and town.flat and to.is_empty():
 		town.hud.tell("Your new flat! There's a letter on the table.", "Twoje nowe mieszkanie! Na stole leży list.")
@@ -101,6 +102,10 @@ func begin() -> void:
 func _load() -> void:
 	var d: Dictionary = Profile.data["life"] if saves() else {}
 	day = maxi(1, int(d.get("day", first_day())))
+	Year.base = [day, day, 0]
+	var c: Variant = d.get("cal")                                    # (which date it is: free days, or another month; not in saves from before 0.9.8)
+	if c is Array and c.size() == 3 and int(c[0]) == day:
+		Year.base = [day, clampi(int(c[1]), 1, 9000), clampi(int(c[2]), 0, 60)]
 	minute = clampf(float(d.get("minute", 1.0 if _story() and d.is_empty() else float(MORNING))), 0.0, LATE)
 	money = maxi(0, int(d.get("money", 20)))
 	loaves = maxi(0, int(d.get("loaves", 0)))
@@ -165,14 +170,15 @@ func stamp() -> int:
 	return -day if guest() else day
 
 
-func visit(d: int, m: float) -> void:
+func visit(d: int, m: float, slot := 0, free := 0) -> void:
 	var came := _own.is_empty()
 	if came:
-		_own = [day, minute, today.duplicate(true)]
+		_own = [day, minute, today.duplicate(true), Year.base.duplicate()]
 	var other := d != day
 	if other and not came and day == int(_own[0]):                    # (it was the same day as at home: what's been done counts there, too)
 		_own[2] = today.duplicate(true)
 	day = d
+	Year.base = [d, slot if slot > 0 else d, free]
 	if other or absf(minute - m) > 4.0:
 		minute = m
 		paint_sky()
@@ -186,8 +192,8 @@ func save() -> void:
 	changed.emit()
 	if town.hud:
 		town.hud.refresh()
-	if saves():
-		Profile.data["life"] = {"day": day if _own.is_empty() else _own[0], "minute": minute if _own.is_empty() else _own[1], "money": money, "loaves": loaves, "hot": hot, "round": round_, "stars": stars, "today": today if _own.is_empty() or day == int(_own[0]) else _own[2], "pocket": pocket, "seen": seen, "told": told, "bag": bag, "home": home, "been": been, "photos": town.snaps.pack()}
+	if saves() and not gone:
+		Profile.data["life"] = {"cal": Year.base.duplicate() if _own.is_empty() else _own[3], "day": day if _own.is_empty() else _own[0], "minute": minute if _own.is_empty() else _own[1], "money": money, "loaves": loaves, "hot": hot, "round": round_, "stars": stars, "today": today if _own.is_empty() or day == int(_own[0]) else _own[2], "pocket": pocket, "seen": seen, "told": told, "bag": bag, "home": home, "been": been, "photos": town.snaps.pack()}
 		Profile.save()
 		if Profile.failed and not _warned and town.hud:
 			_warned = true
@@ -195,6 +201,7 @@ func save() -> void:
 
 
 var _warned := false
+var gone := false                       # another save's been chosen: this one isn't written any more
 
 
 # ------------------------------------------------------------------ the clock
@@ -226,11 +233,11 @@ func late() -> bool:
 	return minute >= 21 * 60 or minute < 300.0
 
 
-func to_bed() -> void:
+func to_bed(free := false) -> void:
 	if guest():
 		town.hud.tell("In this town %s says when it's morning." % Net.player_name(1), "W tym mieście o poranku decyduje %s." % Net.player_name(1))
 		return
-	next_day()
+	next_day(free)
 	if town.walker.ride != "bike":
 		if town.bikes.own_now:                                         # (it's brought to your door: not a second one, red and slow)
 			town.bikes._gone()
@@ -243,15 +250,49 @@ func to_bed() -> void:
 
 
 ## In your bed, or on a bench
-func next_day() -> void:
+func next_day(free := false) -> void:
 	if minute < 300.0:                                             # (after midnight: the same day, only later)
 		minute = MORNING
 		return
 	if Year.feast(day) == "newyear":                                # (slept through the bells: the year's over all the same)
 		YearEnd.over(self)
+	var month: int = Year.at(day)[0]
+	var s := Year.slot(day)
+	var f := Year.spare(day)
 	day += 1
+	Year.base = [day, s, f + 1] if free else [day, s + 1, 0]
 	minute = MORNING
 	_fresh(true)
+	if Year.at(day)[0] != month and not guest():                   # (a new month: a save point by itself)
+		_mark_month.call_deferred()
+
+
+func _mark_month() -> void:
+	if saves():
+		save()
+		var m: Array = Year.IN[Year.at(day)[0]]
+		Memories.keep(["The beginning of %s" % m[0], "Początek miesiąca: %s" % m[1]], true)
+
+
+## To the first day of a month, with everything you have (asked: "the ability to start a month")
+func jump(month: int) -> void:
+	if Net.is_online():
+		return
+	save()
+	Memories.keep(["Before you turned the pages of the calendar", "Przed zmianą miesiąca"], true)
+	alight()
+	round_.clear()
+	var to := Year.first_of(month, day)
+	day += 1
+	Year.base = [day, to, 0]
+	minute = MORNING
+	_fresh(true)
+	if town.flat:
+		town.walker.place(town.flat.start(), town.flat.start_way())
+	paint_sky()
+	save()
+	new_morning()
+	town.hud.good_night(day, false)
 
 
 func _fresh(slept: bool) -> void:
@@ -268,12 +309,31 @@ func _bed_asks() -> void:
 	var f: Dictionary = town.feasts.info()
 	var waiting: bool = not f.is_empty() and not town.feasts.done_today()
 	if guest() or told.has("how_all") or (not waiting and (minute >= 17 * 60 or minute < 300.0)):
-		to_bed()
+		_tomorrow()
 		return
 	var why := ["The day isn't over yet. Sleep until tomorrow?", "Dzień jeszcze się nie skończył. Spać do jutra?"]
 	if waiting:
 		why = ["It's still %s today! If you go to bed now, it'll be over. Sleep anyway?" % (f["name"][0] as String).trim_suffix("!"), "Dzisiejsze święto (%s) jeszcze trwa! Jeśli teraz zaśniesz, ominie cię. Mimo to spać?" % (f["name"][1] as String).trim_suffix("!")]
-	town.hud.ask(["To bed already?", "Już do łóżka?"], why, [["Not yet", "Jeszcze nie", func() -> void: pass], ["Good night!", "Dobranoc!", to_bed]])
+	town.hud.ask(["To bed already?", "Już do łóżka?"], why, [["Not yet", "Jeszcze nie", func() -> void: pass], ["Good night!", "Dobranoc!", _tomorrow]])
+
+
+## On to the next date, or a free day in between (asked: "so you can still free roam, play more before you have to leave")
+func _tomorrow() -> void:
+	if guest() or told.has("how_all") or minute < 300.0 or Year.room_for(day) < 1:
+		to_bed()
+		return
+	var s := Year.slot(day) + 1
+	var was: Array = Year.base
+	Year.base = [day + 1, s, 0]                                     # (how tomorrow would be called, one way and the other)
+	var on: Array = Year.text(day + 1)
+	var fe := Year.feast(day + 1)
+	Year.base = [day + 1, s - 1, int(was[2] if day == int(was[0]) else 0) + 1]
+	var off: Array = Year.text(day + 1)
+	Year.base = was
+	var nm: Array = town.feasts.Data.LIST[fe]["name"] if fe != "" and town.feasts else ["", ""]
+	town.hud.ask(["What shall tomorrow be?", "Jaki ma być jutrzejszy dzień?"], ["There's no hurry. Before the next date in the calendar you can have as many free days as you like: for friends, games and your shelves.", "Nie ma pośpiechu. Przed następną datą w kalendarzu możesz mieć jeszcze wolne dni: na przyjaciół, gry i półki w mieszkaniu."], [
+		["On to %s%s" % [on[0], ": " + (nm[0] as String).trim_suffix("!") if fe != "" else ""], "Dalej: %s%s" % [on[1], ", " + (nm[1] as String).trim_suffix("!") if fe != "" else ""], to_bed.bind(false)],
+		["A free day: %s" % off[0], "Wolny dzień: %s" % off[1], to_bed.bind(true)]])
 
 
 ## Whatever begins anew with the day
@@ -295,6 +355,9 @@ func morning() -> void:
 		return
 	var f: Dictionary = town.feasts.info()
 	if f.is_empty() or town.feasts.done_today():
+		if Year.spare(day) > 0:
+			town.hud.tell("A free day, all yours! N has some ideas.", "Wolny dzień, cały dla ciebie! Pod N są pomysły.")
+			return
 		var i := 1
 		while i < 4 and Year.feast(day + i) == "":
 			i += 1
@@ -586,12 +649,13 @@ func _offers() -> Array:
 			add.call(n.offer(w.global_position))
 		add.call(town.flat.pet(w.global_position))
 	var c: Array = town.critters.offer(w.global_position)          # (a stray sits by somebody: it comes first)
-	if not c.is_empty() and c[0] in ["critters:stray", "critters:hungry"] and not _facing_somebody():
+	if not c.is_empty() and c[0] in ["critters:stray", "critters:hungry", "critters:feedcat"] and not _facing_somebody():
 		out.append(c)
-	for n: Node in [town.feasts, town.gear, town.fishing]:                        # (a feast, the chest, the end of a jetty)
+	for n: Node in [town.feasts, town.errands, town.gear, town.fishing]:                        # (a feast, the chest, the end of a jetty)
 		if n:
 			add.call(n.offer(w.global_position))
 	add.call(_to_say(near_person()))
+	add.call(c)                                                    # (looking at both: E feeds the cat)
 	for n: Node in [town.garden, town.stars, town.playground, town.finds, town.walls, town.castle, town.reserve, town.rails] + town.houses + [town.maluch, town.ranch, town.bison, town.forest, town.critters, town.lido, town.sowa, town.museum, town.geo, town.bikes, town.bus]:
 		if n:
 			add.call(n.offer(w.global_position))
@@ -623,6 +687,10 @@ func _to_say(who: String) -> Array:
 	var fe: Array = town.feasts.prompt(who) if town.feasts and not waits(who) else []          # (whoever's waiting for bread gets it first)
 	if not fe.is_empty():
 		return fe
+	if town.errands and not waits(who):
+		var er: Array = town.errands.prompt(who)
+		if not er.is_empty():
+			return er
 	var n: String = People.LIST[who]["name"]
 	var pl: Array = People.LIST[who]["pl"]
 	if who in round_:
@@ -678,6 +746,7 @@ func use(second := false) -> void:
 				if n.kind == it[0].get_slice(":", 0):
 					n.use(arg)
 		"feast": town.feasts.use(arg)
+		"errand": town.errands.use(arg)
 		"fish": town.fishing.use(arg)
 		"geo": town.geo.use(arg)
 		"bison": town.bison.use(arg)
@@ -823,9 +892,15 @@ func _lead_on() -> void:
 
 func _talk(who: String, usual := false) -> void:
 	var q: Dictionary = People.LIST[who]
+	if not told.get("met") is Array:                                 # (the map tells more about whoever you've met: map_page.gd)
+		told["met"] = []
+	if not who in told["met"]:
+		told["met"].append(who)
 	if not usual and town.feasts and not waits(who) and town.feasts.talk(who):
 		return
 	if not usual and town.party and town.party.talk(who):
+		return
+	if not usual and town.errands and not waits(who) and town.errands.talk(who):
 		return
 	if who in round_:
 		var tip := 3 if warm > 0.0 else 0
@@ -1208,6 +1283,9 @@ func ideas() -> Array:
 	var earn := [["Earn some money", "Zarób trochę pieniędzy"], ["Pani Krysia in the bakery needs somebody to take bread to people.", "Pani Krysia z piekarni szuka kogoś, kto zaniesie ludziom chleb."], shop_at("bakery"), "ryebread"]
 	if job == "" and money < 6 and told.has("letter"):
 		out.append(earn)
+	var wish: Array = town.errands.idea() if town.errands and told.has("letter") and not late() else []          # (what a neighbour would like today, by the season)
+	if not wish.is_empty():
+		out.append(wish)
 	var din: Array = town.party.idea()
 	if not din.is_empty():
 		out.append(din)

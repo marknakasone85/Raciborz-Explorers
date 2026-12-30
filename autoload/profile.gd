@@ -2,8 +2,8 @@ extends Node
 ## This computer's player. Saved in user://profile.json. (Tests with --profile=X use profile_X.json.)
 
 var path := "user://profile.json"
-## "rejoin": the game this computer was last in; "host_code": the join code it last gave out; "ask_code": it asks friends for one; "life": your flat, your money, your day (life.gd)
-var data := {"name": "", "id": "", "rejoin": {}, "host_code": {}, "ask_code": false, "life": {}, "music": true, "lang": "pl", "keys": true, "mouse": 1.0, "volume": 1.0, "voices": 1.0, "read": true, "ready": "", "picture": "high", "full": false}
+## "rejoin": the game this computer was last in; "host_code": the join code it last gave out; "ask_code": it asks friends for one; "life": your flat, your money, your day (life.gd); "points": save points (memories.gd)
+var data := {"name": "", "id": "", "rejoin": {}, "host_code": {}, "ask_code": false, "life": {}, "points": [], "music": true, "lang": "pl", "keys": true, "mouse": 1.0, "volume": 1.0, "voices": 1.0, "read": true, "ready": "", "picture": "high", "full": false}
 
 
 func _ready() -> void:

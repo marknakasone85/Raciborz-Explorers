@@ -39,7 +39,7 @@ func _begin() -> void:
 		town.life.minute = 1.0
 		town.life.paint_sky()
 		lines = ARRIVAL.map(func(q: Array) -> Array: return ["", q, -1])
-		Sfx.near("bell")
+		Sfx.near("peal", -9.0)
 		Sfx.near("clap")
 	else:
 		_platform()

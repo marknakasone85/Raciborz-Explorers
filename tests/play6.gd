@@ -392,8 +392,9 @@ func cats() -> void:
 	for m in 2:
 		var cat: Node3D = C.colony[0][0]
 		await walk_to(cat.global_position, 1.8)
-		ok((await prompt()) == "critters:feedcat", "meal %d: %s" % [m + 1, str(l.offer())])
-		await key(KEY_F)
+		var second: bool = (await prompt()) != "critters:feedcat" and not l.other().is_empty() and l.other()[0] == "critters:feedcat"          # (somebody's in the way: then it's E)
+		ok(l.offer()[0] == "critters:feedcat" or second, "meal %d: %s, %s" % [m + 1, str(l.offer()), str(l.other())])
+		await key(KEY_E if second else KEY_F)
 		await wait(3.5)
 	ok(C.friend != null and C.friend.has_meta("cat"), "it trusts me")
 	await to_person("magda")

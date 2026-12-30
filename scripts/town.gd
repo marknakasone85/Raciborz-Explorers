@@ -41,6 +41,7 @@ const House := preload("res://scripts/house.gd")
 const Fronts := preload("res://scripts/fronts.gd")
 const Aqua := preload("res://scripts/aqua.gd")
 const Prints := preload("res://scripts/prints.gd")
+const Errands := preload("res://scripts/errands.gd")
 const Stars := preload("res://scripts/stars.gd")
 const Garden := preload("res://scripts/garden.gd")
 const Snaps := preload("res://scripts/snaps.gd")
@@ -108,6 +109,7 @@ var sights: Node3D                 # the Matka Polka monument, the stained glass
 var finds: Node3D                  # small surprises among the blocks of flats (finds.gd)
 var theatre: Node3D                # the puppets in the old open-air theatre (theatre.gd)
 var makers: Node3D                 # jars, pierogi, ping-pong, the van, the yard market (makers.gd)
+var errands: Node3D                  # people's wishes, by the season (errands.gd)
 var prints: Node3D                   # footprints and puddles (prints.gd)
 var aqua: Node3D                     # the indoor pools (aqua.gd), or null
 var fronts: Node3D                   # balconies, sills, cornices (fronts.gd)
@@ -426,6 +428,10 @@ func _ready() -> void:
 	feasts.town = self
 	add_child(feasts)
 	feasts.build()
+	errands = Errands.new()                                                # what the neighbours would like today, by the season
+	errands.name = "Errands"
+	errands.town = self
+	add_child(errands)
 	seasons = Seasons.new()
 	seasons.name = "Seasons"
 	seasons.town = self

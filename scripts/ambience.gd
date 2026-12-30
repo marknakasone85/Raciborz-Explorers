@@ -5,8 +5,11 @@ extends Node
 var town: Node3D
 var _woods := {}                     # squares of 32 m -> how many trees
 var _t := 0.0
-var _next := {"bird": 2.0, "crow": 12.0, "owl": 9.0, "dog": 20.0, "cock": 14.0, "clock": 90.0}
+var _next := {"bird": 2.0, "crow": 12.0, "owl": 9.0, "dog": 20.0, "cock": 14.0, "clock": 90.0, "farm": 8.0}
 var _wet := 0.0
+var _minute := 0.0
+const TABLES := Vector2(-16.0, 22.0)      # the café tables on the Rynek
+const FARM := {"east": [["sheep", 407.0, -1650.0, 60.0], ["sheep", 420.0, -1640.0, 60.0], ["cow", 388.0, 778.0, 260.0], ["neigh", 1893.0, 74.0, 90.0]], "south": [["cow", 160.0, 260.0, 260.0]]}
 
 
 func _ready() -> void:
@@ -81,6 +84,15 @@ func _process(dt: float) -> void:
 		var k := 0.25 if room != "" else 1.0
 		Sfx.hum("water", _wet * _wet * k)
 		Sfx.hum("crickets", (0.75 if dark else (0.35 if h == "dusk" else 0.0)) * k if not _cold() else 0.0)
+		var out := 1.0 if room == "" else 0.12
+		var day := 1.0 if h == "day" else (0.9 if h == "dawn" else (0.45 if h == "dusk" else 0.0))
+		Sfx.hum("birds", clampf(0.12 + 0.88 * _leafy(p), 0.0, 1.0) * day * out if not _cold() else 0.0)
+		Sfx.hum("wind", (0.35 if _cold() else 0.0) * out + (0.4 if room == "" and p.y > town.height(p.x, p.z) + 12.0 else 0.0))
+		var tables := Vector2(p.x - TABLES.x, p.z - TABLES.y).length() if town.map == "centre" and town.life.is_open("umbrellas") else 999.0
+		Sfx.hum("cafe", clampf(1.0 - tables / 26.0, 0.0, 1.0) * out if not dark else 0.0)
+		if town.map == "centre" and int(_minute) < 720 and int(town.life.minute) >= 720 and _minute > 0.0:          # (noon: the parish church)
+			Sfx.at("peal", Vector3(60, 50, 120), -5.0)
+		_minute = town.life.minute
 		Sfx.hum("murmur", clampf((_folk(p) - 3) / 12.0, 0.0, 0.8))
 		Sfx.room(1.0 if room.begins_with("church") else (0.3 if room != "" else 0.0))
 	for nm: String in _next:
@@ -90,7 +102,7 @@ func _process(dt: float) -> void:
 		var leafy := _leafy(p)
 		match nm:
 			"bird":
-				_next[nm] = randf_range(0.6, 3.0) if leafy > 0.5 else randf_range(2.5, 9.0)
+				_next[nm] = randf_range(3.0, 9.0) if leafy > 0.5 else randf_range(5.0, 14.0)          # (one close by now and then; the rest are a recording)
 				if not dark and not _cold() and randf() < 0.25 + leafy and Sfx._room.wet < 0.05:
 					Sfx.at("bird", _some(p, 9.0, 38.0, 7.0), -4.0 if h == "dusk" else 0.0)
 			"crow":
@@ -109,6 +121,12 @@ func _process(dt: float) -> void:
 				_next[nm] = randf_range(30.0, 80.0)
 				if h == "dawn" and town.map == "east":
 					Sfx.at("cock", _some(p, 50.0, 110.0, 2.0))
+			"farm":
+				_next[nm] = randf_range(9.0, 26.0)
+				var some: Array = (FARM.get(town.map, []) as Array).filter(func(q: Array) -> bool: return Vector2(p.x - q[1], p.z - q[2]).length() < q[3])
+				if not dark and not some.is_empty():
+					var q: Array = some.pick_random()
+					Sfx.at(q[0], Vector3(q[1], town.floor_at(q[1], q[2]) + 1.0, q[2]) + Vector3(randf_range(-12, 12), 0, randf_range(-12, 12)))
 			"clock":                                    # today's walk: the church strikes now and then
 				_next[nm] = randf_range(150.0, 260.0)
 				if town.map == "centre":

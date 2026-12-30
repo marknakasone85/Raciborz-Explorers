@@ -193,7 +193,8 @@ func edges() -> void:
 	ready_rules()
 	var L: Node3D = town.lido
 	var n := 0
-	for id: String in ["big", "lanes", "rec"]:
+	var only := Settings.arg("of")                                  # (one pool, so that three can go side by side)
+	for id: String in ["big", "lanes", "rec"] if only == "" else [only]:
 		var r: Rect2 = L.POOLS[id][0]
 		for c: Vector2 in [Vector2(0.12, 0.12), Vector2(0.88, 0.12), Vector2(0.5, 0.5), Vector2(0.12, 0.88), Vector2(0.88, 0.88)]:
 			for i in 8:
@@ -212,7 +213,9 @@ func edges() -> void:
 					n += 1
 				else:
 					ok(false, "%s from %.0f, %.0f to %.1f: at %.1f, %.2f, %.1f" % [id, p.x, p.y, TAU * i / 8.0, w.global_position.x, w.global_position.y, w.global_position.z])
-	ok(n == 120, "out of the water %d times of 120" % n)
+	ok(n == (120 if only == "" else 40), "out of the water %d times" % n)
+	if only in ["lanes", "rec"]:
+		return
 	for q: Array in [["the ring", Vector3(-36.5, 6.2, -659.5)], ["a slide's floor", Vector3(-50, 6.0, -690)], ["under the Boomerang", Vector3(-56, 6.0, -708)], ["the castle", Vector3(-73, 9.5, -691)], ["the paddling pool", Vector3(-60, 4.4, -676)]]:
 		w.place(q[1], 0.0)
 		await wait(1.6)

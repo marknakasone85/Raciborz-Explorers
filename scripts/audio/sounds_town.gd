@@ -8,19 +8,23 @@ const R := 22050
 const LIST := {
 	"lull": [2, -7.0, 5.0, 60.0], "giggle": [2, -5.0, 6.0, 60.0], "whistle": [1, -9.0, 6.0, 90.0], "bikebell": [1, -6.0, 3.0, 60.0], "honk": [1, -5.0, 3.0, 60.0], "putt": [1, -13.0, 3.0, 40.0], "purr": [1, -10.0, 1.5, 12.0], "chitter": [3, -6.0, 3.0, 40.0], "clap": [2, -4.0, 4.0, 60.0], "piece": [2, -6.0, 2.0, 20.0],
 	"swing": [3, -10.0, 2.0, 30.0], "clang": [4, -5.0, 4.0, 120.0], "hit": [4, -4.0, 3.0, 60.0], "twang": [3, -7.0, 3.0, 70.0], "thunk": [3, -6.0, 3.0, 80.0],
-	"hurt": [3, -5.0, 3.0, 60.0], "shout": [4, -5.0, 7.0, 200.0], "horn": [2, 0.0, 40.0, 900.0], "bell": [1, 0.0, 40.0, 1200.0], "groan": [4, -6.0, 5.0, 90.0], "splash": [2, -5.0, 4.0, 90.0],
-	"hoof": [4, -7.0, 5.0, 120.0], "step": [5, -17.0, 2.0, 25.0], "shutter": [1, -7.0, 1.0, 1.0], "coin": [2, -9.0, 3.0, 30.0], "boom": [3, 0.0, 14.0, 300.0], "break": [1, 1.0, 20.0, 400.0], "cheer": [2, -3.0, 14.0, 300.0], "eat": [2, -11.0, 2.0, 15.0],
+	"hurt": [3, -5.0, 3.0, 60.0], "shout": [4, -5.0, 7.0, 200.0], "horn": [2, 0.0, 40.0, 900.0], "bell": [2, 0.0, 40.0, 1200.0], "groan": [4, -6.0, 5.0, 90.0], "splash": [2, -5.0, 4.0, 90.0],
+	"hoof": [4, -7.0, 5.0, 120.0], "step": [5, -17.0, 2.0, 25.0], "shutter": [1, -7.0, 1.0, 1.0], "coin": [4, -9.0, 3.0, 30.0], "boom": [3, 0.0, 14.0, 300.0], "break": [1, 1.0, 20.0, 400.0], "cheer": [4, -3.0, 14.0, 300.0], "eat": [2, -11.0, 2.0, 15.0],
 	"tick": [1, -8.0, 1.0, 1.0], "glint": [1, -7.0, 14.0, 220.0], "roar": [2, -1.0, 16.0, 260.0], "flame": [1, -3.0, 9.0, 120.0], "gulp": [2, -3.0, 9.0, 90.0], "kill": [1, -9.0, 1.0, 1.0], "heart": [1, -6.0, 1.0, 1.0],
 	
 	"growl": [3, -3.0, 6.0, 120.0], "howl": [3, -4.0, 14.0, 500.0], "hiss": [2, -4.0, 5.0, 90.0], "cackle": [3, -5.0, 7.0, 180.0], "flutter": [2, -6.0, 6.0, 120.0], "hex": [2, -7.0, 5.0, 160.0], "pour": [1, -8.0, 2.0, 25.0], "doom": [3, -1.0, 1.0, 1.0],
 	"engine": [1, -9.0, 4.0, 120.0], "drone": [1, -9.0, 6.0, 140.0], "radio": [1, -10.0, 2.0, 30.0],
+	"birds": [1, -13.0, 1.0, 1.0], "cafe": [1, -15.0, 1.0, 1.0], "steam": [1, -11.0, 5.0, 130.0], "neigh": [1, -7.0, 8.0, 160.0], "sheep": [1, -9.0, 7.0, 120.0], "cow": [1, -9.0, 12.0, 220.0], "peal": [1, -3.0, 40.0, 1200.0],
 	"wind": [1, -20.0, 1.0, 1.0], "fire": [1, -11.0, 2.5, 26.0], "bees": [1, -8.0, 2.5, 30.0],
-	"bird": [10, -15.0, 7.0, 90.0], "crow": [3, -10.0, 9.0, 160.0], "owl": [2, -11.0, 9.0, 140.0], "dog": [3, -12.0, 16.0, 260.0], "cock": [2, -12.0, 16.0, 260.0], "faraway": [3, -3.0, 60.0, 500.0],
+	"bird": [10, -15.0, 7.0, 90.0], "crow": [3, -10.0, 9.0, 160.0], "owl": [3, -11.0, 9.0, 140.0], "dog": [3, -12.0, 16.0, 260.0], "cock": [1, -12.0, 16.0, 260.0], "faraway": [3, -3.0, 60.0, 500.0],
 	"water": [1, -13.0, 1.0, 1.0], "crickets": [1, -24.0, 1.0, 1.0], "murmur": [1, -17.0, 1.0, 1.0],
-	"step_grass": [5, -18.0, 2.0, 25.0], "step_snow": [5, -14.0, 2.0, 25.0], "step_wood": [4, -13.0, 2.5, 30.0], "step_hall": [4, -12.0, 4.0, 40.0], "door": [2, -7.0, 3.0, 40.0], "organ": [1, -10.0, 1.0, 1.0], "drums": [1, -13.0, 1.0, 1.0], "feast": [1, -9.0, 1.0, 1.0],
+	"step_grass": [5, -18.0, 2.0, 25.0], "step_snow": [5, -14.0, 2.0, 25.0], "step_wood": [4, -13.0, 2.5, 30.0], "step_hall": [4, -12.0, 4.0, 40.0], "door": [1, -7.0, 3.0, 40.0], "organ": [1, -10.0, 1.0, 1.0], "drums": [1, -13.0, 1.0, 1.0], "feast": [1, -9.0, 1.0, 1.0],
 }
 ## Black powder (1648): a slower, deeper bang than a rifle's, and a long roll back off the hills
-const LOOPS := ["wind", "fire", "bees", "water", "crickets", "murmur", "organ", "drums", "feast", "engine", "drone", "radio"]
+## Recordings instead (asked, 30 December 2026: "would Pixabay or any of the free and open source sounds be helpful?"): data/sounds/NAME_N.wav or .mp3, copied from the big game; whose they are: SOUNDS.md. All the others are made in code
+const RECORDED := ["step", "step_grass", "step_snow", "step_wood", "step_hall", "coin", "door", "hoof", "neigh", "owl", "cock", "sheep", "cow", "bell", "peal", "cheer", "water", "wind", "birds", "murmur", "cafe", "steam", "engine"]
+const MP3 := ["peal", "cheer", "water", "wind", "birds", "murmur", "cafe", "steam", "engine"]
+const LOOPS := ["birds", "cafe", "steam", "wind", "fire", "bees", "water", "crickets", "murmur", "organ", "drums", "feast", "engine", "drone", "radio"]
 
 
 static func make(name: String, v: int) -> AudioStreamWAV:

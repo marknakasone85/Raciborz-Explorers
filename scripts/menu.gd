@@ -6,6 +6,7 @@ const Words := preload("res://scripts/data/words.gd")
 const Foods := preload("res://scripts/data/foods.gd")
 const UI := preload("res://scripts/ui.gd")
 const Hud := preload("res://scripts/hud.gd")
+const Memories := preload("res://scripts/memories.gd")
 var _box: Control
 
 
@@ -81,10 +82,13 @@ func _first() -> void:
 	v.add_child(UI.text(Words.two("Fill your flat with good things to eat, and get to know the whole town!", "Zapełnij mieszkanie pysznościami i poznaj całe miasto!"), 24, UI.INK, 490))
 	var l: Dictionary = Profile.data["life"]
 	var begun: bool = not l.is_empty()
-	v.add_child(UI.button(Words.two("Go on: day %d" % int(l.get("day", 1)), "Graj dalej: dzień %d" % int(l.get("day", 1))) if begun else Words.two("Play", "Graj"), func() -> void: Net.start_offline({}), UI.GREEN, 34, 92))
+	v.add_child(UI.button(Words.two("Go on: %s", "Graj dalej: %s") % Words.pick(Memories.date_of(l)).get_slice(", ", 1) if begun else Words.two("Play", "Graj"), func() -> void: Net.start_offline({}), UI.GREEN, 34, 92))
 	if begun:
 		v.add_child(UI.text(Words.two("In your flat: %d of %d" % [(l.get("home", []) as Array).size(), Foods.LIST.size()], "W mieszkaniu: %d z %d" % [(l.get("home", []) as Array).size(), Foods.LIST.size()]), 20, Color(UI.INK, 0.7)))
 		v.add_child(UI.button(Words.two("Begin again", "Zacznij od nowa"), _sure))
+	var cal := UI.button(Words.two("Calendar and save points", "Kalendarz i zapisy gry"), _calendar, UI.GOLD)
+	cal.name = "Calendar"
+	v.add_child(cal)
 	v.add_child(UI.button(Words.two("Play with friends", "Graj z przyjaciółmi"), _friends, UI.GREEN))
 	v.add_child(UI.button(Words.two("Settings", "Ustawienia"), _settings))
 	var r := UI.row()
@@ -101,13 +105,39 @@ func _first() -> void:
 func _sure() -> void:
 	var v := _page(560)
 	v.add_child(UI.text(Words.two("Begin again?", "Zacząć od nowa?"), 38))
-	v.add_child(UI.text(Words.two("Everything in your flat will be gone.", "Wszystko z twojego mieszkania zniknie."), 24, UI.INK, 480))
+	v.add_child(UI.text(Words.two("You start with an empty flat. Your game so far stays as a save point in the calendar.", "Zaczynasz z pustym mieszkaniem. Dotychczasowa gra zostanie jako zapis w kalendarzu."), 24, UI.INK, 480))
 	v.add_child(UI.button(Words.two("No, keep it", "Nie, zostaw"), _first, UI.GREEN, 28, 76))
 	v.add_child(UI.button(Words.two("Yes, begin again", "Tak, od nowa"), func() -> void:
+		Memories.keep(["Before you began again", "Przed rozpoczęciem od nowa"], true)
 		load("res://scripts/snaps.gd").forget_all()
 		Profile.data["life"] = {}
 		Profile.save()
 		_first(), UI.RED, 22, 54))
+
+
+func _calendar() -> void:
+	var v := _page(1180)
+	v.add_child(UI.text(Words.two("Calendar and save points", "Kalendarz i zapisy gry"), 38))
+	Memories.into(v, Profile.data["life"], _turn, func(id: int) -> void:
+			if Memories.go_back(id):
+				Net.start_offline({}),
+		Callable(), _calendar)
+	v.add_child(UI.button(Words.two("Back", "Wróć"), _first, UI.GREEN, 26, 60))
+
+
+func _turn(m: int) -> void:
+	var v := _page(640)
+	var y: Array = preload("res://scripts/data/year.gd").IN[m]
+	v.add_child(UI.text(Words.two("Start in %s?" % y[0], "Zacząć? %s" % (y[1] as String).capitalize()), 38))
+	v.add_child(UI.text(Words.pick(Memories.about(m)), 24, UI.INK, 560))
+	var b := UI.button(Words.two("Yes, let's go!", "Tak, chodźmy!"), func() -> void:
+		Memories.keep(["Before you turned the pages of the calendar", "Przed zmianą miesiąca"], true)
+		Profile.data["life"] = Memories.turn(Profile.data["life"], m)
+		Profile.save()
+		Net.start_offline({}), UI.GREEN, 28, 76)
+	b.name = "Yes"
+	v.add_child(b)
+	v.add_child(UI.button(Words.two("No, back", "Nie, wróć"), _calendar, UI.SKY, 22, 54))
 
 
 func _settings() -> void:

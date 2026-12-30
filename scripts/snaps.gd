@@ -5,6 +5,7 @@ extends Node3D
 ##   A picture: {id, key, stars, gold, many, day, sold, hung}; key: "animal:goat", "place:The Rynek", "sunset", "sunrise", "view", or "" for anything else
 
 const Kit := preload("res://scripts/kit.gd")
+const Memories := preload("res://scripts/memories.gd")
 const Animals := preload("res://scripts/data/animals.gd")
 const Places := preload("res://scripts/data/places.gd")
 const Words := preload("res://scripts/data/words.gd")
@@ -66,6 +67,8 @@ func unpack(d: Variant) -> void:
 	bought = clampi(int(d.get("bought", 0)), 0, A_DAY)
 	_day = int(d.get("day", 0))
 	_next = maxi(_next, int(d.get("next", 1)))
+	for id: int in Memories.pictures():                              # (never the number of a picture that a save point still has)
+		_next = maxi(_next, id + 1)
 
 
 func new_day() -> void:
@@ -123,7 +126,7 @@ func of(id: int) -> Dictionary:
 func throw_away(id: int) -> void:
 	album = album.filter(func(q: Dictionary) -> bool: return q["id"] != id)
 	_have.erase(id)
-	if FileAccess.file_exists(file(id)):
+	if FileAccess.file_exists(file(id)) and not Memories.pictures().has(id):          # (a save point may still have it)
 		DirAccess.remove_absolute(file(id))
 	town.life.save()
 	if town.flat:
@@ -134,7 +137,7 @@ static func forget_all() -> void:
 	var d := DirAccess.open(folder())
 	if d:
 		for f in d.get_files():
-			if f.get_extension() == "jpg" and f.get_basename().is_valid_int():
+			if f.get_extension() == "jpg" and f.get_basename().is_valid_int() and not Memories.pictures().has(int(f.get_basename())):
 				d.remove(f)
 
 

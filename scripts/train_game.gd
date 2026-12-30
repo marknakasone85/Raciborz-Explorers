@@ -36,6 +36,7 @@ func home() -> Node3D:
 func begin() -> void:
 	var R: Node3D = lido
 	R.free_line()
+	Sfx.loop("steam", true, -6.0)
 	self_ = level == 0
 	for q: Array in R.halts:
 		plan.append(["stop", _rel(q[1]), q[0]])
@@ -86,7 +87,7 @@ func _board(t: Transform3D, text: String) -> void:
 
 
 func _exit_tree() -> void:
-	Sfx.loop("engine", false)
+	Sfx.loop("steam", false)
 	var next_: Control = hud._page
 	if next_ == self or not is_instance_valid(next_) or next_.get("plan") == null:
 		lido.park()

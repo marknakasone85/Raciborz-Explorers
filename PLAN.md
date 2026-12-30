@@ -305,6 +305,8 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 
 - **Faces and bodies like real people's** *(asked, 27 December 2026)*: the heads of the big game (MakeHuman, CC0), mixed into 31 of our own: friendlier, with six children's heads, six young ones for you, grandmas with buns and grandpas without hair. They blink, and their mouths move when they talk to you. Arms and legs bend in one piece. Siostra Maria has a habit and a veil, and each of the Three Kings his own colour and face.
 
+- **More time, and other wishes in every season** *(asked, 30 December 2026)*: free days between the dates of the calendar, save points, a start at any month; two neighbours a day who'd like something (snow to shovel, pansies to plant, snails to carry off the path, chestnuts to gather...); a map you can zoom into, which tells what there is to do once you've been there; recorded birds, bells, steps, animals and a steam engine from the big game.
+
 - **Not so blocky** *(asked, 28 December 2026)*: windows that lie back in the walls with rooms behind them, real balconies, cornices, gutters and flower boxes, warmer shade, heaped clouds, footprints in the snow, puddles to jump into after a rainy night. Learnt from the owner's [Hold the Line](https://github.com/marknakasone85/Hold-the-Line).
 
 **What was planned for these three** *(done)*:

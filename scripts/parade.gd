@@ -373,7 +373,7 @@ static func tally(town: Node3D) -> Array:
 	var parade: int = int(town.feasts.step().get("scene", "") == "parade" and not (d is Dictionary and d.has("parade")))
 	var helped: int = (d.size() if d is Dictionary else 0) + parade
 	return [["Feasts you helped with: %d of %d" % [helped, 19], "Święta z twoją pomocą: %d z %d" % [helped, 19]], ["On your shelves: %d of %d" % [life.home.size(), life.Foods.LIST.size()], "Na twoich półkach: %d z %d" % [life.home.size(), life.Foods.LIST.size()]],
-		["Stars from your friends: %d" % stars, "Gwiazdki od przyjaciół: %d" % stars], ["Places you know: %d" % life.been.size(), "Znane miejsca: %d" % life.been.size()], ["Animals in your book: %d     Kinds of fish: %d" % [life.seen.size(), town.fishing.kinds().size()], "Zwierzęta w atlasie: %d     Gatunki ryb: %d" % [life.seen.size(), town.fishing.kinds().size()]],
+		["Stars from your friends: %d" % stars, "Gwiazdki od przyjaciół: %d" % stars], ["Neighbours you helped: %d" % int(life.told.get("helped", 0)), "Prośby sąsiadów, spełnione: %d" % int(life.told.get("helped", 0))], ["Places you know: %d" % life.been.size(), "Znane miejsca: %d" % life.been.size()], ["Animals in your book: %d     Kinds of fish: %d" % [life.seen.size(), town.fishing.kinds().size()], "Zwierzęta w atlasie: %d     Gatunki ryb: %d" % [life.seen.size(), town.fishing.kinds().size()]],
 		["Animals brought to safety: %d" % (int(life.told.get("rescued", 0)) + town.critters.saved_cats()), "Uratowane zwierzęta: %d" % (int(life.told.get("rescued", 0)) + town.critters.saved_cats())], ["People who are on their feet again: %d" % town.wanderers.helped(), "Ludzie, którzy stanęli na nogi: %d" % town.wanderers.helped()]]
 
 

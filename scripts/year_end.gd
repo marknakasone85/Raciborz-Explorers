@@ -42,18 +42,19 @@ static func arrived(town: Node3D) -> void:
 
 ## The twenty-ninth is New Year's Eve: how far along in the year you are, for the page "What now?"; empty once it's over
 static func how_far(life: Node) -> Array:
-	if life.told.has("year") or life.day > YEARS_END or life.guest():
+	var s: int = life.Year.slot(life.day)
+	if life.told.has("year") or s > YEARS_END or life.guest():
 		return []
-	var left: int = YEARS_END - life.day
+	var left: int = YEARS_END - s
 	if left == 0:
 		return ["Your year in Racibórz: the last day. New Year's Eve!", "Twój rok w Raciborzu: ostatni dzień. Sylwester!"]
-	return ["Your year in Racibórz: day %d of %d" % [life.day, YEARS_END], "Twój rok w Raciborzu: dzień %d z %d" % [life.day, YEARS_END]]
+	return ["Your year in Racibórz: date %d of %d. No hurry: at bedtime you can ask for a free day." % [s, YEARS_END], "Twój rok w Raciborzu: data %d z %d. Bez pośpiechu: przed snem możesz wybrać wolny dzień." % [s, YEARS_END]]
 
 
 # ------------------------------------------------------------------ the end
 ## Is it New Year's Eve, or past it? (feasts.gd when the bells have rung; life.gd when you go to bed without them)
 static func over(life: Node) -> void:
-	if not life.told.has("year") and not life.guest() and life.day >= YEARS_END:
+	if not life.told.has("year") and not life.guest() and life.Year.slot(life.day) >= YEARS_END:
 		life.told["year"] = "due"
 		life.save()
 

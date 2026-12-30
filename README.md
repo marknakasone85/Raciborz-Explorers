@@ -25,12 +25,15 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 | ![The playground in Park Roth](previews/playground.jpg) | ![Puppets in the old theatre](previews/puppets.jpg) |
 | ![Some of the people you'll meet](previews/people.jpg) | ![The White Lady's castle in Tworków](previews/tworkow.jpg) |
 | ![Swimming out of the hall into the snow](previews/pool.jpg) | ![Puddles after a rainy night](previews/rain.jpg) |
+| ![The map, close up](previews/map.jpg) | ![Raking leaves for a neighbour in October](previews/wish.jpg) |
 | ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
 
 ## What there is to do
 - **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, watching birds from a hide, driving a steam engine, building a bridge out of matches, fishing (through the ice, too), riding, swimming, slides, diving for rings and surfing.
 - **Real places:** the Rynek, the Piast castle, the churches, the museum with its mummy, the observatory, the arboretum with its maze, the bison farm, the great dam, the pools (indoors all year, slides outside from April to September), the Matka Polka monument, the ponds of Łężczok, the little railway of Rudy, the eight last pieces of the town wall and the castle ruin of Tworków.
 - **Small surprises among the blocks of flats:** ten of them, off the beaten track. One moves every night.
+- **Your own time:** the calendar has nineteen feasts, and as many free days in between as you like. Save points, and a start at any month.
+- **Neighbours who need a hand,** with something else in every season.
 - **An old legend:** puppets by the Oder show how Emma got away from the Turnip Counter, and how Racibórz got its name.
 - **A stamp book:** 39 stamps of Racibórz and of famous Poles, and a big surprise when it's full.
 - **Things of your own:** clothes and folk costumes, furniture, a bicycle, a little red car, an allotment to sow in spring and harvest in summer.
@@ -44,5 +47,5 @@ The Windows and Linux versions are built the same way as the Mac one, but have n
 Or with [Godot](https://godotengine.org) 4.8: open the folder, or double-click `Play Explorers.command` on a Mac.
 
 ## Thanks and licence
-Code and pictures: [MIT](LICENSE). The town is built from open data of **GUGiK**, the Polish national mapping agency; the outline of the swimming pools, three pieces of the town wall and the ruin, park, ponds and church of Tworków come from **© OpenStreetMap contributors** (ODbL). The people in it are made up, except the famous ones on the stamps. Their heads come from the **MakeHuman** project's free data (CC0): [who and what](art/heads/LICENSE.md).
+Recorded sounds: who made them, and their own licences, in [SOUNDS.md](SOUNDS.md). Code and pictures: [MIT](LICENSE). The town is built from open data of **GUGiK**, the Polish national mapping agency; the outline of the swimming pools, three pieces of the town wall and the ruin, park, ponds and church of Tworków come from **© OpenStreetMap contributors** (ODbL). The people in it are made up, except the famous ones on the stamps. Their heads come from the **MakeHuman** project's free data (CC0): [who and what](art/heads/LICENSE.md).
 What's planned: [PLAN.md](PLAN.md).

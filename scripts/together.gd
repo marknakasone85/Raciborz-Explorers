@@ -193,7 +193,7 @@ func _c_hello() -> void:
 	_asked[id] = Time.get_ticks_msec()
 	_here[id] = true
 	_s_welcome.rpc_id(id)
-	_s_day.rpc_id(id, town.life.day, town.life.minute)
+	_s_day.rpc_id(id, town.life.day, town.life.minute, town.life.Year.slot(town.life.day), town.life.Year.spare(town.life.day))
 	_tell_looks()
 	Net.settled(id)
 	var s: Node = town.get_node_or_null("Street")
@@ -249,7 +249,7 @@ func _company(dt: float) -> void:
 	var mine: Array = [town.wardrobe.look(), town.wardrobe.on()]
 	if multiplayer.is_server():
 		for id: int in _here:
-			_s_day.rpc_id(id, town.life.day, town.life.minute)
+			_s_day.rpc_id(id, town.life.day, town.life.minute, town.life.Year.slot(town.life.day), town.life.Year.spare(town.life.day))
 		if mine != _my_look:
 			_my_look = mine
 			looks[1] = mine
@@ -293,9 +293,9 @@ func _s_looks(all: Dictionary) -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func _s_day(day: int, minute: float) -> void:
+func _s_day(day: int, minute: float, slot: int, free: int) -> void:
 	if is_inside_tree() and is_finite(minute):
-		town.life.visit(clampi(day, 1, 100000), clampf(minute, 0.0, town.life.LATE))
+		town.life.visit(clampi(day, 1, 100000), clampf(minute, 0.0, town.life.LATE), clampi(slot, 1, 100000), clampi(free, 0, 60))
 
 
 # a wave (G)

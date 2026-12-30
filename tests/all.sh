@@ -11,8 +11,8 @@ rm -f $O/*.txt(N) $O/_*.out(N)
   for m in centre east north south; do echo "load_$m|--test=tour --at=a,-6,44,0 --map=$m"; done
   for p in zoo mushrooms maze; do echo "3_$p|--test=play3 --part=$p --map=east"; done
   for p in photo strays hedgehogs bus; do echo "3_$p|--test=play3 --part=$p"; done
-  for p in slides swim surf pads edges visit how; do echo "4_$p|--test=play4 --part=$p"; done
-  for p in sowa made lights flood birds party makao; do echo "5_$p|--test=play5 --part=$p"; done
+  for p in slides swim surf pads visit how; do echo "4_$p|--test=play4 --part=$p"; done; for p in big lanes rec; do echo "4_edges_$p|--test=play4 --part=edges --of=$p"; done
+  for p in sowa made lights birds party makao; do echo "5_$p|--test=play5 --part=$p"; done; for i in 1 2 3; do echo "5_flood$i|--test=play5 --part=flood --of=$i"; done
   for p in dam ride; do echo "5_$p|--test=play5 --part=$p --map=east"; done
   for p in solve quakes restaurant museum geo fishy market cats street friends; do echo "6_$p|--test=play6 --part=$p"; done
   for p in bison lake ranch; do echo "6_$p|--test=play6 --part=$p --map=east"; done
@@ -23,6 +23,7 @@ rm -f $O/*.txt(N) $O/_*.out(N)
   for p in klasy tag rides turnips reach; do echo "10_$p|--test=play10 --part=$p"; done
   for p in hide oak train slack handcar tower lines; do echo "13_$p|--test=play13 --map=north --part=$p"; done; echo "13_trip|--test=play13 --part=trip"; echo "away_n|--test=away --map=north"
   for p in tower bricks rub ring; do echo "14_$p|--test=play14 --part=$p"; done; for p in dama dama2 dama3 clock climb lost places; do echo "14_$p|--test=play14 --map=south --part=$p"; done; echo "14_trip|--test=play14 --part=trip"; echo "away_s|--test=away --map=south"; echo "14_across|--test=runside --map=east --part=across"
+  for p in days map places; do echo "16_$p|--test=play16 --part=$p"; done; for i in 0 1 2 3; do echo "16_wishes$i|--test=play16 --part=wishes --of=$i"; done; echo "16_points|--test=play16 --part=points"
   for p in winter dive water tube puddles; do echo "15_$p|--test=play15 --part=$p"; done
   for p in crane glass bridge finds ways; do echo "12_$p|--test=play12 --part=$p"; done
   for p in begin end empty home; do echo "11_$p|--test=story --story --part=$p"; done

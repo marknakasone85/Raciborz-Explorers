@@ -1,5 +1,5 @@
 extends Node
-## Every sound, made in code on background threads the first time a level asks for them (no sound files).
+## Every sound: most are made in code on background threads the first time they're asked for, some are recordings (data/sounds: sounds_town.gd RECORDED).
 ##   Sfx.at("clang", place)    a sound somewhere in the town        Sfx.near("coin")    a sound with no place
 ##   Sfx.loop("wind", true)    starts or stops a loop with no place  Sfx.burn(node)      a crackling fire on a node
 
@@ -89,6 +89,16 @@ func prepare() -> void:
 		_flat.append(q)
 	for nm: String in Sounds.LIST:
 		for v in Sounds.LIST[nm][0]:
+			if nm in Sounds.RECORDED:
+				var p := "res://data/sounds/%s_%d.%s" % [nm, v, "mp3" if nm in Sounds.MP3 else "wav"]
+				if ResourceLoader.exists(p):
+					var w: AudioStream = load(p)
+					if nm in Sounds.LOOPS and w is AudioStreamMP3:
+						w.loop = true
+					_mutex.lock()
+					_have["%s%d" % [nm, v]] = w
+					_mutex.unlock()
+					continue
 			_jobs.append(WorkerThreadPool.add_task(_make.bind(nm, v), false, "sound"))
 
 
@@ -105,9 +115,9 @@ func _exit_tree() -> void:
 		WorkerThreadPool.wait_for_task_completion(j)
 
 
-func _get_one(nm: String) -> AudioStreamWAV:
+func _get_one(nm: String) -> AudioStream:
 	_mutex.lock()
-	var w: AudioStreamWAV = _have.get("%s%d" % [nm, randi() % int(Sounds.LIST[nm][0])])
+	var w: AudioStream = _have.get("%s%d" % [nm, randi() % int(Sounds.LIST[nm][0])])
 	_mutex.unlock()
 	return w
 
@@ -119,7 +129,7 @@ func at(nm: String, place: Vector3, db := 0.0) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam and cam.global_position.distance_to(place) > float(s[3]):
 		return
-	var w: AudioStreamWAV = _get_one(nm)
+	var w: AudioStream = _get_one(nm)
 	if w == null:
 		return
 	var best := _voices[0]
@@ -141,7 +151,7 @@ func at(nm: String, place: Vector3, db := 0.0) -> void:
 func near(nm: String, db := 0.0) -> void:
 	if not _asked or not Sounds.LIST.has(nm):
 		return
-	var w: AudioStreamWAV = _get_one(nm)
+	var w: AudioStream = _get_one(nm)
 	for p in _flat:
 		if w and not p.playing:
 			p.stream = w

@@ -150,7 +150,8 @@ func made() -> void:
 
 
 func flood() -> void:
-	for lv: int in [1, 2, 3]:
+	var only := int(Settings.arg("of", "0"))                        # (one level, so that three can go side by side)
+	for lv: int in [1, 2, 3] if only == 0 else [only]:
 		for how_: String in ["well", "well", "well", "idle", "shut", "open"]:
 			var g: Control = await puzzle("flood", lv)
 			g.id = ""
