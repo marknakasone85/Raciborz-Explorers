@@ -119,8 +119,51 @@ static func _bare(t: SurfaceTool, suit: Color, shorts: Color, she: bool, whole: 
 			F._loft(t, [[Vector3(0.004 * s, 0.968, -0.123), Vector3(0.0035, 0, 0), Vector3(0, 0, -0.0035), Color(0.95, 0.95, 0.93)], [Vector3(0.016 * s, 0.915, -0.140), Vector3(0.0035, 0, 0), Vector3(0, 0, -0.0035), Color(0.95, 0.95, 0.93)]], 6)
 
 
+const SHIRTS := [Color(0.86, 0.85, 0.82), Color(0.22, 0.44, 0.66), Color(0.80, 0.32, 0.26), Color(0.34, 0.56, 0.40), Color(0.90, 0.72, 0.30), Color(0.50, 0.64, 0.78), Color(0.62, 0.34, 0.50), Color(0.24, 0.27, 0.34)]
+static var _legs := {}
+## What colour somebody's trousers are, so that the bit under the shirt is the same
+static func _legs_of(m: Mesh) -> Color:
+	if m == null or m.get_surface_count() == 0:
+		return Color(0.17, 0.20, 0.29)
+	if not _legs.has(m):
+		var c: Variant = m.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+		_legs[m] = c[(c as PackedColorArray).size() / 2] if c is PackedColorArray and not (c as PackedColorArray).is_empty() else Color(0.17, 0.20, 0.29)
+	return _legs[m]
+
+
+## Somebody of today in a T-shirt over their own trousers and shoes, from May to September, and back into the coat (seasons.gd). Not the children (playground.gd dresses them), nor anybody in a costume
+static func light(f: Node3D, yes: bool) -> void:
+	if not f.kind in ["today", "today_w"] or f.has_meta("bare") or yes == f.has_meta("coat"):
+		return
+	if yes:
+		var was := [f._coat, f._parts[1].visible, 9.0]
+		if f._real:
+			was[2] = (f._real.get_instance_shader_parameter("how") as Vector4).y
+		for i: int in [0, 2, 3, 7, 8]:
+			was.append(f._parts[i].mesh)
+		f.set_meta("coat", was)
+		var m := _parts(SHIRTS[absi(hash(f._n * 71)) % SHIRTS.size()], _legs_of(f._parts[4].mesh), f.kind == "today_w", "shirt")
+		f._coat = false
+		var at_ := 0
+		for k: String in ["torso", "arm0", "fore0", "arm1", "fore1"]:
+			f._parts[[0, 2, 3, 7, 8][at_]].mesh = m[k]
+			at_ += 1
+		if f._real:
+			Heads.bare(f)
+	else:
+		var was: Array = f.get_meta("coat")
+		f.remove_meta("coat")
+		f._coat = was[0]
+		f._parts[1].visible = was[1]
+		Heads.hat(f, was[2])
+		for i in 5:
+			f._parts[[0, 2, 3, 7, 8][i]].mesh = was[3 + i]
+
+
 ## A swimming cap, over short hair
 static func cap(f: Node3D, col: Color) -> void:
+	if f.has_meta("hair_how"):
+		load("res://scripts/locks.gd").give(f, "", Color.WHITE)
 	var t: SurfaceTool = F._new()
 	col.a = F.A_HIDE
 	F._loft(t, F._smooth([F._tip(F._y(0.098, 0.0995, 0.1250, col, 0, 0.016), 0.050), F._tip(F._y(0.125, 0.1045, 0.1330, col, 0, 0.016), 0.036), F._tip(F._y(0.165, 0.1045, 0.1345, col, 0, 0.017), 0.016), F._y(0.205, 0.0965, 0.1250, col, 0, 0.018), F._y(0.240, 0.0750, 0.0980, col, 0, 0.019), F._y(0.262, 0.0380, 0.0480, col, 0, 0.014), F._y(0.268, 0.0060, 0.0080, col, 0, 0.014)], 4), 26)

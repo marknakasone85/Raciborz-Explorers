@@ -682,7 +682,7 @@ func how(id: String, then := Callable(), again := false) -> void:
 	var b := UI.button(Words.two("Let's go!", "Zaczynamy!") if then.is_valid() else Words.two("Got it!", "Jasne!"), start_it, UI.GREEN, 30, 72)
 	b.name = "Start"
 	v.add_child(b)
-	Sfx.read(". ".join((q["steps"] as Array).map(func(s: Array) -> String: return Words.pick([s[1], s[2]]))) + " " + Words.pick(q["goal"]))
+	Sfx.read(". ".join((q["steps"] as Array).map(func(s: Array) -> String: return Words.pick([s[1], s[2]]))) + " " + Words.pick(q["goal"]), (q["steps"] as Array).map(func(s: Array) -> String: return s[2]) + [q["goal"][1]])
 
 
 func start_it() -> void:
@@ -1052,7 +1052,7 @@ static func thanks_into(v: VBoxContainer, again: Callable) -> void:
 	v.add_child(UI.text(Words.two("The town was built from open data of GUGiK, the Polish national mapping agency (geoportal.gov.pl).", "Miasto powstało z otwartych danych GUGiK, Głównego Urzędu Geodezji i Kartografii (geoportal.gov.pl)."), 20, UI.INK, 640))
 	v.add_child(UI.text(Words.two("The outlines of the pools, of some of the town wall and of Tworków: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).", "Zarysy basenów, części muru miejskiego i Tworkowa: © autorzy OpenStreetMap, ODbL (openstreetmap.org/copyright)."), 20, UI.INK, 640))
 	v.add_child(UI.text(Words.two("Racibórz Explorers is free, under the MIT licence. The people in it are made up, except the famous ones on the stamps.", "Odkrywcy Raciborza to darmowa gra na licencji MIT. Postacie są zmyślone, oprócz sławnych ludzi na znaczkach."), 20, UI.INK, 640))
-	v.add_child(UI.text(Words.two("Recorded sounds: Gregor Quendel (cheering, CC BY 4.0), Joseph Sardin, qubodup and others (CC0), and from Pixabay freesound_community, traian1984, vishiv and others. All of them are in SOUNDS.md on GitHub.", "Nagrane dźwięki: Gregor Quendel (wiwaty, CC BY 4.0), Joseph Sardin, qubodup i inni (CC0) oraz z Pixabay freesound_community, traian1984, vishiv i inni. Pełna lista: SOUNDS.md na GitHubie."), 17, UI.INK, 640))
+	v.add_child(UI.text(Words.two("Recorded sounds: Gregor Quendel (cheering, CC BY 4.0), Joseph Sardin, qubodup and others (CC0), and from Pixabay freesound_community, dragon-studio, traian1984 and others. All of them are in SOUNDS.md on GitHub.", "Nagrane dźwięki: Gregor Quendel (wiwaty, CC BY 4.0), Joseph Sardin, qubodup i inni (CC0) oraz z Pixabay freesound_community, dragon-studio, traian1984 i inni. Pełna lista: SOUNDS.md na GitHubie."), 17, UI.INK, 640))
 	v.add_child(UI.text(Words.two("Made with Godot Engine:", "Zrobione w silniku Godot:"), 20, UI.SKY))
 	var q := ScrollContainer.new()
 	q.custom_minimum_size = Vector2(640, 190)

@@ -101,9 +101,9 @@ func _things(id: String) -> Node3D:
 	var b := StaticBody3D.new()
 	var c := CollisionShape3D.new()
 	var x := BoxShape3D.new()
-	x.size = Vector3(0.55, 0.5, 0.45)
+	x.size = Vector3(0.55, 0.40, 0.45)                                   # (no higher than a step: walk straight at it and you go over it)
 	c.shape = x
-	c.position = Vector3(0.95, 0.25, -0.35)
+	c.position = Vector3(0.95, 0.20, -0.35)
 	b.add_child(c)
 	n.add_child(b)
 	return n

@@ -31,6 +31,11 @@ func _ready() -> void:
 			P.game("ride", 1, "spin")
 			await wait(0.8)
 			await snap("spin")
+			h.close()
+			w.place(P.w(P.SAW + Vector2(2, 1)) + Vector3.UP * 0.1, 0.0)
+			P.game("ride", 1, "saw")
+			await wait(0.9)
+			await snap("saw")
 		"klasy":
 			P.game("klasy", 2)
 			await wait(1.0)

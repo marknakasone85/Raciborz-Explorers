@@ -105,9 +105,9 @@ const LIST := {
 	"bronia": {"name": "Pani Bronia", "pl": ["pani Broni", "pani Broni", "panią Bronią"], "at": Vector2(-88.0, 61.0), "look": 180.0, "kind": "today_w", "n": 71, "age": "old", "game": "garden", "where": ["at the yard market off ul. Długa", "na targu w podwórku przy ulicy Długiej"], "does": ["buys what you grow", "kupuje to, co wyhodujesz"],
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},
 	# the playground in Park Roth, and the puppets (playground.gd, theatre.gd). "kid": as tall as a child
-	"zuzia": {"name": "Zuzia", "pl": ["Zuzi", "Zuzi", "Zuzią"], "kid": true, "at": Vector2(-158.4, 738.0), "look": 280.0, "kind": "today_w", "n": 3, "game": "play", "where": ["at the playground in Park Roth", "na placu zabaw w Parku Roth"], "does": ["hopscotch", "gra w klasy"],
+	"zuzia": {"name": "Zuzia", "pl": ["Zuzi", "Zuzi", "Zuzią"], "kid": true, "at": Vector2(-245.0, 668.4), "look": 240.0, "kind": "today_w", "n": 3, "game": "play", "where": ["at the playground in Park Roth", "na placu zabaw w Parku Roth"], "does": ["hopscotch", "gra w klasy"],
 		"hi": ["Hi!", "Cześć!"], "gift": ["Hi!", "Cześć!"]},
-	"antek": {"name": "Antek", "pl": ["Antka", "Antkowi", "Antkiem"], "kid": true, "at": Vector2(-159.4, 728.6), "look": 200.0, "kind": "today", "n": 1, "game": "play", "where": ["at the playground in Park Roth", "na placu zabaw w Parku Roth"], "does": ["plays tag", "gra w berka"],
+	"antek": {"name": "Antek", "pl": ["Antka", "Antkowi", "Antkiem"], "kid": true, "at": Vector2(-250.6, 678.9), "look": 60.0, "kind": "today", "n": 1, "game": "play", "where": ["at the playground in Park Roth", "na placu zabaw w Parku Roth"], "does": ["plays tag", "gra w berka"],
 		"hi": ["Hi!", "Cześć!"], "gift": ["Hi!", "Cześć!"]},
 	"gustaw": {"name": "Pan Gustaw", "pl": ["pana Gustawa", "panu Gustawowi", "panem Gustawem"], "age": "old", "at": Vector2(-29.3, -354.6), "look": 95.0, "kind": "today", "n": 61, "game": "puppets", "where": ["in the old theatre by the Oder, near the castle", "w starym amfiteatrze nad Odrą, koło zamku"], "does": ["puppets: how Racibórz got its name", "kukiełki: skąd się wziął Racibórz"],
 		"hi": ["Hello!", "Dzień dobry!"], "gift": ["Hello!", "Dzień dobry!"]},

@@ -401,7 +401,7 @@ func use(what: String) -> void:
 					cat.eat(3.0)
 					w.hands.work("Give it", 1.4)
 					get_tree().create_timer(1.4).timeout.connect(func() -> void: w.hands.work("", 0.0))
-					Sfx.at("purr", cat.global_position)
+					Sfx.at("meow" if Sfx.has("meow") else "purr", cat.global_position)
 					if n < 2:
 						town.hud.tell("It eats, but it's still afraid. One more meal, and it'll trust you.", "Je, ale jeszcze się boi. Jeszcze jeden posiłek i ci zaufa.")
 					else:

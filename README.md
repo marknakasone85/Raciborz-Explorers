@@ -14,7 +14,8 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 
 | | |
 |---|---|
-| ![Winter on the Rynek](previews/winter.jpg) | ![Your flat](previews/flat.jpg) |
+| ![The Rynek in summer](previews/rynek.jpg) | ![Winter on the Rynek](previews/winter.jpg) |
+| ![Your flat](previews/flat.jpg) | ![The language of the bees](previews/bees.jpg) |
 | ![The little red car](previews/maluch.jpg) | ![Your own allotment](previews/allotment.jpg) |
 | ![Stamps of famous Poles](previews/stamps.jpg) | ![Racibórz from a balloon](previews/balloon.jpg) |
 | ![New Year's night on the Rynek](previews/newyear.jpg) | ![Goodbye at the station](previews/goodbye.jpg) |
@@ -26,7 +27,7 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 | ![Some of the people you'll meet](previews/people.jpg) | ![The White Lady's castle in Tworków](previews/tworkow.jpg) |
 | ![Swimming out of the hall into the snow](previews/pool.jpg) | ![Puddles after a rainy night](previews/rain.jpg) |
 | ![The map, close up](previews/map.jpg) | ![Raking leaves for a neighbour in October](previews/wish.jpg) |
-| ![The language of the bees](previews/bees.jpg) | ![Clothes and folk costumes](previews/costumes.jpg) |
+| ![Clothes and folk costumes](previews/costumes.jpg) | |
 
 ## What there is to do
 - **Friends with games of three levels each:** accordion, chess, piano, ping-pong, a pierogi contest, the bees' dance, Polish letters, quiz night, jars for the winter, moving house, hopscotch and tag at the playground, putting a monument up with a crane, mending stained glass, watching birds from a hide, driving a steam engine, building a bridge out of matches, fishing (through the ice, too), riding, swimming, slides, diving for rings and surfing.
@@ -34,6 +35,7 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 - **Small surprises among the blocks of flats:** ten of them, off the beaten track. One moves every night.
 - **Your own time:** the calendar has nineteen feasts, and as many free days in between as you like. Save points, and a start at any month.
 - **Neighbours who need a hand,** with something else in every season.
+- **A playground** where the real one is, in Park Roth: three slides, a swing, a seesaw, hopscotch, tag.
 - **An old legend:** puppets by the Oder show how Emma got away from the Turnip Counter, and how Racibórz got its name.
 - **A stamp book:** 39 stamps of Racibórz and of famous Poles, and a big surprise when it's full.
 - **Things of your own:** clothes and folk costumes, furniture, a bicycle, a little red car, an allotment to sow in spring and harvest in summer.
@@ -42,7 +44,7 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 ## To start it
 **Mac:** unzip, open it, and the first time go to System Settings > Privacy & Security > Open Anyway (it isn't signed by Apple). Allow *Local Network* if you want to play together.
 **Windows:** unzip, start `RaciborzExplorers.exe`; if Windows warns you, choose *More info > Run anyway*. **Linux:** unzip and start the `.x86_64` file.
-The Windows and Linux versions are built the same way as the Mac one, but have not been tried on real computers yet.
+It runs on Macs and on Windows 11. The Linux version is built the same way, but nobody has told us yet whether it works.
 
 Or with [Godot](https://godotengine.org) 4.8: open the folder, or double-click `Play Explorers.command` on a Mac.
 

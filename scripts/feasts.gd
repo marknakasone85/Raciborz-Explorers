@@ -347,7 +347,7 @@ func use(what: String) -> void:
 
 
 # ------------------------------------------------------------------ a nap on a bench (asked: "if you sleep on a park bench the police arrest you and charge you a small fee to get out of jail")
-const BENCHES := [Vector2(-159.0, 741.0), Vector2(-147.0, 752.0), Vector2(-186.0, 764.5), Vector2(-12.0, 34.0), Vector2(10.0, 24.0)]
+const BENCHES := [Vector2(-159.0, 741.0), Vector2(-147.0, 752.0), Vector2(-186.0, 764.5), Vector2(-3.9, 24.4), Vector2(10.0, 24.0)]
 const FINE := 10
 func bench(p: Vector3) -> Array:
 	if town.map == "centre" and town.life.minute >= 20 * 60 and town.life.sun_minute() > 1200.0:

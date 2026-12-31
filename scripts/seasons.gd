@@ -3,11 +3,12 @@ extends Node3D
 ## Rynek, ice on the canal, the pools shut, and who isn't about just now. Asked by others: is_here(who), town.life.is_open(what).
 
 const Kit := preload("res://scripts/kit.gd")
+const Summer := preload("res://scripts/summer.gd")
 const Year := preload("res://scripts/data/year.gd")
 const Words := preload("res://scripts/data/words.gd")
 const SUMMER_FOLK := ["tomek", "nela", "igor", "hania"]
 const TREE := Vector2(18.5, -25.0)
-const HUTS := [[Vector2(-13.0, 14.0), 1.2, "GRZANIEC DLA DZIECI: HERBATA"], [Vector2(-15.0, 22.0), 1.35, "PIERNIKI"], [Vector2(-12.0, 30.0), 1.9, "BOMBKI"]]
+const HUTS := [[Vector2(-16.0, 10.6), 1.2, "GRZANIEC DLA DZIECI: HERBATA"], [Vector2(-18.0, 18.4), 1.35, "PIERNIKI"], [Vector2(-19.9, 26.1), 1.9, "BOMBKI"]]
 var town: Node3D
 var _day := -1
 var _fall: CPUParticles3D
@@ -76,8 +77,14 @@ func _apply() -> void:
 	_fall.emitting = winter and _day % 3 != 0 or d[2] == "autumn"
 	_fall.visible = _fall.emitting
 	_fall.amount = 420 if winter else 46
+	var warm: bool = int(d[0]) >= 5 and int(d[0]) <= 9                       # (T-shirts, or coats)
 	for who: String in life.folk:
 		life.folk[who].visible = is_here(who)
+		if not life.People.LIST[who].has("summer") and not who in ["heniek", "zbyszek", "lucyna", "rudi"]:          # (those have coats of their own: wanderers.gd)
+			Summer.light(life.folk[who], warm)
+	var st: Node = town.get_node_or_null("Street")
+	for q: Array in (st._strollers + st._walkers) if st else []:
+		Summer.light(q[0], warm)
 	if town.map == "centre":
 		if life.is_open("tree") != (_market != null):
 			if _market:

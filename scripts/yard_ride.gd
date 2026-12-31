@@ -1,5 +1,5 @@
 extends "res://scripts/pool_game.gd"
-## The swing, the slide and the roundabout in Park Roth (playground.gd): nothing to win, only to enjoy. mode: "swing", "slide" or "spin"; F or Esc gets you off.
+## The swing, the slides, the roundabout and the seesaw in Park Roth (playground.gd): nothing to win, only to enjoy. mode: "swing", "slide", "spin" or "saw"; F or Esc gets you off.
 ## The swing is a real pendulum: push (Space) when you're right at the back and it goes higher; at the wrong moment it slows. Your highest is kept: life.told["swing"], in centimetres.
 
 const L := 1.62                          # from the bar to the middle of you
@@ -18,6 +18,13 @@ var _body: Node3D
 var _last := -9.0
 var _told := 0
 var _beep := false
+var _at := Vector2.ZERO                  # the slide
+var _end := 1.0                          # the seesaw: which end is yours
+var _mate: Node3D
+var _lean := 0.0                         # how fast it tips
+var _down := 0.0                         # how long an end has been on the ground
+var ups := 0
+var row_ := 0                            # pushed at once, so many times running
 
 
 func home() -> Node3D:
@@ -35,12 +42,14 @@ func begin() -> void:
 			things.append(_body)
 			_sit()
 			lido.on_swing(_body, 0.72)
-			leave = lido.w(lido.SWINGS + Vector2(lido.SEATS[0], 2.9))
+			leave = lido.w(lido.SWINGS + Vector2(lido.SEATS[0], -2.3))
+			leave_way = lido.TURN
 		"slide":
 			put(_body)
 			_body.visible = false
-			leave = lido.w(Vector2(lido.SLIDE.x, lido.SLIDE.y + 5.5))
-			leave_way = PI
+			_at = lido.SLIDES[lido.which]
+			leave = lido.w(_at + Vector2(0.75, 4.75))
+			leave_way = lido.TURN + PI
 			cam.position = town.walker.cam.global_position
 			cam.rotation = Vector3(0, town.walker.rotation.y, 0)
 			Sfx.near("step_wood")
@@ -49,8 +58,25 @@ func begin() -> void:
 			things.append(_body)
 			_sit()
 			_body.position = Vector3(0, 0.26 - 0.575, 0.72)
-			leave = lido.w(lido.SPIN + Vector2(2.3, 0.0))
-			leave_way = -PI * 0.5
+			leave = lido.w(lido.SPIN + Vector2(-2.3, 0.0))
+			leave_way = lido.TURN + PI * 0.5
+		"saw":
+			var by: Vector2 = lido.into(Vector2(town.walker.global_position.x, town.walker.global_position.z))
+			_end = 1.0 if by.x > lido.SAW.x else -1.0
+			_mate = lido._child(2)                                    # (Franio, out of the sand)
+			lido._others[1].visible = false
+			lido.tilt = -_end * LOW
+			for i in 2:
+				var f: Node3D = [_body, _mate][i]
+				var e := _end if i == 0 else -_end
+				lido.saw.add_child(f)
+				things.append(f)
+				Summer.sit_down(f)
+				f.position = Vector3(e * lido.ARM, 0.09 - 0.575, 0)
+				f.rotation.y = e * PI * 0.5
+			_sit()
+			leave = lido.w(lido.SAW + Vector2(_end * (lido.ARM - 0.3), 1.2))
+			leave_way = lido.TURN
 	_look(0.0)
 
 
@@ -63,6 +89,8 @@ func _sit() -> void:
 
 func _exit_tree() -> void:
 	lido.riding = ""
+	if mode == "saw":
+		lido._others[1].visible = lido.task == 0
 	if mode == "swing" and int(top) > int(town.life.told.get("swing", 0)):
 		town.life.told["swing"] = int(top)
 		town.life.save()
@@ -80,6 +108,7 @@ func _process(dt: float) -> void:
 		"swing": _swing(dt)
 		"slide": _slide(dt)
 		"spin": _spin(dt)
+		"saw": _saw(dt)
 	if over:
 		return
 	_look(dt)
@@ -165,7 +194,44 @@ func _spin(dt: float) -> void:
 	lido.spinning = move_toward(lido.spinning, 0.0, dt * 0.22)
 
 
+# ------------------------------------------------------------------ the seesaw: whoever's down pushes off
+const LOW := 0.24
+func _saw(dt: float) -> void:
+	var t: float = lido.tilt
+	t = clampf(t + _lean * dt, -LOW, LOW)
+	var yours: bool = t * _end <= -LOW + 0.001                          # (tilted that way, your end is on the tyre)
+	var theirs: bool = t * _end >= LOW - 0.001
+	if yours or theirs:
+		if absf(_lean) > 0.05:
+			Sfx.near("thunk", -10.0)
+			_down = 0.0
+		_lean = 0.0
+		_down += dt
+		if theirs and _down > 0.28:
+			_lean = -_end * 0.62
+		elif yours and _down > 0.9:
+			row_ = 0
+	else:
+		_lean = move_toward(_lean, signf(_lean) * 0.42, dt * 0.5)
+	lido.tilt = t
+
+
+func shove() -> void:
+	if lido.tilt * _end > -LOW + 0.001 or _lean != 0.0:
+		return
+	_lean = _end * 0.70
+	ups += 1
+	row_ += 1
+	Sfx.near("swing", -5.0)
+	if row_ in [5, 10, 20]:
+		say("%d in a row, like clockwork!" % row_, "%d razy z rzędu, jak w zegarku!" % row_, 1.6)
+		Sfx.near("glint")
+	elif _down < 0.9:
+		say(["Up!", "Up you go!"][ups % 2], ["Do góry!", "Hop!"][ups % 2], 0.6)
+
+
 func _look(dt: float) -> void:
+	var here: Transform3D = lido.global_transform
 	match mode:
 		"swing":
 			var s: Node3D = lido.seats[0]
@@ -173,19 +239,21 @@ func _look(dt: float) -> void:
 		"slide":
 			var to: Transform3D
 			if phase == "climb":
-				var p := Vector2(lido.SLIDE.x - lerpf(1.5, 0.15, way), lido.SLIDE.y)
-				to = Transform3D(Basis(Vector3.UP, lerp_angle(-PI * 0.5, -PI, smoothstep(0.6, 1.0, way))), lido.w(p, lido.DECK * way + 1.25))
+				to = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, 0.25 * (1.0 - way)), lido.loc(_at + Vector2(0, -lerpf(1.6, 0.0, way)), lido.DECK * way + 1.25))
 			elif phase == "top":
-				to = Transform3D(Basis(Vector3.UP, -PI) * Basis(Vector3.RIGHT, -0.35), lido.w(lido.SLIDE + Vector2(0, 0.25), lido.DECK + 1.05))
+				to = Transform3D(Basis(Vector3.UP, -PI) * Basis(Vector3.RIGHT, -0.35), lido.loc(_at + Vector2(0, 0.25), lido.DECK + 1.05))
 			else:
-				var a: Vector3 = lido.chute(way)
-				var b: Vector3 = lido.chute(minf(1.0, way + 0.06))
+				var a: Vector3 = lido.chute(way, lido.which)
+				var b: Vector3 = lido.chute(minf(1.0, way + 0.06), lido.which)
 				var tilt := atan2(b.y - a.y, maxf(0.05, b.z - a.z)) if way < 0.94 else 0.0
-				_body.global_transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, tilt) * Basis.from_scale(Vector3.ONE * 0.72), lido.w(Vector2(a.x, a.z), a.y - 0.555))
-				to = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, tilt * 0.6 - 0.12), lido.w(Vector2(a.x, a.z), a.y + 0.72))
+				_body.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, tilt) * Basis.from_scale(Vector3.ONE * 0.72), a + Vector3.DOWN * 0.555)
+				to = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, tilt * 0.6 - 0.12), a + Vector3.UP * 0.72)
+			to = here * to
 			cam.global_transform = to if dt == 0.0 and phase != "climb" else cam.global_transform.interpolate_with(to, minf(1.0, maxf(dt, 0.001) * 11.0))
 		"spin":
 			cam.global_transform = lido.disc.global_transform * Transform3D(Basis(Vector3.RIGHT, -0.14), Vector3(0, 1.02, 0.80))
+		"saw":
+			cam.global_transform = lido.saw.global_transform * Transform3D(Basis(Vector3.UP, _end * PI * 0.5) * Basis(Vector3.RIGHT, -0.10), Vector3(_end * lido.ARM, 0.72, 0))
 
 
 func _input(e: InputEvent) -> void:
@@ -209,6 +277,7 @@ func _input(e: InputEvent) -> void:
 			"spin":
 				lido.spinning = minf(3.4, lido.spinning + 0.55)
 				Sfx.near("step_grass")
+			"saw": shove()
 
 
 func _draw() -> void:
@@ -229,4 +298,7 @@ func _draw() -> void:
 		"spin":
 			big(Words.two("Times round: %d" % int(turns), "Okrążenia: %d" % int(turns)), 74, 40)
 			keys_line([[["Space"], Words.two("Push off with your foot", "Odepchnij się nogą")], [["F"], Words.two("Get off", "Zejdź")]])
+		"saw":
+			big(Words.two("Up you went: %d" % ups, "W górę: %d" % ups), 74, 40)
+			keys_line([[["Space"], Words.two("When you're down: push off", "Na dole: odepchnij się")], [["F"], Words.two("Get off", "Zejdź")]])
 	_draw_say(get_process_delta_time())

@@ -71,7 +71,7 @@ func heard(what: String, q: Array) -> void:
 				u = 0.0
 				rally += 1
 				longest = maxi(longest, rally)
-				Sfx.near("tick", -4.0)
+				Sfx.near("pong" if Sfx.has("pong") else "tick", -4.0)
 		"point":
 			if q.size() == 1 and not over:
 				if q[0] > 0.5:
@@ -105,7 +105,7 @@ func _fly(d: int, a: float, b: float, quick := 1.0) -> void:
 	secs = FLIGHT[level - 1] * maxf(0.72, 1.0 - 0.018 * rally) * quick
 	rally += 1
 	longest = maxi(longest, rally)
-	Sfx.near("tick", -4.0)
+	Sfx.near("pong" if Sfx.has("pong") else "tick", -4.0)
 	if friend != 0 and d > 0:
 		town.together.pong(friend, "ball", [a, b, secs])
 	if d > 0:

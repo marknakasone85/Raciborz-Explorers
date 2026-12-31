@@ -192,6 +192,11 @@ func go(to: Vector3, near_: float) -> void:
 		t += 1.0 / 60.0
 		if t > 3.0:
 			ok(false, "STUCK at %.1f, %.1f on the way to %.1f, %.1f (%.1f m short)" % [w.global_position.x, w.global_position.z, to.x, to.z, d.length()])
+			print("     page '%s' frozen %s speed %.2f" % [h.page, w.frozen, w.velocity.length()])
+			for k in w.get_slide_collision_count():
+				var c := w.get_slide_collision(k)
+				var at_: Object = c.get_collider_shape()
+				print("     touches ", c.get_collider().get_path(), " at ", c.get_position(), " normal ", c.get_normal(), " ", at_.shape if at_ is CollisionShape3D else "")
 			w.place(Vector3(to.x, to.y + 0.3, to.z), w.rotation.y)
 			break
 		w.rotation.y = atan2(-d.x, -d.z)
@@ -226,6 +231,10 @@ func into(k: String) -> void:
 		h._page.choose(0)
 		await press("Go")
 		ok(h.page == "" and Vector2(w.global_position.x + 6.0, w.global_position.z - 44.0).length() < 2.0, "the map took me to the Rynek")
+	while not town.ways.ready_:
+		await wait(0.1)
+	for p: Vector3 in town.ways.route(w.global_position, door(k, 2.2)).slice(0, -1):          # (round the stalls of the Christmas market)
+		await go(p, 1.0)
 	await go(door(k, 2.2), 0.8)
 	await go(door(k, -1.6), 0.5)
 	if k != "home":

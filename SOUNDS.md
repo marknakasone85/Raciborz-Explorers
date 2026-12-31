@@ -24,5 +24,12 @@ These are under the [Pixabay Content License](https://pixabay.com/service/licens
 | A horse (`neigh`), a cock (`cock`) | dragon-studio |
 | A sheep, a cow (`sheep`, `cow`) | teoglas, u_jd81cxyq22 |
 | An engine (`engine`) | jci21 |
+| Children playing (`kids`), laughing (`giggle`), the indoor pool (`pool`), ducks (`duck`), crickets (`crickets`), ping-pong (`pong`) | freesound_community |
+| Children giggling (`giggle`) | virtual_vibes |
+| A dog, a cat, frogs (`dog`, `meow`, `frogs`) | dragon-studio |
+| Pigeons (`pigeon`) | daveroze, mightuser-1 |
+| A bicycle bell (`bikebell`) | irhouen |
+| Bees (`bees`) | scottishperson |
+| A splash (`splash`) | universfield |
 
 The game itself is MIT; the cheering stays under CC BY 4.0, so if you use it, name Gregor Quendel.

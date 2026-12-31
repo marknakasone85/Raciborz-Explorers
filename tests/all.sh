@@ -11,6 +11,7 @@ rm -f $O/*.txt(N) $O/_*.out(N)
   for m in centre east north south; do echo "load_$m|--test=tour --at=a,-6,44,0 --map=$m"; done
   for p in zoo mushrooms maze; do echo "3_$p|--test=play3 --part=$p --map=east"; done
   for p in photo strays hedgehogs bus; do echo "3_$p|--test=play3 --part=$p"; done
+  echo "hair|--test=hair"
   for p in slides swim surf pads visit how; do echo "4_$p|--test=play4 --part=$p"; done; for p in big lanes rec; do echo "4_edges_$p|--test=play4 --part=edges --of=$p"; done
   for p in sowa made lights birds party makao; do echo "5_$p|--test=play5 --part=$p"; done; for i in 1 2 3; do echo "5_flood$i|--test=play5 --part=flood --of=$i"; done
   for p in dam ride; do echo "5_$p|--test=play5 --part=$p --map=east"; done
@@ -42,8 +43,8 @@ one() {
   local n=${1%%|*} a=(${=1#*|}) o=/tmp/explorers_all
   a=(${a//_obs/ obs}); a=(${a//The_ranch/The ranch})
   local ff=(--fixed-fps 60); [[ $n == load_* ]] && ff=()
-  tests/game.pl 280 --headless $ff --path . -- $a --profile=t_$n > $o/$n.txt 2>&1
-  if [[ $n == first ]]; then tests/game.pl 280 --headless $ff --path . -- $a --again --profile=t_$n >> $o/$n.txt 2>&1; fi
+  tests/game.pl ${LIMIT:-$(sysctl -n vm.loadavg | awk '{print ($2 > 15) ? 580 : 280}')} --headless $ff --path . -- $a --profile=t_$n > $o/$n.txt 2>&1
+  if [[ $n == first ]]; then tests/game.pl ${LIMIT:-$(sysctl -n vm.loadavg | awk '{print ($2 > 15) ? 580 : 280}')} --headless $ff --path . -- $a --again --profile=t_$n >> $o/$n.txt 2>&1; fi
   local bad=$(grep -vE 'RID|stuck 0 times' $o/$n.txt | grep -E "BAD|SCRIPT ERROR|out of time|PROBLEM|Parse|stuck" | sort -u | head -12)
   if [[ -z $bad ]] && grep -q "RESULT ALL GOOD" $o/$n.txt; then echo "good $n"; else echo "---- $n\n${bad:-no result: $(tail -2 $o/$n.txt)}"; fi
 }

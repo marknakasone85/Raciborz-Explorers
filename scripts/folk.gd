@@ -163,7 +163,10 @@ func setup(k: String, n: int, army_ := "") -> void:
 	_body.add_child(_head)
 	_put(_head, m["head"], Vector3.ZERO)
 	if m.has("real"):
-		_real = Heads.put(_head, Heads.cast(m["real"], k, _n, army_), _n)
+		var hd := Heads.cast(m["real"], k, _n, army_)
+		_real = Heads.put(_head, hd, _n)
+		if k == "today_w":
+			load("res://scripts/locks.gd").give(self, Heads.style(_n, army_ == "old"), hd["hair"])
 		_head.position.y -= 0.014 if m["real"]["who"].begins_with("w") else 0.006          # (their necks are longer than our collars)
 	elif kind in ["today", "today_w"]:                      # painted ones blink (only near you: _process)
 		_lids = MeshInstance3D.new()

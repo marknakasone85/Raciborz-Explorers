@@ -11,6 +11,7 @@ const Made := preload("res://scripts/data/made.gd")
 const OWN := ["ground", "walls", "roofs", "folk", "foliage_leaves", "foliage_bark", "foliage_grass", "water_surface", "terrain_ground", "built", "tool", "thing", "ghost"]
 const FRONT := 2                  # (cull_mode: both sides are drawn)
 const KINDS := [
+	{"tex": true, "uv1_triplanar": true, "uv1_world_triplanar": true},                                                                                                                  # (the column's sandstone)
 	{}, {"cull_mode": FRONT}, {"tex": true}, {"cull_mode": FRONT, "tex": true}, {"vertex_color_use_as_albedo": true}, {"cull_mode": FRONT, "vertex_color_use_as_albedo": true},
 	{"cull_mode": FRONT, "vertex_color_use_as_albedo": true, "vertex_color_is_srgb": true}, {"cull_mode": FRONT, "vertex_color_use_as_albedo": true, "vertex_color_is_srgb": true, "texture_filter": 5, "tex": true},
 	{"cull_mode": FRONT, "emission_enabled": true}, {"cull_mode": FRONT, "vertex_color_use_as_albedo": true, "vertex_color_is_srgb": true, "clearcoat_enabled": true}, {"cull_mode": FRONT, "transparency": 1},

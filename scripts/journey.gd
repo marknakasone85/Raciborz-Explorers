@@ -50,7 +50,7 @@ func _show(i: int) -> void:
 	step_ = i
 	shown = 0.0
 	said = lines[i][1]
-	Sfx.read((str(lines[i][0]) + ": " if lines[i][0] != "" else "") + Words.pick(said))
+	Sfx.read((str(lines[i][0]) + ": " if lines[i][0] != "" else "") + Words.pick(said), [Words.pick(said)])
 
 
 # ------------------------------------------------------------------ the platform

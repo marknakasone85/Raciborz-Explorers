@@ -51,9 +51,17 @@ static func cast(q: Dictionary, k: String, n: int, age: String) -> Dictionary:
 
 
 ## Somebody else's head on this figure (yours: costume.gd)
+## How the women and girls among them wear their hair (locks.gd)
+static func style(n: int, old: bool) -> String:
+	var h := absi(hash(n * 331 + 5))
+	return ["bun", "", "bun", ""][h % 4] if old else ["long", "ponytail", "long", "bun", "ponytail", "long", ""][h % 7]
+
+
 static func become(f: Node3D, who: String, hair: Color, _kid := false) -> void:
 	if f._real == null:
 		return
+	if f.has_meta("hair_how"):
+		load("res://scripts/locks.gd").give(f, f.get_meta("hair_how"), hair)
 	f._real.mesh = mesh(who)
 	f._real.material_override = paint(who)
 	f._real.set_instance_shader_parameter("hair", hair)
@@ -64,10 +72,12 @@ static func become(f: Node3D, who: String, hair: Color, _kid := false) -> void:
 static func child(f: Node3D) -> void:
 	var she: bool = f.kind == "today_w"
 	var i := absi(f._n)
-	var known: Array = {"today1": ["b1", 1], "today12": ["b2", 3], "today6": ["b3", 2], "today7": ["b1", 6], "today_w3": ["d1", 6], "today_w2": ["d2", 4], "today_w6": ["d3", 1], "today_w7": ["d1", 0]}.get("%s%d" % [f.kind, i], [])
+	var known: Array = {"today1": ["b1", 1], "today12": ["b2", 3], "today6": ["b3", 2], "today7": ["b1", 6], "today_w3": ["d1", 1], "today_w2": ["d2", 4], "today_w6": ["d3", 1], "today_w7": ["d1", 0]}.get("%s%d" % [f.kind, i], [])
 	if known.is_empty():
 		var h := absi(hash(i * 5171))
 		known = [(GIRLS if she else BOYS)[h % 3], (h / 5) % HAIRS.size()]
+	if she:
+		f.set_meta("hair_how", ["pigtails", "ponytail", "pigtails", "long"][i % 4] if i != 3 else "pigtails")
 	become(f, known[0], HAIRS[known[1]], true)
 	bare(f)
 

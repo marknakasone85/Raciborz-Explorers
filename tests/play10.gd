@@ -50,28 +50,43 @@ func klasy() -> void:
 	ok(h.page == "" and w.cam.current, "Esc: out")
 
 
+func _cell(p: Vector2) -> Vector2i:
+	return Vector2i(((p + Vector2(18, 10)) / 0.5).floor()).clamp(Vector2i.ZERO, Vector2i(71, 39))
+
+
 func tag() -> void:
 	P = town.playground
+	var grid := AStarGrid2D.new()
+	grid.region = Rect2i(0, 0, 72, 40)
+	grid.cell_size = Vector2(0.5, 0.5)
+	grid.offset = Vector2(-17.75, -9.75)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for i in 72:
+		for j in 40:
+			var p := grid.get_point_position(Vector2i(i, j))
+			if P.ROUND.any(func(q: Array) -> bool: return p.distance_to(q[0]) < float(q[1]) - 0.15):
+				grid.set_point_solid(Vector2i(i, j))
 	for lv: int in [1, 2, 3]:
 		var won_ := 0
 		var secs := 0.0
 		for i in 4:
 			P.start_tag(lv)
 			var t := 0.0
-			while P.task > 0 and t < 90.0:
+			while P.task > 0 and t < 120.0:
 				t += 1.0 / 60.0
 				var best: Dictionary = {}
 				for r: Dictionary in P.runners:
 					if not r["held"] and (best.is_empty() or r["p"].distance_to(_you()) < best["p"].distance_to(_you())):
 						best = r
 				if not best.is_empty():
-					var to: Vector3 = P.w(best["p"] + best["v"] * 0.15) - w.global_position
-					var d := Vector3(to.x, 0, to.z).normalized() * 6.8
-					for q: Array in P.ROUND:                                        # (round the swings, as anybody would)
-						var o: Vector2 = _you() - q[0]
-						if o.length() < float(q[1]) + 0.7:
-							d += Vector3(o.x, 0, o.y).normalized() * 6.0
-					w.drive = d.normalized() * 6.8
+					var goal: Vector2 = best["p"] + best["v"] * 0.15
+					var from := _cell(_you())
+					var way := grid.get_point_path(from, _cell(goal), true)
+					if way.size() > 2:                                                  # (round what's in the way, as anybody would)
+						goal = way[mini(2, way.size() - 1)]
+					var to: Vector3 = P.w(goal) - w.global_position
+					w.drive = Vector3(to.x, 0, to.z).normalized() * 6.8
 				await get_tree().physics_frame
 			w.drive = Vector3.INF
 			w.velocity = Vector3.ZERO
@@ -120,12 +135,12 @@ func shut_cards() -> void:
 
 
 func _you() -> Vector2:
-	return Vector2(w.global_position.x, w.global_position.z) - P.AT
+	return P.into(Vector2(w.global_position.x, w.global_position.z))
 
 
 func rides() -> void:
 	P = town.playground
-	w.place(P.w(P.SWINGS + Vector2(P.SEATS[0], 1.2), 0.1), 0.0)
+	w.place(P.w(P.SWINGS + Vector2(P.SEATS[0], -1.2), 0.1), 0.0)
 	await wait(0.3)
 	l._look_round()
 	ok(str(l.offer()[0]) == "play:swing", "F: %s" % str(l.offer()))
@@ -151,17 +166,33 @@ func rides() -> void:
 	await key(KEY_F)
 	await wait(0.4)
 	ok(h.page == "" and w.cam.current and int(l.told["swing"]) == best and w.fits(w.global_position), "off again, and my best is kept: %d cm" % best)
-	w.place(P.w(P.SLIDE + Vector2(-1.9, 0.8), 0.1), 0.0)
+	for i in 3:
+		w.place(P.w(P.SLIDES[i] + Vector2(0.5, -1.8), 0.1), 0.0)
+		await wait(0.3)
+		l._look_round()
+		ok(str(l.offer()[0]) == "play:slide" and P.which == i, "F: %s" % str(l.offer()))
+		await key(KEY_F)
+		await wait(2.2)
+		await key(KEY_SPACE)
+		await wait(4.0)
+		ok(h.page == "" and w.cam.current and w.fits(w.global_position) and _you().distance_to(P.SLIDES[i] + Vector2(0.75, 4.75)) < 0.6, "down slide %d, and standing at the bottom" % i)
+	for e: float in [-1.0, 1.0]:
+		w.place(P.w(P.SAW + Vector2(e * P.ARM, 1.1), 0.1), 0.0)
+		await wait(0.3)
+		l._look_round()
+		ok(str(l.offer()[0]) == "play:saw", "F: %s" % str(l.offer()))
+		await key(KEY_F)
+		g = h._page
+		for i in 700:
+			await get_tree().process_frame
+			if P.tilt * e <= -g.LOW + 0.001 and g._lean == 0.0 and g._down > 0.2:
+				await key(KEY_SPACE)
+		ok(g.ups >= 3 and g.row_ == g.ups, "up and down on the seesaw: %d times" % g.ups)
+		await key(KEY_F)
+		await wait(0.3)
+		ok(h.page == "" and w.fits(w.global_position), "and off")
 	await wait(0.3)
-	l._look_round()
-	ok(str(l.offer()[0]) == "play:slide", "F: %s" % str(l.offer()))
-	await key(KEY_F)
-	await wait(2.2)
-	await key(KEY_SPACE)
-	await wait(4.0)
-	ok(h.page == "" and w.cam.current and w.fits(w.global_position) and w.global_position.z > P.w(P.SLIDE).z + 4.0, "down the slide, and standing at the bottom")
-	await wait(0.3)
-	w.place(P.w(P.SPIN + Vector2(2.2, 0.6), 0.1), 0.0)
+	w.place(P.w(P.SPIN + Vector2(-2.2, 0.6), 0.1), 0.0)
 	await wait(0.3)
 	l._look_round()
 	ok(str(l.offer()[0]) == "play:spin", "F: %s" % str(l.offer()))
@@ -261,8 +292,10 @@ func reach() -> void:
 		ok(r.size() > 2 and gap < 2.6, "a way to %s (to within %.1f m)" % [who, gap])
 	var bad: Array = []
 	var from := 0
-	for i in range(-8, 9):
-		for j in range(-8, 9):
+	for i in range(-15, 15):
+		for j in range(-7, 8):
+			if not Geometry2D.is_point_in_polygon(Vector2(i, j), PackedVector2Array(P.FENCE)):
+				continue
 			var q: Variant = P.w(Vector2(i, j), 0.15)
 			if not w.fits(q):
 				continue

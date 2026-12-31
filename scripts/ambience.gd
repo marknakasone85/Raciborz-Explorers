@@ -5,7 +5,7 @@ extends Node
 var town: Node3D
 var _woods := {}                     # squares of 32 m -> how many trees
 var _t := 0.0
-var _next := {"bird": 2.0, "crow": 12.0, "owl": 9.0, "dog": 20.0, "cock": 14.0, "clock": 90.0, "farm": 8.0}
+var _next := {"bird": 2.0, "crow": 12.0, "owl": 9.0, "dog": 20.0, "cock": 14.0, "clock": 90.0, "farm": 8.0, "duck": 6.0, "pigeon": 5.0}
 var _wet := 0.0
 var _minute := 0.0
 const TABLES := Vector2(-16.0, 22.0)      # the café tables on the Rynek
@@ -87,6 +87,12 @@ func _process(dt: float) -> void:
 		var out := 1.0 if room == "" else 0.12
 		var day := 1.0 if h == "day" else (0.9 if h == "dawn" else (0.45 if h == "dusk" else 0.0))
 		Sfx.hum("birds", clampf(0.12 + 0.88 * _leafy(p), 0.0, 1.0) * day * out if not _cold() else 0.0)
+		Sfx.hum("frogs", _wet * (0.9 if dark else (0.5 if h == "dusk" else 0.0)) * k if not _cold() else 0.0)
+		if town.map == "centre":
+			var play := Vector2(p.x - town.Playground.AT.x, p.z - town.Playground.AT.y).length()
+			var wet_ := Vector2(p.x + 50.0, p.z + 690.0).length() if town.life.is_open("pools") else 999.0
+			Sfx.hum("kids", maxf(clampf(1.0 - (play - 8.0) / 40.0, 0.0, 0.8), clampf(1.0 - (wet_ - 25.0) / 60.0, 0.0, 1.0)) * out if h in ["day", "dusk"] and not (_cold() and wet_ > 900.0 and play > 60.0) else 0.0)
+			Sfx.hum("pool", 1.0 if town.aqua and town.aqua.deck(p) else 0.0)
 		Sfx.hum("wind", (0.35 if _cold() else 0.0) * out + (0.4 if room == "" and p.y > town.height(p.x, p.z) + 12.0 else 0.0))
 		var tables := Vector2(p.x - TABLES.x, p.z - TABLES.y).length() if town.map == "centre" and town.life.is_open("umbrellas") else 999.0
 		Sfx.hum("cafe", clampf(1.0 - tables / 26.0, 0.0, 1.0) * out if not dark else 0.0)
@@ -127,6 +133,14 @@ func _process(dt: float) -> void:
 				if not dark and not some.is_empty():
 					var q: Array = some.pick_random()
 					Sfx.at(q[0], Vector3(q[1], town.floor_at(q[1], q[2]) + 1.0, q[2]) + Vector3(randf_range(-12, 12), 0, randf_range(-12, 12)))
+			"duck":
+				_next[nm] = randf_range(7.0, 24.0)
+				if _wet > 0.25 and not dark:
+					Sfx.at("duck", _some(p, 10.0, 40.0, 0.0))
+			"pigeon":
+				_next[nm] = randf_range(6.0, 18.0)
+				if town.map == "centre" and Vector2(p.x, p.z - 8.0).length() < 70.0 and not dark:
+					Sfx.at("pigeon", _some(p, 6.0, 25.0, 3.0))
 			"clock":                                    # today's walk: the church strikes now and then
 				_next[nm] = randf_range(150.0, 260.0)
 				if town.map == "centre":

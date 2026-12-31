@@ -5,7 +5,10 @@ const S := preload("res://scripts/audio/synth.gd")
 const R := 22050
 
 ## name -> [variants, loudness in dB, how near it's at full volume (m), how far it's heard (m)]
+## Only there if somebody has put a recording in (tools/new_sounds.py): nothing's made in code for these, and nothing's played without them
+const OPTIONAL := ["kids", "pool", "duck", "pigeon", "frogs", "pong", "meow"]
 const LIST := {
+	"kids": [1, -17.0, 1.0, 1.0], "pool": [1, -15.0, 1.0, 1.0], "frogs": [1, -19.0, 1.0, 1.0], "duck": [3, -9.0, 5.0, 90.0], "pigeon": [3, -12.0, 4.0, 50.0], "pong": [4, -9.0, 2.0, 30.0], "meow": [2, -9.0, 3.0, 45.0],
 	"lull": [2, -7.0, 5.0, 60.0], "giggle": [2, -5.0, 6.0, 60.0], "whistle": [1, -9.0, 6.0, 90.0], "bikebell": [1, -6.0, 3.0, 60.0], "honk": [1, -5.0, 3.0, 60.0], "putt": [1, -13.0, 3.0, 40.0], "purr": [1, -10.0, 1.5, 12.0], "chitter": [3, -6.0, 3.0, 40.0], "clap": [2, -4.0, 4.0, 60.0], "piece": [2, -6.0, 2.0, 20.0],
 	"swing": [3, -10.0, 2.0, 30.0], "clang": [4, -5.0, 4.0, 120.0], "hit": [4, -4.0, 3.0, 60.0], "twang": [3, -7.0, 3.0, 70.0], "thunk": [3, -6.0, 3.0, 80.0],
 	"hurt": [3, -5.0, 3.0, 60.0], "shout": [4, -5.0, 7.0, 200.0], "horn": [2, 0.0, 40.0, 900.0], "bell": [2, 0.0, 40.0, 1200.0], "groan": [4, -6.0, 5.0, 90.0], "splash": [2, -5.0, 4.0, 90.0],
@@ -24,7 +27,7 @@ const LIST := {
 ## Recordings instead (asked, 30 December 2026: "would Pixabay or any of the free and open source sounds be helpful?"): data/sounds/NAME_N.wav or .mp3, copied from the big game; whose they are: SOUNDS.md. All the others are made in code
 const RECORDED := ["step", "step_grass", "step_snow", "step_wood", "step_hall", "coin", "door", "hoof", "neigh", "owl", "cock", "sheep", "cow", "bell", "peal", "cheer", "water", "wind", "birds", "murmur", "cafe", "steam", "engine"]
 const MP3 := ["peal", "cheer", "water", "wind", "birds", "murmur", "cafe", "steam", "engine"]
-const LOOPS := ["birds", "cafe", "steam", "wind", "fire", "bees", "water", "crickets", "murmur", "organ", "drums", "feast", "engine", "drone", "radio"]
+const LOOPS := ["kids", "pool", "frogs", "birds", "cafe", "steam", "wind", "fire", "bees", "water", "crickets", "murmur", "organ", "drums", "feast", "engine", "drone", "radio"]
 
 
 static func make(name: String, v: int) -> AudioStreamWAV:

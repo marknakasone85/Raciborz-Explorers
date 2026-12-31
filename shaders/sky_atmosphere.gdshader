@@ -45,20 +45,21 @@ float cloud_field(vec2 p) {
 // Clouds with a body (28 December 2026): flat underneath, heaped up on top, lit from the sun's side; a walk through a layer 1300 to 2300 m up
 const float LOW = 1300.0;
 const float TALL = 1000.0;
-float heap(vec3 q, float thr, bool fine) {
+float heap(vec3 q, float thr, bool fine, float blur) {          // blur: how far apart the steps are (m): what's smaller than that is left out
 	float h = clamp((q.y - LOW) / TALL, 0.0, 1.0);
-	vec2 p = q.xz / 15000.0 / cloud_scale + cloud_offset;
-	vec4 a = texture(cloud_tex, p);
-	vec4 b = texture(cloud_tex, p * 3.3 + vec2(0.37, 0.11) + h * 0.02);
+	vec2 p = (q.xz + vec2(420.0, 260.0) * h) / 15000.0 / cloud_scale + cloud_offset;
+	float px = blur / 15000.0 / cloud_scale * float(textureSize(cloud_tex, 0).x);
+	vec4 a = textureLod(cloud_tex, p, max(0.0, log2(px)));
+	vec4 b = textureLod(cloud_tex, p * 3.3 + vec2(0.37, 0.11) + h * vec2(0.05, -0.03), max(0.0, log2(px * 3.3)));
 	float n = a.r * 0.50 + a.b * 0.30 + b.b * 0.20;
 	if (fine) {
-		vec4 c = texture(cloud_tex, p * 11.0 + vec2(0.71, 0.53) + h * 0.10);
+		vec4 c = textureLod(cloud_tex, p * 11.0 + vec2(0.71, 0.53) + h * vec2(0.24, 0.17), max(0.0, log2(px * 11.0)));
 		n += (c.b - 0.62) * 0.13 * (0.4 + h) + (c.g - 0.5) * 0.05;
 	}
-	return smoothstep(0.0, 0.11, n - thr - h * h * 0.30) * smoothstep(0.0, 0.06, h);
+	return smoothstep(0.0, 0.11, n - thr + 0.015 - h * (0.16 + 0.20 * h)) * smoothstep(0.0, 0.06, h);          // (rounder the higher it gets: no walls)
 }
 
-vec4 heaps(vec3 d, vec3 sun, vec3 sun_col, vec3 behind) {
+vec4 heaps(vec3 d, vec3 sun, vec3 sun_col, vec3 behind, vec2 at) {
 	float cs = dot(d, sun);
 	float t0 = LOW / d.y;
 	float len = min(TALL / d.y, 5200.0);
@@ -69,19 +70,29 @@ vec4 heaps(vec3 d, vec3 sun, vec3 sun_col, vec3 behind) {
 	vec3 high_c = mix(horizon_color, vec3(1.0), 0.35) * 0.80;
 	vec3 sum = vec3(0.0);
 	float through = 1.0;
-	for (int i = 0; i < puffs; i++) {
-		vec3 q = d * (t0 + st * (float(i) + 0.5));
-		float de = heap(q, thr, true);
-		if (de > 0.01) {
+	float was = 0.0;                                        // (each step is as thick as the mean of its two ends, and begins a little earlier or later from one point to the next: else a cloud looks combed)
+	vec3 was_c = vec3(0.0);
+	float blur = max(st * length(d.xz) * 0.42, 190.0);
+	float early = (fract(52.9829189 * fract(dot(at.xy, vec2(0.06711056, 0.00583715)))) - 0.5) * 0.22;
+	for (int i = 0; i <= puffs; i++) {
+		vec3 q = d * (t0 + st * clamp(float(i) + early, 0.0, float(puffs)));
+		float de = heap(q, thr, true, blur);
+		vec3 c = was_c;
+		if (de > 0.004) {
 			float h = clamp((q.y - LOW) / TALL, 0.0, 1.0);
-			float s1 = heap(q + sun * 170.0, thr, false), s2 = heap(q + sun * 430.0, thr, false);
+			float s1 = heap(q + sun * 170.0, thr, false, blur), s2 = heap(q + sun * 430.0, thr, false, blur);
 			float shine = exp(-(s1 * 1.1 + s2 * 1.3)) * (1.0 - 0.45 * exp(-de * 3.0));
-			vec3 c = mix(low_c, high_c, h * 0.8 + 0.1) * 0.75 + lit * shine;
-			float a = 1.0 - exp(-de * st * 0.0052);
-			sum += through * a * c;
+			c = mix(low_c, high_c, h * 0.8 + 0.1) * 0.75 + lit * shine;
+		}
+		float both = was + de;
+		if (both > 0.008) {
+			float a = 1.0 - exp(-both * 0.5 * st * 0.0052);
+			sum += through * a * (was_c * was + c * de) / both;
 			through *= 1.0 - a;
 			if (through < 0.03) { break; }
 		}
+		was = de;
+		was_c = c;
 	}
 	float cover = 1.0 - through;
 	vec3 c = cover > 0.001 ? sum / cover : vec3(0.0);
@@ -105,7 +116,7 @@ void sky() {
 	col = mix(col, haze_color * (0.92 + 0.2 * max(cs, 0.0)), clamp(haze * exp(-up * 10.0), 0.0, 1.0));
 
 	if (AT_HALF_RES_PASS) {
-		vec4 c = puffs > 0 && cloud_coverage > 0.001 && d.y > 0.02 ? heaps(d, sun, sun_col, col) : vec4(0.0);
+		vec4 c = puffs > 0 && cloud_coverage > 0.001 && d.y > 0.02 ? heaps(d, sun, sun_col, col, FRAGCOORD.xy) : vec4(0.0);
 		COLOR = c.rgb * c.a;
 		ALPHA = c.a;
 	} else {

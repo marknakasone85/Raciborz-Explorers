@@ -22,7 +22,7 @@ const LIST := [
 	["centre", ["The station", "Dworzec"], 401.0, 241.0, 58.0, ["The new station, open since 2024.", "Nowy dworzec, otwarty w 2024 roku."]],
 	["centre", ["The prison tower", "Baszta Więzienna"], 38.0, 328.0, -58.0, ["A tower from 1574, and a piece of the old town wall.", "Baszta z 1574 roku i kawałek dawnych murów miejskich."]],
 	["centre", ["Park Roth", "Park Roth"], -170.0, 752.0, 0.0, ["A pond with fountains, a stage, and the twin towns' coats of arms.", "Staw z fontannami, scena i herby miast partnerskich."]],
-	["centre", ["The playground", "Plac zabaw"], -160.0, 741.5, 0.0, ["Swings, a slide, hopscotch, and somebody who's always up for tag.", "Huśtawki, zjeżdżalnia, klasy i ktoś, kto zawsze ma ochotę na berka."]],
+	["centre", ["The playground", "Plac zabaw"], -245.7, 671.8, 180.0, ["Swings, three slides, a seesaw, hopscotch, and somebody who's always up for tag.", "Huśtawki, trzy zjeżdżalnie, klasy i ktoś, kto zawsze ma ochotę na berka."]],
 	["centre", ["The old hospital", "Stary szpital"], -38.0, 622.0, -140.0, ["Red brick from long ago, in ul. Bema. It stands empty, but cats live round it.", "Stary budynek z czerwonej cegły przy ulicy Bema. Stoi pusty, ale mieszkają tu koty."]],
 	["centre", ["The allotments", "Ogródki działkowe"], -694.0, -462.5, 0.0, ["Huts, cherry trees and beans. One of the plots is yours!", "Altanki, wiśnie i fasola. Jedna z działek jest twoja!"]],
 	["centre", ["The Strzecha culture house", "Dom Kultury „Strzecha”"], -690.0, -470.0, 65.0, ["Poles in Racibórz met here when the town belonged to Germany.", "Tu spotykali się raciborscy Polacy, gdy miasto należało do Niemiec."]],

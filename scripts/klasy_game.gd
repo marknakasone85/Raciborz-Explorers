@@ -43,7 +43,8 @@ func begin() -> void:
 	var k := Kit.new()
 	k.ball(Vector3(0, 0.03, 0), Vector3(0.075, 0.032, 0.060), Color(0.42, 0.43, 0.46), Kit.BAKED, 14, 0.08)
 	k.put(_stone)
-	_stone.position = lido.w(lido.HOP + Vector2(0.55, 0.3))
+	_stone.position = lido.loc(lido.HOP + Vector2(0.55, 0.3))
+	leave_way = lido.TURN
 	leave = lido.w(lido.HOP + Vector2(0.0, 0.5))
 	cam.fov = 52.0
 	_eye(0.0)
@@ -64,7 +65,7 @@ func _row_of(n: int) -> int:
 ## Where you stand in a row: in the middle, or on the one that's free
 func _spot(r: int) -> Vector3:
 	if r < 0:
-		return lido.w(lido.HOP + Vector2(0, 0.35), 0.0)
+		return lido.loc(lido.HOP + Vector2(0, 0.35), 0.0)
 	var l: Array = lido.ROWS[r]
 	var c := Vector2.ZERO
 	var n := 0
@@ -72,7 +73,7 @@ func _spot(r: int) -> Vector3:
 		if q != target() or l.size() == 1:
 			c += lido.square(q)
 			n += 1
-	return lido.w(c / n, 0.016)
+	return lido.loc(c / n, 0.016)
 
 
 func _throw() -> void:
@@ -149,7 +150,7 @@ func shoot() -> void:
 		say("Not in square %d. Once more!" % target(), "To nie pole %d. Jeszcze raz!" % target(), 1.5)
 	var c: Vector2 = lido.square(target()) if good else lido.HOP + Vector2(0.12, -z)
 	_from = _me.position + Vector3(0.2, 0.8, 0)
-	_to = lido.w(c + (Vector2(0.18, 0.14) if good else Vector2.ZERO), 0.016)
+	_to = lido.loc(c + (Vector2(0.18, 0.14) if good else Vector2.ZERO), 0.016)
 	_land = 1 if good else 0
 	_hop = 0.0
 	phase = "fly"
@@ -243,8 +244,8 @@ func _pose(feet: int, air: float) -> void:
 
 func _eye(dt: float) -> void:
 	var z: float = _me.position.z
-	var to := Transform3D(Basis(), Vector3(lido.w(lido.HOP).x + 1.0, lido.Y + 3.7, clampf(z + 4.6, lido.w(lido.HOP).z + 0.6, 1e9)))
-	to = to.looking_at(Vector3(lido.w(lido.HOP).x, lido.Y + 0.1, z - 1.7))
+	var to := Transform3D(Basis(), Vector3(lido.HOP.x + 1.0, 3.7, clampf(z + 4.6, lido.HOP.y + 0.6, 1e9)))
+	to = lido.global_transform * to.looking_at(Vector3(lido.HOP.x, 0.1, z - 1.7))
 	cam.global_transform = to if dt == 0.0 else cam.global_transform.interpolate_with(to, minf(1.0, dt * 4.0))
 
 
@@ -287,7 +288,7 @@ func _draw() -> void:
 		big_heart(Vector2(size.x * 0.5 - 46 + i * 46, 92), i < lives)
 	if phase in ["throw", "fly"]:
 		if phase == "throw":
-			var p: Vector3 = lido.w(lido.HOP + Vector2(0, -aim), 0.03)       # the mark that glides over the squares
+			var p: Vector3 = lido.loc(lido.HOP + Vector2(0, -aim), 0.03)       # the mark that glides over the squares
 			if not cam.is_position_behind(p):
 				var s := cam.unproject_position(p)
 				draw_arc(s, 30, 0, TAU, 32, UI.INK, 9, true)

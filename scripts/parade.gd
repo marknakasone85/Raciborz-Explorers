@@ -107,7 +107,7 @@ static func _flag(k: Kit) -> void:
 
 # ------------------------------------------------------------------ the parade
 func _parade() -> void:
-	line = [Vector2(6, -84), Vector2(7, -56), Vector2(8, -30), Vector2(10.5, -8), Vector2(11, 12), Vector2(10, 30), Vector2(3, 46), Vector2(-10, 48), Vector2(-19.5, 40), Vector2(-20.5, 20), Vector2(-20, -5), Vector2(-14, -26), Vector2(-3, -34)]
+	line = [Vector2(6, -84), Vector2(7, -56), Vector2(10.5, -36), Vector2(14.0, -21), Vector2(15.5, -4.8), Vector2(11.6, 10.7), Vector2(6.8, 30.2), Vector2(2.6, 46), Vector2(-11, 49), Vector2(-20.5, 42), Vector2(-24.0, 22), Vector2(-20.5, -5), Vector2(-14, -26), Vector2(-3, -34)]
 	long = 0.0
 	for i in line.size() - 1:
 		long += line[i].distance_to(line[i + 1])

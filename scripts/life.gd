@@ -147,7 +147,7 @@ func _story() -> bool:
 func first_day() -> int:
 	if Settings.has_arg("day"):
 		return int(Settings.arg("day"))
-	return 14 if Settings.has_arg("test") and not str(Settings.arg("test")) in ["play", "play2", "playyear", "story"] else 1
+	return 14 if Settings.has_arg("test") and not str(Settings.arg("test")) in ["play", "play2", "playyear", "story", "filmplay"] else 1
 
 
 func is_open(what: String) -> bool:

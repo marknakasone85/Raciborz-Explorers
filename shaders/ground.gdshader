@@ -11,6 +11,7 @@ uniform float river = 3.0;
 uniform float snow = 0.0;          // the season (scripts/town.gd set_season): snow lying, and grass gone dry
 uniform float dry = 0.0;
 uniform float wet = 0.0;           // it rained in the night: puddles on whatever's hard (town.gd puddle() does the same sum)
+uniform vec3 pale = vec3(0.0);     // real sand instead of gravel within so many metres of here (the playground)
 uniform float rynek = 0.0;         // the market square as rebuilt in 2026 (scripts/rynek.gd): sandstone in the middle, dark bands
 uniform float old_streets = 0.0;   // before asphalt (1920 to 1945): stone setts instead
 varying vec3 wp;
@@ -82,6 +83,11 @@ void fragment() {
 		col = mix(col, vec3(0.24, 0.22, 0.19) * (0.6 + 0.8 * gv.g), d * peb * near * 0.7);
 		sl = mix(sl, (r2.ba - 0.5) * 1.1 + (r1.rg - 0.5) * 0.5, d);
 	}
+	float pl = d * step(distance(wp.xz, pale.xy), pale.z);
+	if (pl > 0.0) {
+		col = mix(col, mix(vec3(0.43, 0.35, 0.25), vec3(0.54, 0.46, 0.35), n1.g) * (0.86 + 0.26 * n2.b) * (1.0 - 0.22 * smoothstep(0.55, 0.75, n0.g)) * (1.0 + (r2.g - 0.5) * 0.35 * near), pl);
+		sl = mix(sl, (r1.rg - 0.5) * 0.55 + (n2.rg - 0.5) * 0.35, pl);
+	}
 	float k = smoothstep(0.5 - w, 0.5 + w, b.r);                                    // pavement slabs with a kerb
 	vec2 pv = setts(wp.xz + rag * 0.3, vec2(0.35, 0.35), 0.003, aa, 0.12, ss);
 	col = mix(col, vec3(0.215, 0.205, 0.188) * (0.86 + 0.18 * pv.y) * (1.0 - 0.35 * pv.x) * (0.85 + 0.3 * n1.g) * (1.0 + (r2.g - 0.5) * 0.45 * near), k);
@@ -119,7 +125,7 @@ void fragment() {
 		vec2 l = vec2(dot(o, vec2(0.971, 0.24)), dot(o, vec2(-0.24, 0.971)));      // across the square, and along it
 		float on = step(abs(l.x), 40.0) * step(abs(l.y - 2.0), 62.0);
 		cc = mix(cc, cc * 1.22 + vec3(0.02, 0.018, 0.014), on);
-		float mid = length(vec2(l.x, l.y + 7.0 - clamp(l.y + 7.0, -25.0, 25.0))) - 6.4;      // the long oval in the middle
+		float mid = length(vec2(l.x, l.y - 5.0 - clamp(l.y - 5.0, -19.6, 19.6))) - 6.5;      // the long oval in the middle
 		vec2 s2;
 		vec2 sb = setts(l + rag * 0.15, vec2(1.20, 0.60), 0.005, aa, 0.05, s2);
 		s2 = vec2(0.971, 0.24) * s2.x + vec2(-0.24, 0.971) * s2.y;

@@ -9,6 +9,9 @@ const Synth := preload("res://scripts/audio/synth.gd")
 var on := true
 var _have := {}                    # "clang0" -> AudioStreamWAV
 var _asked := false
+var _many := {}                    # how many there are of each
+var _spoken: AudioStreamPlayer     # somebody from Racibórz, saying it
+var _next_said: Array[String] = []
 var _voices: Array[AudioStreamPlayer3D] = []
 var _flat: Array[AudioStreamPlayer] = []
 var _loops := {}
@@ -88,17 +91,23 @@ func prepare() -> void:
 		add_child(q)
 		_flat.append(q)
 	for nm: String in Sounds.LIST:
+		var n := 0
+		for v in 12:                                                  # (as many recordings as there are; else it's made in code)
+			var p := "res://data/sounds/%s_%d." % [nm, v]
+			p += "mp3" if ResourceLoader.exists(p + "mp3") else "wav"
+			if not ResourceLoader.exists(p):
+				break
+			var w: AudioStream = load(p)
+			if nm in Sounds.LOOPS and w is AudioStreamMP3:
+				w.loop = true
+			_mutex.lock()
+			_have["%s%d" % [nm, v]] = w
+			_mutex.unlock()
+			n += 1
+		_many[nm] = n if n > 0 or nm in Sounds.OPTIONAL else int(Sounds.LIST[nm][0])
+		if n > 0 or nm in Sounds.OPTIONAL:
+			continue
 		for v in Sounds.LIST[nm][0]:
-			if nm in Sounds.RECORDED:
-				var p := "res://data/sounds/%s_%d.%s" % [nm, v, "mp3" if nm in Sounds.MP3 else "wav"]
-				if ResourceLoader.exists(p):
-					var w: AudioStream = load(p)
-					if nm in Sounds.LOOPS and w is AudioStreamMP3:
-						w.loop = true
-					_mutex.lock()
-					_have["%s%d" % [nm, v]] = w
-					_mutex.unlock()
-					continue
 			_jobs.append(WorkerThreadPool.add_task(_make.bind(nm, v), false, "sound"))
 
 
@@ -115,9 +124,16 @@ func _exit_tree() -> void:
 		WorkerThreadPool.wait_for_task_completion(j)
 
 
+## Is there a recording of it? (for those that are never made in code: sounds_town.gd OPTIONAL)
+func has(nm: String) -> bool:
+	return int(_many.get(nm, 0)) > 0
+
+
 func _get_one(nm: String) -> AudioStream:
+	if int(_many.get(nm, 0)) == 0:
+		return null
 	_mutex.lock()
-	var w: AudioStream = _have.get("%s%d" % [nm, randi() % int(Sounds.LIST[nm][0])])
+	var w: AudioStream = _have.get("%s%d" % [nm, randi() % int(_many[nm])])
 	_mutex.unlock()
 	return w
 
@@ -233,7 +249,40 @@ func _money(text: String, l: String) -> String:
 	return out
 
 
-func read(text: String) -> void:
+## The same words, said by a person? data/voices has a recording for some lines, called by their Polish text (tools/voices.py). They're heard whether or not the computer reads out loud
+static func voice_of(text: String) -> String:
+	return "res://data/voices/%s.mp3" % text.strip_edges().md5_text().left(12)
+
+
+func _said(lines: Array) -> bool:
+	if not on or str(Profile.data["lang"]) != "pl" or float(Profile.data["voices"]) <= 0.01 or not lines.all(func(t: String) -> bool: return ResourceLoader.exists(voice_of(t))):
+		return false
+	if _spoken == null:
+		_spoken = AudioStreamPlayer.new()
+		add_child(_spoken)
+		_spoken.finished.connect(_say_next)
+	if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		DisplayServer.tts_stop()
+	_next_said.assign(lines)
+	_say_next()
+	return true
+
+
+func _say_next() -> void:
+	if _next_said.is_empty():
+		return
+	_spoken.stream = load(voice_of(_next_said.pop_front()))
+	_spoken.volume_db = linear_to_db(float(Profile.data["voices"])) + 2.0
+	_spoken.play()
+
+
+## words: what's been recorded, if that isn't the text itself
+func read(text: String, words: Array = []) -> void:
+	if _said([text] if words.is_empty() else words):
+		return
+	if _spoken:
+		_next_said.clear()
+		_spoken.stop()
 	if not on or not bool(Profile.data["read"]) or not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		return
 	var l := str(Profile.data["lang"])
@@ -260,5 +309,8 @@ func both(w: Array) -> void:
 
 
 func hush() -> void:
+	if _spoken:
+		_next_said.clear()
+		_spoken.stop()
 	if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		DisplayServer.tts_stop()

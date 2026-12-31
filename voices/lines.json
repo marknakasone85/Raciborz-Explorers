@@ -1,0 +1,4909 @@
+{
+ "names": {
+  "adam": {
+   "does": "pilnuje rzeki: powodzie",
+   "kid": false,
+   "name": "Pan Adam",
+   "old": false,
+   "she": false,
+   "where": "przy wielkiej zaporze, obok sterowni"
+  },
+  "alicja": {
+   "does": "polskie litery i słowa",
+   "kid": false,
+   "name": "Pani Alicja",
+   "old": false,
+   "she": true,
+   "where": "w szkole obok targu w podwórku"
+  },
+  "ania": {
+   "does": "opiekuje się zwierzętami",
+   "kid": false,
+   "name": "Pani Ania",
+   "old": false,
+   "she": true,
+   "where": "w mini zoo"
+  },
+  "antoni": {
+   "does": "twoja działka: siej, podlewaj, zbieraj",
+   "kid": false,
+   "name": "Pan Antoni",
+   "old": true,
+   "she": false,
+   "where": "na działkach koło Strzechy"
+  },
+  "baltazar": {
+   "does": "pilnuje baszty",
+   "kid": false,
+   "name": "Pan Baltazar",
+   "old": true,
+   "she": false,
+   "where": "przed Basztą Więzienną"
+  },
+  "basia": {
+   "does": "",
+   "kid": false,
+   "name": "Basia",
+   "old": false,
+   "she": true,
+   "where": "przy moście Zamkowym"
+  },
+  "beata": {
+   "does": "uczy pływać i nurkować",
+   "kid": false,
+   "name": "Pani Beata",
+   "old": false,
+   "she": true,
+   "where": "na krytej pływalni"
+  },
+  "bolek": {
+   "does": "gra w szachy, marnie",
+   "kid": false,
+   "name": "Pan Bolek",
+   "old": true,
+   "she": false,
+   "where": "w Parku Roth, przy stoliku szachowym"
+  },
+  "bronia": {
+   "does": "kupuje to, co wyhodujesz",
+   "kid": false,
+   "name": "Pani Bronia",
+   "old": true,
+   "she": true,
+   "where": "na targu w podwórku przy ulicy Długiej"
+  },
+  "cecylia": {
+   "does": "naprawia stare mury",
+   "kid": false,
+   "name": "Pani Cecylia",
+   "old": false,
+   "she": true,
+   "where": "przy starym murze koło Baszty Więziennej"
+  },
+  "ewa": {
+   "does": "inżynierka: kanały i zasuwy",
+   "kid": false,
+   "name": "Pani Ewa",
+   "old": false,
+   "she": true,
+   "where": "przy wielkiej zaporze"
+  },
+  "franek": {
+   "does": "",
+   "kid": false,
+   "name": "Pan Franek",
+   "old": false,
+   "she": false,
+   "where": "na dziedzińcu zamku"
+  },
+  "fryderyk": {
+   "does": "pianino: zagraj to, co on",
+   "kid": false,
+   "name": "Pan Fryderyk",
+   "old": true,
+   "she": false,
+   "where": "przy pianinie w szkole"
+  },
+  "gienek": {
+   "does": "łowi ryby",
+   "kid": false,
+   "name": "Pan Gienek",
+   "old": true,
+   "she": false,
+   "where": "na pomoście nad Odrą"
+  },
+  "grzegorz": {
+   "does": "opiekun żubrów: siano i wiadra",
+   "kid": false,
+   "name": "Pan Grzegorz",
+   "old": false,
+   "she": false,
+   "where": "w zagrodzie żubrów w Brzeziu"
+  },
+  "gustaw": {
+   "does": "kukiełki: skąd się wziął Racibórz",
+   "kid": false,
+   "name": "Pan Gustaw",
+   "old": true,
+   "she": false,
+   "where": "w starym amfiteatrze nad Odrą, koło zamku"
+  },
+  "halina": {
+   "does": "kupuje ryby",
+   "kid": false,
+   "name": "Pani Halina",
+   "old": false,
+   "she": true,
+   "where": "przy straganie z rybami na Rynku"
+  },
+  "hania": {
+   "does": "skacze po liściach jak żaba",
+   "kid": false,
+   "name": "Hania",
+   "old": false,
+   "she": true,
+   "where": "na basenach, przy liściach lilii"
+  },
+  "hela": {
+   "does": "zna się na grzybach jak nikt",
+   "kid": false,
+   "name": "Pani Hela",
+   "old": true,
+   "she": true,
+   "where": "na skraju lasu"
+  },
+  "iga": {
+   "does": "pięć eksponatów, każdy na trzy poziomy",
+   "kid": false,
+   "name": "Pani Iga",
+   "old": false,
+   "she": true,
+   "where": "w centrum nauki SOWA"
+  },
+  "igor": {
+   "does": "uczy surfowania",
+   "kid": false,
+   "name": "Igor",
+   "old": false,
+   "she": false,
+   "where": "na basenach, przy fali do surfowania"
+  },
+  "jadzia": {
+   "does": "owoce i warzywa do słoików",
+   "kid": false,
+   "name": "Pani Jadzia",
+   "old": false,
+   "she": true,
+   "where": "w swoim ogródku koło Parku Roth"
+  },
+  "jerzy": {
+   "does": "słucha Ziemi: trzęsienia",
+   "kid": false,
+   "name": "Pan Jerzy",
+   "old": true,
+   "she": false,
+   "where": "w obserwatorium"
+  },
+  "jozek": {
+   "does": "naprawia rowery",
+   "kid": false,
+   "name": "Pan Józek",
+   "old": false,
+   "she": false,
+   "where": "na Rynku, przy rowerach"
+  },
+  "kasia": {
+   "does": "liczy ptaki",
+   "kid": false,
+   "name": "Kasia",
+   "old": false,
+   "she": true,
+   "where": "na zaporze, przy czatowni nad jeziorkami"
+  },
+  "kazik": {
+   "does": "",
+   "kid": false,
+   "name": "Pan Kazik",
+   "old": true,
+   "she": false,
+   "where": "przy Baszcie Więziennej"
+  },
+  "klara": {
+   "does": "naprawia zabytki: znaki i waza",
+   "kid": false,
+   "name": "Pani Klara",
+   "old": false,
+   "she": true,
+   "where": "w muzeum"
+  },
+  "klementyna": {
+   "does": "zna Białą Damę",
+   "kid": false,
+   "name": "Pani Klementyna",
+   "old": true,
+   "she": true,
+   "where": "na dziedzińcu zamku w Tworkowie"
+  },
+  "krysia": {
+   "name": "Pani Krysia",
+   "old": false,
+   "kid": false,
+   "she": true,
+   "where": "w piekarni",
+   "does": ""
+  },
+  "ksawery": {
+   "does": "prowadzi parowóz",
+   "kid": false,
+   "name": "Pan Ksawery",
+   "old": false,
+   "she": false,
+   "where": "na stacyjce w Rudach"
+  },
+  "kuba": {
+   "does": "ping-pong: Kuba, Ola i Wiktoria",
+   "kid": false,
+   "name": "Kuba",
+   "old": false,
+   "she": false,
+   "where": "w podwórku za Rynkiem"
+  },
+  "museum": {
+   "does": "",
+   "kid": false,
+   "name": "Pan Leon",
+   "old": true,
+   "she": false,
+   "where": "przy muzeum"
+  },
+  "leszek": {
+   "does": "buduje mosty z zapałek",
+   "kid": false,
+   "name": "Pan Leszek",
+   "old": true,
+   "she": false,
+   "where": "przy stoliku koło mostu Zamkowego"
+  },
+  "lila": {
+   "does": "opiekuje się jeżami w parku",
+   "kid": false,
+   "name": "Pani Lila",
+   "old": true,
+   "she": true,
+   "where": "nad stawem w Parku Roth"
+  },
+  "magda": {
+   "does": "pracuje w schronisku dla zwierząt",
+   "kid": false,
+   "name": "Pani Magda",
+   "old": false,
+   "she": true,
+   "where": "niedaleko przystanku przy Rynku"
+  },
+  "maria": {
+   "does": "zupa i pomoc dla potrzebujących",
+   "kid": false,
+   "name": "Siostra Maria",
+   "old": false,
+   "she": true,
+   "where": "przy drzwiach kościoła św. Jakuba"
+  },
+  "marysia": {
+   "does": "",
+   "kid": false,
+   "name": "Marysia",
+   "old": false,
+   "she": true,
+   "where": "przy farze"
+  },
+  "nela": {
+   "does": "zna każdą zjeżdżalnię",
+   "kid": false,
+   "name": "Nela",
+   "old": false,
+   "she": true,
+   "where": "na basenach, przy wieży zjeżdżalni"
+  },
+  "ola": {
+   "does": "",
+   "kid": false,
+   "name": "Ola",
+   "old": false,
+   "she": true,
+   "where": "na Rynku, niedaleko kolumny"
+  },
+  "olga": {
+   "does": "podgląda ptaki",
+   "kid": false,
+   "name": "Pani Olga",
+   "old": false,
+   "she": true,
+   "where": "przy czatowni w Łężczoku"
+  },
+  "renata": {
+   "does": "",
+   "kid": false,
+   "name": "Pani Renata",
+   "old": false,
+   "she": true,
+   "where": "na dworcu"
+  },
+  "romek": {
+   "does": "przeprowadzki: przesuwanie mebli",
+   "kid": false,
+   "name": "Pan Romek",
+   "old": false,
+   "she": false,
+   "where": "przy furgonetce w podwórku przy ulicy Długiej"
+  },
+  "ruta": {
+   "does": "jazda konna i skoki po własnym torze",
+   "kid": false,
+   "name": "Pani Ruta",
+   "old": false,
+   "she": true,
+   "where": "na ranczu przy zagrodzie żubrów"
+  },
+  "roza": {
+   "does": "konkurs pierogowy",
+   "kid": false,
+   "name": "Pani Róża",
+   "old": true,
+   "she": true,
+   "where": "w podwórku za Rynkiem, pod daszkiem w paski"
+  },
+  "stach": {
+   "does": "język pszczół",
+   "kid": false,
+   "name": "Pan Stach",
+   "old": true,
+   "she": false,
+   "where": "w domu pszczelarza koło Parku Roth"
+  },
+  "stefan": {
+   "does": "przycina żywopłoty w labiryncie",
+   "kid": false,
+   "name": "Pan Stefan",
+   "old": false,
+   "she": false,
+   "where": "przy labiryncie"
+  },
+  "tadek": {
+   "does": "",
+   "kid": false,
+   "name": "Pan Tadek",
+   "old": true,
+   "she": false,
+   "where": "na ulicy Długiej"
+  },
+  "tomek": {
+   "does": "ratownik: wyścig pływacki",
+   "kid": false,
+   "name": "Pan Tomek",
+   "old": false,
+   "she": false,
+   "where": "na basenach, przy dużym basenie"
+  },
+  "walenty": {
+   "does": "gra na akordeonie",
+   "kid": false,
+   "name": "Pan Walenty",
+   "old": true,
+   "she": false,
+   "where": "na Rynku, ze swoją małpką"
+  },
+  "wanda": {
+   "does": "martwi się o koty ze szpitala",
+   "kid": false,
+   "name": "Pani Wanda",
+   "old": true,
+   "she": true,
+   "where": "przy starym szpitalu na ulicy Bema"
+  },
+  "weronika": {
+   "does": "naprawia witraże",
+   "kid": false,
+   "name": "Pani Weronika",
+   "old": false,
+   "she": true,
+   "where": "przed kaplicą zamkową"
+  },
+  "wiktor": {
+   "does": "ściga się po koronie zapory",
+   "kid": false,
+   "name": "Wiktor",
+   "old": false,
+   "she": false,
+   "where": "przy wielkiej zaporze, przy rowerach"
+  },
+  "wincenty": {
+   "does": "naprawia zegary",
+   "kid": false,
+   "name": "Pan Wincenty",
+   "old": true,
+   "she": false,
+   "where": "przy drewnianym zegarze w Tworkowie"
+  },
+  "wiola": {
+   "does": "operatorka dźwigu",
+   "kid": false,
+   "name": "Pani Wiola",
+   "old": false,
+   "she": true,
+   "where": "przy pomniku Matki Polki, koło mostu Zamkowego"
+  },
+  "zenek": {
+   "does": "sprzedaje wędki; do złowienia dziesięć gatunków",
+   "kid": false,
+   "name": "Pan Zenek",
+   "old": true,
+   "she": false,
+   "where": "w sklepie wiejskim nad Kanałem Ulga"
+  },
+  "zofia": {
+   "does": "",
+   "kid": false,
+   "name": "Pani Zofia",
+   "old": true,
+   "she": true,
+   "where": "przy kościele św. Jakuba"
+  },
+  "antek": {
+   "does": "gra w berka",
+   "kid": true,
+   "name": "Antek",
+   "old": false,
+   "she": false,
+   "where": "na placu zabaw w Parku Roth"
+  },
+  "zuzia": {
+   "does": "gra w klasy",
+   "kid": true,
+   "name": "Zuzia",
+   "old": false,
+   "she": true,
+   "where": "na placu zabaw w Parku Roth"
+  },
+  "narrator": {
+   "name": "Lektor",
+   "old": false,
+   "kid": false,
+   "she": false,
+   "where": "",
+   "does": "opowiada i objaśnia gry"
+  }
+ },
+ "lines": [
+  {
+   "who": "adam",
+   "where": "people:gift",
+   "en": "For a night at the gates you need something hot. My wife's!",
+   "pl": "Na nocnym dyżurze trzeba zjeść coś gorącego. Od mojej żony!",
+   "id": "ef45e0bcbb0b"
+  },
+  {
+   "who": "adam",
+   "where": "code:dam.gd",
+   "en": "A flood's coming down the Oder. You sit at the gates: the town mustn't be flooded, and the basin mustn't overflow.",
+   "pl": "Odrą idzie fala powodziowa. Siadasz przy zasuwach: miasta nie może zalać, a zbiornik nie może się przelać.",
+   "id": "7e2ea8fdda93"
+  },
+  {
+   "who": "alicja",
+   "where": "goodbye",
+   "en": "Send me a postcard. One with ą and ę in it!",
+   "pl": "Przyślij mi kartkę. Taką z ą i ę!",
+   "id": "fa7c21d981bc"
+  },
+  {
+   "who": "ania",
+   "where": "people:gift",
+   "en": "From the bees by the acacias. You've earned it!",
+   "pl": "Od pszczół spod akacji. Należy ci się!",
+   "id": "c2eb494fbef8"
+  },
+  {
+   "who": "ania",
+   "where": "goodbye",
+   "en": "The goats ate my shopping list this morning. They're sad, too.",
+   "pl": "Kozy zjadły mi dziś listę zakupów. Im też smutno.",
+   "id": "9a1c69d31074"
+  },
+  {
+   "who": "ania",
+   "where": "code:forest.gd",
+   "en": "Good to see you! What shall we do today? We only ever give the animals feed from the machine: our own food makes them ill.",
+   "pl": "Dobrze, że jesteś! Co dziś robimy? Zwierzęta karmimy tylko karmą z automatu: od naszego jedzenia chorują.",
+   "id": "6d6a01c4f632"
+  },
+  {
+   "who": "antoni",
+   "where": "goodbye",
+   "en": "I'll water your plot. And I'll tell you when the radishes are up.",
+   "pl": "Podleję twoją działkę. I dam znać, kiedy wzejdą rzodkiewki.",
+   "id": "97d75d9917f5"
+  },
+  {
+   "who": "antoni",
+   "where": "code:garden.gd",
+   "en": "Everything's asleep under the snow. Come in March, and your plot will be waiting for you.",
+   "pl": "Wszystko śpi. Przyjdź w marcu, działka będzie na ciebie czekać.",
+   "id": "2acfc823a36a"
+  },
+  {
+   "who": "antoni",
+   "where": "code:garden.gd",
+   "en": "This plot beside mine is yours! Go to an empty bed and press F: I've got seeds for everything. And don't forget the water.",
+   "pl": "Działka obok mojej jest twoja! Podejdź do pustej grządki i naciśnij F: mam nasiona na wszystko. I nie zapomnij o wodzie.",
+   "id": "25c30ddbb6a1"
+  },
+  {
+   "who": "baltazar",
+   "where": "goodbye",
+   "en": "I'll put a light in the tower for you. Look back from the train!",
+   "pl": "Postawię ci światło w baszcie. Wyjrzyj z pociągu!",
+   "id": "bd5721e01580"
+  },
+  {
+   "who": "baltazar",
+   "where": "code:walls.gd",
+   "en": "I look after the tower. Every evening I go up with my lantern, and every evening something up there is different. Either I'm getting old, or somebody's playing tricks. Your eyes are better than mine: coming?",
+   "pl": "Pilnuję baszty. Co wieczór wchodzę na górę z latarnią i co wieczór coś tam jest inaczej. Albo się starzeję, albo ktoś mi robi psikusy. Masz lepsze oczy niż ja: idziemy?",
+   "id": "8180df50dd0f"
+  },
+  {
+   "who": "basia",
+   "where": "people:hi",
+   "en": "I count the ducks on the Oder. Forty-two today!",
+   "pl": "Liczę kaczki na Odrze. Dziś czterdzieści dwie!",
+   "id": "2baf03daa5a6"
+  },
+  {
+   "who": "basia",
+   "where": "people:thanks",
+   "en": "Thank you! Not a crumb for the ducks, though: bread isn't good for them.",
+   "pl": "Dziękuję! Ale kaczkom nie dam ani okruszka: chleb im szkodzi.",
+   "id": "28e58fc1a36e"
+  },
+  {
+   "who": "basia",
+   "where": "feast:marzanna:hello",
+   "en": "Spring's nearly here, but winter won't go. So we make Marzanna, a straw doll, and carry her out of the town! Will you find me straw and ribbons in Park Roth?",
+   "pl": "Wiosna tuż-tuż, ale zima nie chce odejść. Dlatego robimy Marzannę, słomianą kukłę, i wynosimy ją z miasta! Znajdziesz mi w Parku Roth słomę i wstążki?",
+   "id": "331639231493"
+  },
+  {
+   "who": "basia",
+   "where": "feast:marzanna:end",
+   "en": "Off you go, winter! Saying goodbye to Marzanna is a custom more than a thousand years old, from before Poland was Christian. Today we lift the doll out again afterwards, so that no rubbish floats down the river.",
+   "pl": "Precz, zimo! Pożegnanie Marzanny to zwyczaj sprzed ponad tysiąca lat, starszy niż chrzest Polski. Dziś kukłę wyjmuje się potem z wody, żeby nie zaśmiecać rzeki.",
+   "id": "cedaa1f0f34d"
+  },
+  {
+   "who": "basia",
+   "where": "feast:mother:hello",
+   "en": "It's Mother's Day and I've got no money for flowers! But in Park Roth there are lilacs and daisies. Will you help me pick a bunch? It has to be a surprise.",
+   "pl": "Dziś Dzień Matki, a ja nie mam pieniędzy na kwiaty! Ale w Parku Roth rosną bzy i stokrotki. Pomożesz mi nazbierać bukiet? To ma być niespodzianka.",
+   "id": "3bd0cad0db9d"
+  },
+  {
+   "who": "basia",
+   "where": "feast:mother:end",
+   "en": "In Poland Mother's Day is always on 26 May. Hugs cost nothing and are liked best. Pani Renata gives you a jar of strawberry jam.",
+   "pl": "W Polsce Dzień Matki jest zawsze 26 maja. Uściski nic nie kosztują, a cieszą najbardziej. Pani Renata daje ci słoik dżemu truskawkowego.",
+   "id": "3261e6b16a2d"
+  },
+  {
+   "who": "basia",
+   "where": "feast:parade",
+   "en": "I've made a crown out of gold paper! Wait for me!",
+   "pl": "Mam koronę ze złotego papieru! Zaczekaj na mnie!",
+   "id": "bb8ce0f81ce3"
+  },
+  {
+   "who": "basia",
+   "where": "wish:feeders",
+   "en": "In winter the birds can't find anything to eat. Here's a bag of seeds: will you fill the four feeders?",
+   "pl": "Zimą ptaki nie mają co jeść. Masz tu woreczek ziarna. Napełnisz cztery karmniki?",
+   "id": "5ea7c8a5fb8b"
+  },
+  {
+   "who": "basia",
+   "where": "wish:feeders",
+   "en": "Look, the first tit's there already! Whoever begins to feed them has to go on till spring. I'll do it.",
+   "pl": "Patrz, już jest pierwsza sikorka! Kto zacznie dokarmiać, musi karmić do wiosny. Ja się tym zajmę.",
+   "id": "7c68b297a52a"
+  },
+  {
+   "who": "basia",
+   "where": "wish:litter",
+   "en": "The snow's gone, and look what it leaves behind: rubbish! Shall we clean up before the ducklings hatch?",
+   "pl": "Śnieg stopniał i zobacz, co po nim zostało: śmieci! Posprzątamy, zanim wyklują się kaczuszki?",
+   "id": "43b0f56cc1e5"
+  },
+  {
+   "who": "basia",
+   "where": "wish:litter",
+   "en": "Six things that won't end up in the river. The ducks say thank you: quack!",
+   "pl": "Sześć śmieci, które nie wpadną do rzeki. Kaczki dziękują: kwa!",
+   "id": "f186d4af07f8"
+  },
+  {
+   "who": "basia",
+   "where": "wish:straw",
+   "en": "My hat! I've been counting ducks with a hand over my eyes. That makes only half as many.",
+   "pl": "Mój kapelusz! Liczyłam kaczki z ręką nad oczami i wychodziła mi tylko połowa.",
+   "id": "de484177d9b2"
+  },
+  {
+   "who": "basia",
+   "where": "wish:umbrella",
+   "en": "Somebody ran for the train and left an umbrella on the bridge. Pani Renata at the station looks after lost things. Will you take it?",
+   "pl": "Ktoś biegł na pociąg i zostawił na moście parasol. Rzeczami znalezionymi opiekuje się pani Renata na dworcu. Zaniesiesz?",
+   "id": "d535637fd028"
+  },
+  {
+   "who": "beata",
+   "where": "goodbye",
+   "en": "Take a deep breath. And come back for my rings!",
+   "pl": "Głęboki wdech. I wracaj po moje krążki!",
+   "id": "93ee4f2b9543"
+  },
+  {
+   "who": "beata",
+   "where": "code:aqua.gd",
+   "en": "I've lost my rings again: they're at the bottom! Will you fetch them? Take a deep breath first.",
+   "pl": "Znowu zgubiłam krążki, leżą na dnie! Przyniesiesz je? Tylko najpierw głęboki oddech.",
+   "id": "be60da1b7aa5"
+  },
+  {
+   "who": "bolek",
+   "where": "people:hi",
+   "en": "Do you play? I've been playing for fifty years. I might even win one day.",
+   "pl": "Grasz? Ja gram od pięćdziesięciu lat. Może kiedyś wygram.",
+   "id": "c87abbd76696"
+  },
+  {
+   "who": "bolek",
+   "where": "people:gift",
+   "en": "My wife baked this for the champion. That's you!",
+   "pl": "Żona upiekła to w nagrodę. Dla ciebie!",
+   "id": "2560dc9ffea2"
+  },
+  {
+   "who": "bolek",
+   "where": "goodbye",
+   "en": "I'll practise every day. When you come back, I might even win!",
+   "pl": "Będę codziennie ćwiczyć. Kiedy wrócisz, może wreszcie wygram!",
+   "id": "b46975ad8e98"
+  },
+  {
+   "who": "bronia",
+   "where": "code:garden.gd",
+   "en": "Vegetables, fresh vegetables! If you grow anything on the allotments by the Strzecha, bring it to me: I pay well.",
+   "pl": "Warzywa, świeże warzywa! Jeśli coś ci urośnie na działkach koło Strzechy, przynieś do mnie. Dobrze płacę.",
+   "id": "10ad947e36f4"
+  },
+  {
+   "who": "bronia",
+   "where": "code:garden.gd",
+   "en": "From your own plot? Let me see... Lovely! One crate of which?",
+   "pl": "Z własnej działki? Pokaż... Cudne! Skrzynkę czego?",
+   "id": "f042d30b338b"
+  },
+  {
+   "who": "cecylia",
+   "where": "goodbye",
+   "en": "Here, a brick for the journey. A small one!",
+   "pl": "Masz, cegiełka na drogę. Taka mała!",
+   "id": "05e06e02eca5"
+  },
+  {
+   "who": "cecylia",
+   "where": "code:walls.gd",
+   "en": "I'm a mason, and I mend old walls. Once there was a wall right round the town: 1750 metres, three gates, eleven towers. Eight pieces are still there. Lend me a hand, or go and find them!",
+   "pl": "Jestem murarką i naprawiam stare mury. Kiedyś całe miasto otaczał mur: 1750 metrów, trzy bramy, jedenaście baszt. Zostało osiem kawałków. Pomożesz mi murować czy idziesz ich szukać?",
+   "id": "3a17574e2077"
+  },
+  {
+   "who": "ewa",
+   "where": "people:gift",
+   "en": "My lunch. You've worked harder than I have today!",
+   "pl": "Moje drugie śniadanie. Dzisiaj należy się tobie!",
+   "id": "0ffd46c49ee4"
+  },
+  {
+   "who": "ewa",
+   "where": "code:dam.gd",
+   "en": "I'm an engineer: I tell the water where to go. Will you help me?",
+   "pl": "Jestem inżynierką: mówię wodzie, dokąd ma płynąć. Pomożesz mi?",
+   "id": "9c00c7e2e4f3"
+  },
+  {
+   "who": "franek",
+   "where": "people:hi",
+   "en": "I show visitors round the castle. Have you been in the chapel yet?",
+   "pl": "Oprowadzam gości po zamku. Znasz już naszą kaplicę?",
+   "id": "7c7229016d1a"
+  },
+  {
+   "who": "franek",
+   "where": "people:thanks",
+   "en": "The dukes of Racibórz never had it so fresh!",
+   "pl": "Książęta raciborscy nie mieli tak świeżego!",
+   "id": "28e0696d014a"
+  },
+  {
+   "who": "franek",
+   "where": "feast:harvest",
+   "en": "Bread from this year's corn. The dukes got the first loaf, too!",
+   "pl": "Chleb z tegorocznego zboża. Książęta też dostawali pierwszy bochenek!",
+   "id": "a2c083f9fa78"
+  },
+  {
+   "who": "franek",
+   "where": "feast:miners:hello",
+   "en": "My father was a miner, and today's their day: St Barbara's! The band's already playing. But three old miners' lamps for the parade have gone missing in the snow on the Rynek. And they don't light any more!",
+   "pl": "Mój ojciec był górnikiem, a dziś jest święto górników: Barbórka! Orkiestra już gra. Ale trzy stare lampy górnicze zginęły gdzieś w śniegu na Rynku. No i przestały świecić!",
+   "id": "260a5d7e88ff"
+  },
+  {
+   "who": "franek",
+   "where": "feast:miners:end",
+   "en": "Miners wear black uniforms and hats with plumes: white, red or black. For two hundred years Silesia has lived on coal. When two miners meet they say: Szczęść Boże! God give you luck.",
+   "pl": "Górnicy noszą czarne mundury i czaka z pióropuszami: białymi, czerwonymi albo czarnymi. Śląsk od dwustu lat żyje z węgla. Kiedy górnicy się spotykają, mówią: Szczęść Boże!",
+   "id": "5480926467c7"
+  },
+  {
+   "who": "franek",
+   "where": "feast:parade:hello",
+   "en": "Three Kings' Day! The great parade goes from the castle over the bridge to the Rynek: hussars with wings, three kings, music, and the whole town. They want you to walk at the front, with the star. You've earned it.",
+   "pl": "Święto Trzech Króli! Wielka parada idzie z zamku przez most na Rynek: husarze ze skrzydłami, trzej królowie, muzyka i całe miasto. Ty masz iść z przodu, z gwiazdą. Należy ci się.",
+   "id": "cbce0318a6dc"
+  },
+  {
+   "who": "franek",
+   "where": "feast:parade:end",
+   "en": "That was one year in Racibórz. Tomorrow a new one begins, and everything comes round again: the doughnuts, the pools, the mushrooms, the candles. Stay as long as you like!",
+   "pl": "To był rok w Raciborzu. Jutro zaczyna się nowy i wszystko wróci: pączki, baseny, grzyby i znicze. Zostań, jak długo chcesz!",
+   "id": "22854229a8e0"
+  },
+  {
+   "who": "franek",
+   "where": "wish:tea",
+   "en": "Pan Leon at the museum left his flask here at the castle. Tea with raspberry juice! Quick, before it's cold.",
+   "pl": "Pan Leon z muzeum zostawił u mnie na zamku termos. Herbata z sokiem malinowym! Szybko, póki gorąca.",
+   "id": "766cd6265d4a"
+  },
+  {
+   "who": "franek",
+   "where": "wish:key",
+   "en": "That's the key to the broom cupboard! We've been looking for it for eleven years.",
+   "pl": "Przecież to klucz do schowka na miotły! Szukamy go od jedenastu lat.",
+   "id": "2f158c3de39f"
+  },
+  {
+   "who": "franek",
+   "where": "wish:straw",
+   "en": "Basia was here to look at the castle, and forgot her straw hat. In this sun! She's back at the Zamkowy bridge.",
+   "pl": "Basia zwiedzała zamek i zapomniała słomkowego kapelusza. W takim słońcu! Jest już z powrotem przy moście Zamkowym.",
+   "id": "8005b5db673a"
+  },
+  {
+   "who": "fryderyk",
+   "where": "goodbye",
+   "en": "When you hear a piano somewhere, that's me, saying hello.",
+   "pl": "Gdy usłyszysz gdzieś pianino, to ja się kłaniam.",
+   "id": "f3f9adea459c"
+  },
+  {
+   "who": "gienek",
+   "where": "code:fishing.gd",
+   "en": "I only come to look at her in winter, the Oder. Nobody fishes from here now: it's too slippery. Pan Zenek cuts holes in the ice, over on the canal.",
+   "pl": "Zimą tylko przychodzę popatrzeć na Odrę. Teraz nikt tu nie łowi, bo jest za ślisko. Pan Zenek wierci przeręble na kanale.",
+   "id": "6c1dc55a9909"
+  },
+  {
+   "who": "gienek",
+   "where": "code:fishing.gd",
+   "en": "The Oder's deep here. Zander at the bottom, if you've a twister. And I once saw a catfish as long as my boat!",
+   "pl": "Tu Odra jest głęboka. Przy dnie bierze sandacz, jeśli masz twistera. A raz widziałem suma długiego jak moja łódka!",
+   "id": "12f5bd00d76e"
+  },
+  {
+   "who": "grzegorz",
+   "where": "people:gift",
+   "en": "After work like that you need something cold!",
+   "pl": "Po takiej robocie trzeba się napić czegoś zimnego!",
+   "id": "b3a8720b8214"
+  },
+  {
+   "who": "gustaw",
+   "where": "goodbye",
+   "en": "Liczyrzepa sends you his regards. He's still counting!",
+   "pl": "Liczyrzepa pozdrawia. Dalej liczy!",
+   "id": "35dc70edc161"
+  },
+  {
+   "who": "gustaw",
+   "where": "code:theatre.gd",
+   "en": "Liczyrzepa's counting again! You be Emma's helper: count quicker than he does, and she'll reach Racibórz. Which field?",
+   "pl": "Liczyrzepa znowu liczy! Pomóż Emmie: policz szybciej niż on, a dojedzie do Raciborza. Które pole?",
+   "id": "c0c130dcabb6"
+  },
+  {
+   "who": "halina",
+   "where": "code:fishing.gd",
+   "en": "Fresh fish, fresh fish! If you catch any, bring them to me: I pay well.",
+   "pl": "Świeże ryby, świeże ryby! Jak coś złowisz, przynieś do mnie. Dobrze płacę.",
+   "id": "ef0dfd027023"
+  },
+  {
+   "who": "halina",
+   "where": "code:fishing.gd",
+   "en": "I've fish up to my ears today! Come back tomorrow, or bring me a kind I haven't got yet.",
+   "pl": "Mam dziś ryb po uszy! Przyjdź jutro albo przynieś gatunek, którego jeszcze nie mam.",
+   "id": "5d764445945a"
+  },
+  {
+   "who": "halina",
+   "where": "code:fishing.gd",
+   "en": "What beauties! Different kinds are best, then everybody finds something.",
+   "pl": "Ale piękne! Najlepiej różne gatunki, wtedy każdy coś dla siebie znajdzie.",
+   "id": "4fe7a3d6dffb"
+  },
+  {
+   "who": "hania",
+   "where": "people:gift",
+   "en": "From Grandma's garden. She puts them in jars every July.",
+   "pl": "Z ogrodu babci. Co roku w lipcu zamyka je w słoikach.",
+   "id": "3f262c7517bc"
+  },
+  {
+   "who": "hania",
+   "where": "code:lido.gd",
+   "en": "Can you get across without getting wet?",
+   "pl": "Przejdziesz na drugą stronę i nie wpadniesz do wody?",
+   "id": "4e58f433bf47"
+  },
+  {
+   "who": "hela",
+   "where": "people:gift",
+   "en": "Forest honey, for sharp eyes!",
+   "pl": "Miód leśny, za bystre oko!",
+   "id": "7db7524fe92d"
+  },
+  {
+   "who": "iga",
+   "where": "people:gift",
+   "en": "Even scientists need something sweet!",
+   "pl": "Naukowcy też potrzebują czegoś słodkiego!",
+   "id": "eafbed9bea04"
+  },
+  {
+   "who": "igor",
+   "where": "people:gift",
+   "en": "Surfers' breakfast. My mum fries them!",
+   "pl": "Śniadanie surfera. Mama je smaży!",
+   "id": "2a560d6b50fb"
+  },
+  {
+   "who": "igor",
+   "where": "code:lido.gd",
+   "en": "Catch the stars, keep away from the balls. In the air you can turn!",
+   "pl": "Łap gwiazdki, omijaj piłki. W powietrzu możesz się obrócić!",
+   "id": "2e3994523e4d"
+  },
+  {
+   "who": "jadzia",
+   "where": "goodbye",
+   "en": "Apples from my cellar, in a jar. Open it when you miss us.",
+   "pl": "Jabłka z mojej piwnicy, w słoiku. Otwórz, kiedy za nami zatęsknisz.",
+   "id": "bdd9e093b218"
+  },
+  {
+   "who": "jerzy",
+   "where": "people:gift",
+   "en": "My bees live behind the house. They don't mind if it shakes!",
+   "pl": "Za domem mam pszczoły. Im trzęsienia nie przeszkadzają!",
+   "id": "40d1fa65e13c"
+  },
+  {
+   "who": "jerzy",
+   "where": "code:geo.gd",
+   "en": "The Earth's quiet tonight. Come up on the roof, I'll show you the stars!",
+   "pl": "Ziemia dziś śpi. Chodź na dach, pokażę ci gwiazdy!",
+   "id": "901b55043d08"
+  },
+  {
+   "who": "jerzy",
+   "where": "code:geo.gd",
+   "en": "This house has listened to the Earth since 1929. The needle has just moved. Can you tell me what it was?",
+   "pl": "Ten dom słucha Ziemi od 1929 roku. Igła właśnie drgnęła! Powiesz mi, co to było?",
+   "id": "6e646904885b"
+  },
+  {
+   "who": "jozek",
+   "where": "people:hi",
+   "en": "Take one of the red ones, they're for everybody! And when you've saved up, I've a blue one just for you.",
+   "pl": "Weź czerwony, są dla wszystkich! A jak uzbierasz, mam niebieski tylko dla ciebie.",
+   "id": "9a3f1201c4d3"
+  },
+  {
+   "who": "jozek",
+   "where": "feast:newyear:hello",
+   "en": "Tonight the whole town dances on the Rynek! I've five strings of lights to put up, and only two hands. And animals are afraid of bangs, so we'll have fireworks of light, without any noise.",
+   "pl": "Dziś całe miasto tańczy na Rynku! Mam pięć łańcuchów lampek do powieszenia i tylko dwie ręce. A że zwierzęta boją się huku, będą fajerwerki ze światła, zupełnie ciche.",
+   "id": "8e9204bc3bf8"
+  },
+  {
+   "who": "jozek",
+   "where": "feast:newyear:end",
+   "en": "Szczęśliwego Nowego Roku! In Poland people wish each other health first of all, because then the rest comes by itself. In six days there's the great parade. Everybody you've helped will be in it.",
+   "pl": "Szczęśliwego Nowego Roku! W Polsce życzymy sobie przede wszystkim zdrowia, bo reszta sama przyjdzie. Za sześć dni wielka parada. Pójdą w niej wszyscy, którym pomagasz.",
+   "id": "9096930ba1a7"
+  },
+  {
+   "who": "kasia",
+   "where": "people:gift",
+   "en": "I always bring too much of it when I'm watching birds.",
+   "pl": "Zawsze biorę ich za dużo, gdy obserwuję ptaki.",
+   "id": "2a35fee2d048"
+  },
+  {
+   "who": "kasia",
+   "where": "code:dam.gd",
+   "en": "They only fly past for a moment. Sharp eyes?",
+   "pl": "Przelatują tylko na chwilę. Masz bystre oko?",
+   "id": "fbfce917a0ba"
+  },
+  {
+   "who": "kazik",
+   "where": "people:hi",
+   "en": "This tower's from 1574. It has seen more than all of us.",
+   "pl": "Ta baszta stoi od 1574 roku. Widziała więcej niż my wszyscy.",
+   "id": "b34b77a34c09"
+  },
+  {
+   "who": "kazik",
+   "where": "people:thanks",
+   "en": "Bread by bicycle! In my day too, but the bicycles were heavier.",
+   "pl": "Chleb rowerem! Za moich czasów też tak było, tylko rowery były cięższe.",
+   "id": "b5e10063e078"
+  },
+  {
+   "who": "kazik",
+   "where": "feast:doughnuts",
+   "en": "Still warm! In my day we fried them in lard, and the whole street smelled of it.",
+   "pl": "Jeszcze ciepły! Za moich czasów smażyło się je na smalcu i pachniała cała ulica.",
+   "id": "39fcc54cec49"
+  },
+  {
+   "who": "kazik",
+   "where": "feast:flag:hello",
+   "en": "White over red! Today's Flag Day, and tomorrow the third of May. I used to put up all the flags on the Rynek myself, but my knees don't do ladders any more. Six flags: will you?",
+   "pl": "Biel nad czerwienią! Dziś Dzień Flagi, a jutro Święto Trzeciego Maja. Kiedyś sam wieszałem wszystkie flagi na Rynku, ale moje kolana nie lubią już drabiny. Sześć flag: dasz radę?",
+   "id": "cc9962fb0aee"
+  },
+  {
+   "who": "kazik",
+   "where": "feast:flag:end",
+   "en": "On 3 May 1791 Poland got a constitution: the first in Europe, the second in the world after America's. My nephew's back from the mountains and has a smoked cheese for you.",
+   "pl": "3 maja 1791 roku Polska uchwaliła konstytucję: pierwszą w Europie, a drugą na świecie po amerykańskiej. Mój siostrzeniec wrócił z gór i ma dla ciebie oscypka.",
+   "id": "905aa5d241ac"
+  },
+  {
+   "who": "kazik",
+   "where": "feast:herbs",
+   "en": "Lavender for my pillow. Now I'll sleep like a baby.",
+   "pl": "Lawenda pod poduszkę. Będę spał jak dziecko.",
+   "id": "94cbe5452782"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:hotfood",
+   "en": "Brr! I've been standing here since morning, and I'm frozen through. Hot pierogi from the milk bar, that would save me. I'll pay, of course!",
+   "pl": "Brrr! Stoję tu od rana i zmarzłem na kość. Gorące pierogi z baru mlecznego by mnie uratowały! Oczywiście zapłacę.",
+   "id": "eb63e9c4cb0b"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:hotfood",
+   "en": "Ahh! I can feel my nose again.",
+   "pl": "Aaach! Znowu czuję nos.",
+   "id": "db0675077db4"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:hat",
+   "en": "With a bobble! I haven't had one since I was seven. Tell Ola she's an angel.",
+   "pl": "Z pomponem! Takiej nie miałem, odkąd skończyłem siedem lat. Powiedz Oli, że jest aniołem.",
+   "id": "a098a525c9db"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:seeds",
+   "en": "Sunflowers! In summer you'll see them from the top of the tower. Many thanks!",
+   "pl": "Słoneczniki! Latem będzie je widać aż ze szczytu baszty. Wielkie dzięki!",
+   "id": "ded92aaf09c9"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:snails",
+   "en": "Careful where you step! The snails have come out onto the path. Would you carry six of them over to the grass?",
+   "pl": "Uwaga pod nogi! Ślimaki wyszły na chodnik. Przeniesiesz sześć z nich na trawę?",
+   "id": "b059b65ba3e0"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:snails",
+   "en": "Six lives saved, and nobody was in a hurry. That's how I like it.",
+   "pl": "Uratowana szóstka, i to bez pośpiechu. Tak lubię.",
+   "id": "5d349810d72b"
+  },
+  {
+   "who": "kazik",
+   "where": "wish:plumjam",
+   "en": "I've been stirring plum butter for three days. The first jar's for Tadek in ul. Długa: we've been swapping jars for thirty years.",
+   "pl": "Trzy dni mieszałem powidła. Pierwszy słoik jest dla Tadka z ulicy Długiej. Wymieniamy się słoikami od trzydziestu lat.",
+   "id": "dda9b9948d33"
+  },
+  {
+   "who": "klara",
+   "where": "people:gift",
+   "en": "You've got patient hands. Here, my own plum cake!",
+   "pl": "Masz cierpliwe ręce. Proszę, mój własny placek!",
+   "id": "f5a08991059c"
+  },
+  {
+   "who": "klementyna",
+   "where": "goodbye",
+   "en": "She came along, too. No, you can't see her. But isn't it cold here?",
+   "pl": "Ona też przyszła. Nie, nie widać jej. Ale prawda, że tu chłodno?",
+   "id": "785e405b1b8b"
+  },
+  {
+   "who": "klementyna",
+   "where": "code:castle.gd",
+   "en": "She's still hiding! Shall we stop?",
+   "pl": "Ona wciąż się chowa! Kończymy?",
+   "id": "4edccfa89240"
+  },
+  {
+   "who": "klementyna",
+   "where": "code:castle.gd",
+   "en": "People used to be afraid of her: when she came, something bad happened. I think she only wanted to warn us. Do you know what she likes best? Hide-and-seek! Take this candle. When she's near, its flame turns blue.",
+   "pl": "Dawniej ludzie się jej bali: gdy się zjawiała, działo się coś złego. A ja myślę, że ona chciała nas tylko ostrzec. Wiesz, co lubi najbardziej? Zabawę w chowanego! Weź tę świecę. Kiedy Dama jest blisko, płomień robi się niebieski.",
+   "id": "4d00df33b3e8"
+  },
+  {
+   "who": "krysia",
+   "where": "goodbye",
+   "en": "A loaf for the journey. It's still warm!",
+   "pl": "Chleb na drogę. Jeszcze ciepły!",
+   "id": "87247d627227"
+  },
+  {
+   "who": "ksawery",
+   "where": "goodbye",
+   "en": "A big train, that one! But it hasn't got a whistle like mine.",
+   "pl": "Duży ten pociąg! Ale takiego gwizdka jak mój to on nie ma.",
+   "id": "be6d95a64fd6"
+  },
+  {
+   "who": "ksawery",
+   "where": "code:rails.gd",
+   "en": "She's under steam! A little more than three quarters of a metre between the rails, that's all she needs. Up you get: the lever's yours, and I'll shovel the coal.",
+   "pl": "Para jest! Trochę ponad trzy czwarte metra między szynami i więcej jej nie trzeba. Wskakuj: dźwignia jest twoja, a ja dorzucam do pieca.",
+   "id": "6d6468f3276b"
+  },
+  {
+   "who": "kuba",
+   "where": "goodbye",
+   "en": "We've still got one match to play!",
+   "pl": "Został nam jeszcze jeden mecz!",
+   "id": "1c1cefd8b11f"
+  },
+  {
+   "who": "museum",
+   "where": "people:hi",
+   "en": "This is the museum. There's a real mummy from Egypt in here!",
+   "pl": "To jest muzeum. W środku mamy prawdziwą mumię z Egiptu!",
+   "id": "ae832afa6249"
+  },
+  {
+   "who": "museum",
+   "where": "people:thanks",
+   "en": "All this way? Then you've earned a little extra.",
+   "pl": "Taki kawał drogi! Należy ci się coś ekstra.",
+   "id": "107794872295"
+  },
+  {
+   "who": "museum",
+   "where": "feast:harvest",
+   "en": "We'll break it together. That's what dożynki are for.",
+   "pl": "Przełamiemy go razem. Po to są dożynki.",
+   "id": "a307311e77e0"
+  },
+  {
+   "who": "museum",
+   "where": "wish:tea",
+   "en": "My flask! And still hot. In winter that's worth more than gold.",
+   "pl": "Mój termos! I jeszcze gorący. Zimą to cenniejsze niż złoto.",
+   "id": "7ad90a316ab1"
+  },
+  {
+   "who": "museum",
+   "where": "wish:key",
+   "en": "I was tidying a drawer and found an old key. \"Castle\", it says on it! Pan Franek will know what it opens.",
+   "pl": "Robiłem porządki w szufladzie i znalazłem stary klucz. Jest na nim napis: „Zamek”! Pan Franek będzie wiedział, co otwiera.",
+   "id": "2641e8623a0b"
+  },
+  {
+   "who": "museum",
+   "where": "wish:notes",
+   "en": "This wind! It's torn my notes about the mummy out of my hand. Six pages! Would you catch them for me?",
+   "pl": "Co za wiatr! Wyrwał mi z ręki notatki o mumii. Sześć stron! Złapiesz je dla mnie?",
+   "id": "4094c588e4d3"
+  },
+  {
+   "who": "museum",
+   "where": "wish:notes",
+   "en": "Page one, two, three... and six is the shopping list. All there!",
+   "pl": "Strona pierwsza, druga, trzecia... a szósta to lista zakupów. Komplet!",
+   "id": "b87357970e4b"
+  },
+  {
+   "who": "leszek",
+   "where": "goodbye",
+   "en": "One match for the road. From the bridge that held!",
+   "pl": "Jedna zapałka na drogę. Z tego mostu, który wytrzymał!",
+   "id": "704d0f3dc2db"
+  },
+  {
+   "who": "leszek",
+   "where": "code:sights.gd",
+   "en": "I used to watch over real bridges. Now I build them out of matches, and nobody gets wet. Will yours hold?",
+   "pl": "Kiedyś pilnowałem prawdziwych mostów. Teraz buduję z zapałek i nikt nie moczy nóg. Czy twój wytrzyma?",
+   "id": "515a17ffd793"
+  },
+  {
+   "who": "lila",
+   "where": "feast:grandma",
+   "en": "Oh! Nobody's given me a card for ten years. Now I've got something in my eye.",
+   "pl": "Och! Od dziesięciu lat nikt nie dał mi laurki. Chyba coś mi wpadło do oka.",
+   "id": "a8cd38345b54"
+  },
+  {
+   "who": "lila",
+   "where": "feast:midsummer:hello",
+   "en": "The shortest night of the year! Girls and boys used to float wreaths with candles down the river, and look for the fern flower that blooms only tonight. Gather me some flowers for a wreath.",
+   "pl": "Najkrótsza noc w roku! Dawniej puszczało się na rzekę wianki ze świeczkami i szukało kwiatu paproci, który kwitnie tylko dziś. Nazbieraj mi kwiatów na wianek.",
+   "id": "8678d5159084"
+  },
+  {
+   "who": "lila",
+   "where": "feast:midsummer:end",
+   "en": "Ferns never flower: they grow from tiny spores. But whoever has looked for the fern flower at night, with a friend, has found something. Pani Lila gives you a piece of honeycomb.",
+   "pl": "Paprocie nigdy nie kwitną, bo rozmnażają się z maleńkich zarodników. Ale kto szukał kwiatu paproci nocą, z kimś bliskim, ten i tak coś znalazł. Pani Lila daje ci plaster miodu.",
+   "id": "6c8b16a0e2c4"
+  },
+  {
+   "who": "lila",
+   "where": "feast:wax:hello",
+   "en": "Tonight we tell fortunes, just for fun! You pour hot wax through a key into cold water. I'll do the pouring, that's not for children, and you tell us what the shadow looks like.",
+   "pl": "Dziś wieczorem wróżymy, tylko dla zabawy! Gorący wosk leje się przez dziurkę od klucza do zimnej wody. Lać będę ja, bo to nie dla dzieci, a ty powiesz, co przypomina cień.",
+   "id": "1bd86dc2d619"
+  },
+  {
+   "who": "lila",
+   "where": "feast:wax:end",
+   "en": "Andrzejki is the night before St Andrew's Day, the last party before Advent. Nobody can really see the future in wax. But a ship might still mean a journey, if you buy the ticket!",
+   "pl": "Andrzejki to noc przed świętym Andrzejem, ostatnia zabawa przed adwentem. Nikt nie widzi w wosku przyszłości. Ale statek może znaczyć podróż, jeśli kupisz bilet!",
+   "id": "bf3353a24568"
+  },
+  {
+   "who": "lila",
+   "where": "goodbye",
+   "en": "The hedgehogs are asleep. I'll tell them in spring that you say hello.",
+   "pl": "Jeże jeszcze śpią. Na wiosnę przekażę im pozdrowienia.",
+   "id": "9050986a00e5"
+  },
+  {
+   "who": "lila",
+   "where": "code:critters.gd",
+   "en": "All three houses are lived in. Come and look after dark, and be quiet as a mouse.",
+   "pl": "Wszystkie trzy domki mają lokatorów. Przyjdź po zmroku, cichutko jak myszka.",
+   "id": "c0e4be3cb249"
+  },
+  {
+   "who": "lila",
+   "where": "code:critters.gd",
+   "en": "You've got everything! Build it in the quiet corner I showed you.",
+   "pl": "Masz już wszystko! Zbuduj go w cichym kącie, który ci wskazałam.",
+   "id": "8934837b57a8"
+  },
+  {
+   "who": "magda",
+   "where": "people:gift",
+   "en": "This one doesn't want to leave you. Would you like to keep him?",
+   "pl": "Ten piesek nie chce się z tobą rozstać. Zabierzesz go do domu?",
+   "id": "3c05a819fa64"
+  },
+  {
+   "who": "magda",
+   "where": "goodbye",
+   "en": "The whole shelter's saying goodbye. Can you hear them barking?",
+   "pl": "Całe schronisko się żegna. Słyszysz, jak szczekają?",
+   "id": "0afad0492bcb"
+  },
+  {
+   "who": "magda",
+   "where": "code:critters.gd",
+   "en": "No strays left today, thanks to you! In the shelter they're waiting for a home. Tomorrow I'll be here again.",
+   "pl": "Dziś nikt już się nie błąka, dzięki tobie! W schronisku czekają teraz na dom. Jutro znów tu będę.",
+   "id": "e8e72e787cf5"
+  },
+  {
+   "who": "maria",
+   "where": "feast:doughnuts",
+   "en": "I'll share it with everybody who comes for soup today. Bless you!",
+   "pl": "Podzielę się nim ze wszystkimi, którzy przyjdą dziś na zupę. Bóg zapłać!",
+   "id": "ee0aa4d02b81"
+  },
+  {
+   "who": "maria",
+   "where": "feast:herbs:hello",
+   "en": "Today we bless herbs, corn and flowers. Every herb is good for something! Find me five of them in Park Roth, and take a bunch to those who are ill.",
+   "pl": "Dziś święcimy zioła, zboże i kwiaty. Każde zioło na coś pomaga! Znajdź mi w Parku Roth pięć z nich i zanieś bukiet chorym.",
+   "id": "7b227b025ac9"
+  },
+  {
+   "who": "maria",
+   "where": "feast:herbs:end",
+   "en": "15 August is a double feast: Our Lady of the Herbs, and the Day of the Polish Army, for the Battle of Warsaw in 1920. Sister Maria gives you beetroot from the parish garden.",
+   "pl": "15 sierpnia to podwójne święto: Matki Boskiej Zielnej i Wojska Polskiego, na pamiątkę Bitwy Warszawskiej z 1920 roku. Siostra Maria daje ci buraki z ogrodu parafialnego.",
+   "id": "e32f36145979"
+  },
+  {
+   "who": "maria",
+   "where": "feast:nicholas:hello",
+   "en": "St Nicholas has left four presents, but the labels have got wet! There's only a riddle on each. Whose are they? You know everybody here.",
+   "pl": "Święty Mikołaj zostawił cztery prezenty, ale etykiety zamokły! Na każdej została tylko zagadka. Dla kogo są? Ty przecież wszystkich znasz.",
+   "id": "24cec2e4b72b"
+  },
+  {
+   "who": "maria",
+   "where": "feast:nicholas:end",
+   "en": "On 6 December St Nicholas comes at night and puts something in your shoes, but only if they're clean! The real Nicholas was a bishop who gave away all he had, and told nobody.",
+   "pl": "W nocy z 5 na 6 grudnia przychodzi święty Mikołaj i wkłada coś do butów, ale tylko do czystych! Prawdziwy Mikołaj był biskupem, który rozdał wszystko, co miał, i nikomu o tym nie powiedział.",
+   "id": "cf1e438a1f74"
+  },
+  {
+   "who": "maria",
+   "where": "feast:eve",
+   "en": "Moczka, as they make it in Silesia: gingerbread, almonds, dried plums. And wafers to share.",
+   "pl": "Moczka, taka po śląsku: piernik, migdały, suszone śliwki. I opłatek do podziału.",
+   "id": "bdd013a1d1b7"
+  },
+  {
+   "who": "maria",
+   "where": "feast:parade",
+   "en": "The bells will ring as soon as you're at the bridge.",
+   "pl": "Dzwony zabiją, gdy tylko będziecie na moście.",
+   "id": "30b1dcb13d21"
+  },
+  {
+   "who": "marysia",
+   "where": "people:hi",
+   "en": "Have you looked up? You can climb that tower. There's a sign by the door.",
+   "pl": "Spójrz w górę! Na tę wieżę można wejść. Przy drzwiach jest tabliczka.",
+   "id": "fe74f8686090"
+  },
+  {
+   "who": "marysia",
+   "where": "people:thanks",
+   "en": "Rye bread! With butter and honey it's the best breakfast there is.",
+   "pl": "Żytni! Z masłem i miodem to najlepsze śniadanie na świecie.",
+   "id": "976cfea5aa38"
+  },
+  {
+   "who": "marysia",
+   "where": "feast:doughnuts:hello",
+   "en": "The queue at the bakery goes round the corner! Everybody wants doughnuts, and Pani Krysia can't keep up. Help me fill them with rose jam, and then take some to people who can't come.",
+   "pl": "Kolejka do piekarni ciągnie się za róg! Wszyscy chcą pączków, a pani Krysia nie nadąża. Pomóż mi je nadziać konfiturą z róży, a potem zanieś kilka tym, którzy nie mogą przyjść.",
+   "id": "d066274c503a"
+  },
+  {
+   "who": "marysia",
+   "where": "feast:doughnuts:end",
+   "en": "Fat Thursday is the last one before Lent, and all Poland eats doughnuts, millions of them in one day. Marysia gives you a jar of creamed honey for your trouble.",
+   "pl": "Tłusty czwartek to ostatni czwartek przed Wielkim Postem. Cała Polska zjada wtedy miliony pączków. Marysia daje ci za pomoc słoik miodu kremowanego.",
+   "id": "c30608c87015"
+  },
+  {
+   "who": "marysia",
+   "where": "feast:easter",
+   "en": "Bread for the basket: so that nobody goes hungry. Here!",
+   "pl": "Chleb do koszyczka: żeby nikomu go nie zabrakło. Proszę!",
+   "id": "24be952ef9a0"
+  },
+  {
+   "who": "marysia",
+   "where": "feast:freedom",
+   "en": "We'll sing the anthem at noon. All four verses!",
+   "pl": "W południe śpiewamy hymn. Wszystkie cztery zwrotki!",
+   "id": "0194aa9dd71a"
+  },
+  {
+   "who": "marysia",
+   "where": "feast:eve",
+   "en": "Beetroot soup with little ears: uszka! Each with a mushroom in it.",
+   "pl": "Barszcz z uszkami! W każdym jest grzybek.",
+   "id": "0f6b03c017ee"
+  },
+  {
+   "who": "marysia",
+   "where": "wish:mittens",
+   "en": "The children had a snowball fight, and now five mittens are lying about in the snow. Have you got sharp eyes?",
+   "pl": "Dzieci bawiły się śnieżkami i w śniegu zostało pięć rękawiczek. Pomożesz mi ich poszukać?",
+   "id": "f85b8193df2a"
+  },
+  {
+   "who": "marysia",
+   "where": "wish:mittens",
+   "en": "All five! Ten warm fingers... no, twenty-five. Thank you!",
+   "pl": "Wszystkie pięć! Dzięki tobie nikomu nie zmarzną palce.",
+   "id": "376a99a2b115"
+  },
+  {
+   "who": "marysia",
+   "where": "wish:lemonade",
+   "en": "Lemonade with mint, ice cold! Pani Zofia's sitting in the sun by St James's. Take her this jug before she melts.",
+   "pl": "Lemoniada z miętą, zimna jak lód! Pani Zofia siedzi w słońcu przy św. Jakubie. Zanieś jej dzbanek, zanim się roztopi.",
+   "id": "225433954719"
+  },
+  {
+   "who": "nela",
+   "where": "people:gift",
+   "en": "Have some of mine. You've earned them!",
+   "pl": "Poczęstuj się moimi. Należą ci się!",
+   "id": "d5878836e0cd"
+  },
+  {
+   "who": "nela",
+   "where": "code:lido.gd",
+   "en": "I know every slide here. Which one shall we take?",
+   "pl": "Znam tu każdą zjeżdżalnię. Na którą idziemy?",
+   "id": "9e2710b83aa8"
+  },
+  {
+   "who": "ola",
+   "where": "people:hi",
+   "en": "Hi! I'm waiting for Kuba. We're going to play ping-pong.",
+   "pl": "Hej! Czekam na Kubę. Idziemy grać w ping-ponga.",
+   "id": "527f30770af8"
+  },
+  {
+   "who": "ola",
+   "where": "people:thanks",
+   "en": "Super, thanks! Kuba's always hungry.",
+   "pl": "Super, dzięki! Kuba jest zawsze głodny.",
+   "id": "20d44780a56d"
+  },
+  {
+   "who": "ola",
+   "where": "feast:grandma:hello",
+   "en": "Today's Grandma's Day, and I've made cards for three grandmothers who live alone. But I've got a cold! Would you take them round?",
+   "pl": "Dziś Dzień Babci! Mam laurki dla trzech babć, które mieszkają same. Ale złapał mnie katar! Zaniesiesz je za mnie?",
+   "id": "b7999afffc54"
+  },
+  {
+   "who": "ola",
+   "where": "feast:grandma:end",
+   "en": "Grandma's Day is on 21 January, and Grandpa's Day the day after. Have you rung yours yet? Pani Zofia sends you a jar of her old Silesian soup, wodzionka.",
+   "pl": "Dzień Babci jest 21 stycznia, a dzień później Dzień Dziadka. Pamiętasz, żeby zadzwonić do swoich? Pani Zofia przesyła ci swoją wodzionkę, starą śląską zupę.",
+   "id": "c01ec5334872"
+  },
+  {
+   "who": "ola",
+   "where": "feast:easter",
+   "en": "A lamb made of sugar! I haven't licked it. Well, only once.",
+   "pl": "Baranek z cukru! Nie lizałam go. No, może raz.",
+   "id": "60b80a91a146"
+  },
+  {
+   "who": "ola",
+   "where": "feast:horses:hello",
+   "en": "Got you! Wet! It's Śmigus-dyngus: today everybody splashes everybody. Quick, take a bucket, they're coming out of all the doors!",
+   "pl": "Mam cię! I już mokro! Dziś śmigus-dyngus: wszyscy oblewają wszystkich. Szybko, łap wiaderko, wychodzą ze wszystkich drzwi!",
+   "id": "81c3edcc442e"
+  },
+  {
+   "who": "ola",
+   "where": "feast:horses:end",
+   "en": "On Easter Monday farmers in Racibórz-Sudół, Pietrowice Wielkie and Bieńkowice ride round their fields on decorated horses and pray for a good harvest. The custom is hundreds of years old. Pani Ruta gives you a jar of sauerkraut.",
+   "pl": "W Poniedziałek Wielkanocny gospodarze w Raciborzu-Sudole, Pietrowicach Wielkich i Bieńkowicach objeżdżają pola na przystrojonych koniach i proszą o dobre plony. Zwyczaj ma setki lat. Pani Ruta daje ci słoik kiszonej kapusty.",
+   "id": "ffe671e29476"
+  },
+  {
+   "who": "ola",
+   "where": "feast:freedom",
+   "en": "I'll wear it on my hat!",
+   "pl": "Przypnę go do czapki!",
+   "id": "73ca33c72d76"
+  },
+  {
+   "who": "ola",
+   "where": "feast:eve",
+   "en": "Makówki, my gran's: poppy seed, honey, nuts. I've only tried it five times.",
+   "pl": "Makówki mojej babci: mak, miód, orzechy. Próbowałam tylko pięć razy.",
+   "id": "d82818b3b247"
+  },
+  {
+   "who": "ola",
+   "where": "wish:hat",
+   "en": "I've knitted a hat for Pan Kazik at the prison tower. He's always cold! Would you take it to him?",
+   "pl": "Zrobiłam na drutach czapkę dla pana Kazika spod baszty. On zawsze marznie! Zaniesiesz mu ją?",
+   "id": "df9eb4c48313"
+  },
+  {
+   "who": "ola",
+   "where": "wish:clover",
+   "en": "I've got an exam, and I need luck. A lot of it! Four four-leaf clovers should do. They grow between the stones.",
+   "pl": "Mam egzamin i potrzebuję szczęścia. Dużo! Cztery czterolistne koniczynki powinny wystarczyć. Rosną między kamieniami.",
+   "id": "5856f4c532c2"
+  },
+  {
+   "who": "ola",
+   "where": "wish:clover",
+   "en": "Four times four leaves: sixteen! Now nothing can go wrong. And I've studied, too.",
+   "pl": "Cztery razy cztery listki to szesnaście! Teraz na pewno się uda. No i trochę się uczyłam.",
+   "id": "6ccfcdf3e046"
+  },
+  {
+   "who": "ola",
+   "where": "wish:balls",
+   "en": "We've been playing on the Rynek, and now all five balls are gone. They must be somewhere near! Help me look?",
+   "pl": "Graliśmy na Rynku i wszystkie pięć piłek gdzieś się poturlało. Muszą być blisko! Pomożesz mi szukać?",
+   "id": "d606bd7c41d3"
+  },
+  {
+   "who": "ola",
+   "where": "wish:balls",
+   "en": "Five out of five! Next time you're on our team.",
+   "pl": "Pięć na pięć! Następnym razem grasz z nami w drużynie.",
+   "id": "4359d66a71cd"
+  },
+  {
+   "who": "ola",
+   "where": "wish:chestnuts",
+   "en": "We're making little men out of chestnuts and matches, as everybody does in October! I need eight. They roll all over the place.",
+   "pl": "Robimy ludziki z kasztanów i zapałek, jak to jesienią! Potrzebuję ośmiu. Poturlały się na wszystkie strony.",
+   "id": "cb4075c93979"
+  },
+  {
+   "who": "ola",
+   "where": "wish:chestnuts",
+   "en": "Look: a horse, a hedgehog, and this one's you!",
+   "pl": "Zobacz: konik, jeżyk, a ten ludzik to ty!",
+   "id": "7e62b9cc4af2"
+  },
+  {
+   "who": "olga",
+   "where": "goodbye",
+   "en": "The bittern sends his love: booom!",
+   "pl": "Bąk przesyła ukłony: buuum!",
+   "id": "d2e199393d10"
+  },
+  {
+   "who": "renata",
+   "where": "people:hi",
+   "en": "I sell tickets here. The best journeys begin with a sandwich.",
+   "pl": "Sprzedaję tu bilety. Najlepsze podróże zaczynają się od kanapki.",
+   "id": "fd17e6ed08c2"
+  },
+  {
+   "who": "renata",
+   "where": "people:thanks",
+   "en": "Just in time, I've got a break for ten minutes!",
+   "pl": "W samą porę, mam teraz dziesięć minut przerwy!",
+   "id": "362666d077a0"
+  },
+  {
+   "who": "renata",
+   "where": "feast:mother",
+   "en": "From Basia? And she said she'd forgotten! Come here, let me hug you, too.",
+   "pl": "Od Basi? A mówiła, że zapomniała! Chodź, ciebie też uściskam.",
+   "id": "8b10323e419a"
+  },
+  {
+   "who": "renata",
+   "where": "feast:children:hello",
+   "en": "It's your day! There's a fair on the Rynek, but the wind has taken our balloons all over the place. Catch them, and then the games can begin!",
+   "pl": "To twój dzień! Na Rynku jest festyn, ale wiatr porwał nam wszystkie balony. Złap je i zaczynamy zabawę!",
+   "id": "c0f16195306c"
+  },
+  {
+   "who": "renata",
+   "where": "feast:children:end",
+   "en": "Children's Day is on 1 June, and the summer's nearly here: the slides at the pools are waiting! Here are 15 zł to spend on whatever you like.",
+   "pl": "Dzień Dziecka jest 1 czerwca, a lato już tuż-tuż: zjeżdżalnie na basenach czekają! Masz tu 15 zł na co tylko chcesz.",
+   "id": "27627e360659"
+  },
+  {
+   "who": "renata",
+   "where": "wish:seeds",
+   "en": "A parcel of seeds came on the morning train, for Pan Kazik at the prison tower. It rattles! Would you take it to him?",
+   "pl": "Porannym pociągiem przyszła paczka nasion dla pana Kazika spod baszty. Aż grzechocze! Zaniesiesz mu ją?",
+   "id": "e5f66ebc6e09"
+  },
+  {
+   "who": "renata",
+   "where": "wish:fudge",
+   "en": "The train's late and there's a little girl on platform one who's crying. A few krówki would work wonders! They have them in the food shop.",
+   "pl": "Pociąg się spóźnia, a na peronie pierwszym płacze mała dziewczynka. Krówki zdziałałyby cuda! Są w delikatesach.",
+   "id": "e2065d3be27b"
+  },
+  {
+   "who": "renata",
+   "where": "wish:fudge",
+   "en": "She's laughing already, with both cheeks full. You're a lifesaver!",
+   "pl": "Już się śmieje, z pełną buzią. Ratujesz mi dzień!",
+   "id": "79e98c86f079"
+  },
+  {
+   "who": "renata",
+   "where": "wish:umbrella",
+   "en": "The seventh this week! And it's always the left-hand glove or the umbrella. Thank you!",
+   "pl": "Siódmy w tym tygodniu! Zawsze gubią parasol albo lewą rękawiczkę. Dziękuję!",
+   "id": "3f667c8608f8"
+  },
+  {
+   "who": "renata",
+   "where": "code:year_end.gd",
+   "en": "A ticket home? I've kept one for you, by the window. But nobody's in a hurry here.",
+   "pl": "Bilet do domu? Odłożyłam dla ciebie jeden, przy oknie. Ale nikomu się tu nie spieszy.",
+   "id": "25119f9a042e"
+  },
+  {
+   "who": "romek",
+   "where": "goodbye",
+   "en": "If you need a hand moving, just ring!",
+   "pl": "Gdyby trzeba było coś przewieźć, dzwoń!",
+   "id": "ef215e6f4a44"
+  },
+  {
+   "who": "ruta",
+   "where": "people:gift",
+   "en": "Fresh from my neighbour's cows. Riders need strong bones!",
+   "pl": "Świeża, od krów sąsiada. Jeździec musi mieć mocne kości!",
+   "id": "b08291cc341b"
+  },
+  {
+   "who": "ruta",
+   "where": "code:ranch.gd",
+   "en": "Howdy, partner! This is Kasztan. He's gentle as a lamb and jumps like a frog. What'll it be?",
+   "pl": "Witaj na ranczu! To jest Kasztan. Łagodny jak baranek, a skacze jak żaba. Co robimy?",
+   "id": "0906308dc101"
+  },
+  {
+   "who": "roza",
+   "where": "goodbye",
+   "en": "A dozen pierogi, wrapped in a cloth. Only don't shake them!",
+   "pl": "Tuzin pierogów w ściereczce. Tylko nie potrząsaj!",
+   "id": "9a88c11e5b87"
+  },
+  {
+   "who": "stach",
+   "where": "goodbye",
+   "en": "A drop of honey from every bee. That's what they said.",
+   "pl": "Po kropelce miodu od każdej pszczoły. Tak kazały przekazać.",
+   "id": "a1b560385535"
+  },
+  {
+   "who": "stefan",
+   "where": "people:gift",
+   "en": "A gingerbread heart, for whoever finds the way!",
+   "pl": "Piernikowe serce dla kogoś, kto zawsze trafi!",
+   "id": "5da8547a679c"
+  },
+  {
+   "who": "stefan",
+   "where": "code:forest.gd",
+   "en": "Stopped! Shall we try again? Just talk to me.",
+   "pl": "Zatrzymane! Próbujemy jeszcze raz? Zagadaj do mnie.",
+   "id": "86d6c888dd30"
+  },
+  {
+   "who": "stefan",
+   "where": "code:forest.gd",
+   "en": "I cut every one of these hedges myself. Which game today?",
+   "pl": "Każdy z tych żywopłotów sam przycinam. W co dziś gramy?",
+   "id": "a9b230ec8540"
+  },
+  {
+   "who": "tadek",
+   "where": "people:hi",
+   "en": "Hello! Długa means Long Street. Walk down it and you'll know why.",
+   "pl": "Cześć! To ulica Długa. Przejdź ją całą, a zobaczysz dlaczego.",
+   "id": "277a00351151"
+  },
+  {
+   "who": "tadek",
+   "where": "people:thanks",
+   "en": "That was quick! I've only just put the kettle on.",
+   "pl": "Ale szybko! Dopiero wstawiłem wodę na herbatę.",
+   "id": "d2a8786b039a"
+  },
+  {
+   "who": "tadek",
+   "where": "feast:doughnuts",
+   "en": "Whoever eats no doughnut today will have no luck all year. So I'd better take two!",
+   "pl": "Kto dziś nie zje pączka, temu cały rok nie będzie się wiodło. To ja wezmę dwa!",
+   "id": "1b5fab44cc78"
+  },
+  {
+   "who": "tadek",
+   "where": "feast:easter",
+   "en": "Salt, so that nothing goes bad, and a sausage from me. Don't let the dog have it!",
+   "pl": "Sól, żeby się nic nie psuło, i kiełbasa ode mnie. Tylko pilnuj jej przed psem!",
+   "id": "dccab4702d81"
+  },
+  {
+   "who": "tadek",
+   "where": "feast:harvest:hello",
+   "en": "The corn's in the barn! My cousin's come to town with a wagon for the harvest festival, but he can't get all the sacks and pumpkins on it. You've a good eye: will you pack it?",
+   "pl": "Zboże już w stodole! Mój kuzyn przyjechał z wozem na dożynki, ale nie umie zmieścić na nim wszystkich worków i dyń. Masz dobre oko: załadujesz go?",
+   "id": "e447ca3ea675"
+  },
+  {
+   "who": "tadek",
+   "where": "feast:harvest:end",
+   "en": "At the harvest festival people carry a crown woven of corn and share the first bread. Nothing is thrown away. Pan Tadek's cousin gives you the biggest cabbage of the year.",
+   "pl": "Na dożynkach niesie się wieniec upleciony ze zboża i dzieli pierwszym chlebem. Niczego się nie marnuje. Kuzyn pana Tadka daje ci największą kapustę roku.",
+   "id": "ef9e24eead96"
+  },
+  {
+   "who": "tadek",
+   "where": "feast:freedom",
+   "en": "A hundred and twenty-three years. Imagine waiting that long for something.",
+   "pl": "Sto dwadzieścia trzy lata. Wyobraź sobie, tak długo na coś czekać.",
+   "id": "d5d01a5b5714"
+  },
+  {
+   "who": "tadek",
+   "where": "feast:eve",
+   "en": "Carp! I've told him he's going to a very good party.",
+   "pl": "Karp! Powiedziałem mu, że idzie na bardzo dobrą kolację.",
+   "id": "e6eedd7f3aed"
+  },
+  {
+   "who": "tadek",
+   "where": "wish:cake",
+   "en": "I'm baking a spring cake, and the cat's knocked the eggs off the table. Would you fetch me some from the bakery?",
+   "pl": "Piekę babkę, a kot zrzucił mi jajka ze stołu. Kupisz mi nowe w piekarni?",
+   "id": "196bdb3657d7"
+  },
+  {
+   "who": "tadek",
+   "where": "wish:cake",
+   "en": "Not one of them broken! I'll save you a slice. The cat gets none.",
+   "pl": "Ani jedno nie pękło! Zostawię ci kawałek. Kot nie dostanie nic.",
+   "id": "a6447fb4187c"
+  },
+  {
+   "who": "tadek",
+   "where": "wish:leaves",
+   "en": "The wind's brought me all the leaves of ul. Długa. Six heaps! Will you help me rake them up? Hedgehogs love to sleep in them.",
+   "pl": "Wiatr przyniósł mi liście z całej ulicy Długiej. Sześć kupek! Pomożesz mi je zgrabić? Jeże uwielbiają w nich spać.",
+   "id": "befaed5f9471"
+  },
+  {
+   "who": "tadek",
+   "where": "wish:leaves",
+   "en": "A bed fit for a hedgehog king! Pani Lila will fetch it for the park.",
+   "pl": "Łóżko jak dla króla jeży! Pani Lila zabierze je do parku.",
+   "id": "812b994b3b4f"
+  },
+  {
+   "who": "tadek",
+   "where": "wish:plumjam",
+   "en": "Kazik's plum butter! He'll get my pickled cucumbers for it. That's how it's always been.",
+   "pl": "Powidła Kazika! Dostanie za nie moje ogórki kiszone. Tak było zawsze.",
+   "id": "f999925a718b"
+  },
+  {
+   "who": "tomek",
+   "where": "people:gift",
+   "en": "Whoever swims so well must be thirsty!",
+   "pl": "Po takim pływaniu na pewno chce się pić!",
+   "id": "73f285b6f6dc"
+  },
+  {
+   "who": "tomek",
+   "where": "code:lido.gd",
+   "en": "Two lanes, twenty-five metres. Breathe calmly and keep the rhythm!",
+   "pl": "Dwa tory, dwadzieścia pięć metrów. Oddychaj spokojnie i trzymaj rytm!",
+   "id": "900488c28b86"
+  },
+  {
+   "who": "walenty",
+   "where": "people:hi",
+   "en": "Good day! This is Figa, and this is my accordion. Would you like to learn?",
+   "pl": "Dzień dobry! To jest Figa, a to mój akordeon. Chcesz się nauczyć grać?",
+   "id": "e48a8ab7f5f3"
+  },
+  {
+   "who": "walenty",
+   "where": "people:gift",
+   "en": "Figa's bought you something from the market. She chose it herself!",
+   "pl": "Figa kupiła ci coś na targu. Sama wybierała!",
+   "id": "0fc8611bc23d"
+  },
+  {
+   "who": "walenty",
+   "where": "feast:doughnuts",
+   "en": "Figa, no! That one's mine! ...All right, half each.",
+   "pl": "Figa, zostaw! To mój! ...No dobrze, po połowie.",
+   "id": "c099c2be7535"
+  },
+  {
+   "who": "walenty",
+   "where": "feast:freedom:hello",
+   "en": "For 123 years there was no Poland on the map. And then, on 11 November 1918, there was! I'm playing on the Rynek today. Will you pin these cockades on people, and tell the story?",
+   "pl": "Przez 123 lata nie było Polski na mapie. A potem, 11 listopada 1918 roku, znów była! Gram dziś na Rynku. Przypniesz ludziom kotyliony i opowiesz tę historię?",
+   "id": "63623349e5a7"
+  },
+  {
+   "who": "walenty",
+   "where": "feast:freedom:end",
+   "en": "Racibórz itself came back to Poland only in 1945. People here have had German, Polish, Czech and Silesian grandparents, and that's why they know: neighbours come first. Pan Walenty gives you pears in a jar.",
+   "pl": "Sam Racibórz wrócił do Polski dopiero w 1945 roku. Tutejsi mieli dziadków polskich, niemieckich, czeskich i śląskich, dlatego wiedzą, że najważniejszy jest sąsiad. Pan Walenty daje ci gruszki w słoiku.",
+   "id": "d52d1048b106"
+  },
+  {
+   "who": "walenty",
+   "where": "feast:parade",
+   "en": "Figa's been practising the drum all night. Nobody's slept.",
+   "pl": "Figa całą noc ćwiczyła na bębnie. Nikt nie spał.",
+   "id": "86d43a6656b3"
+  },
+  {
+   "who": "walenty",
+   "where": "goodbye",
+   "en": "Figa's packed you a nut for the journey. Her best one!",
+   "pl": "Figa zapakowała ci na drogę orzecha. Swojego najlepszego!",
+   "id": "35f0bf56c4bf"
+  },
+  {
+   "who": "wanda",
+   "where": "people:gift",
+   "en": "I made it from my own currants!",
+   "pl": "Zrobiłam go z własnych porzeczek!",
+   "id": "a576e2441e5a"
+  },
+  {
+   "who": "wanda",
+   "where": "feast:grandma",
+   "en": "A card, and a visit! I'll read it to the cats this evening.",
+   "pl": "Laurka i odwiedziny! Wieczorem przeczytam ją kotom.",
+   "id": "0318516fcc20"
+  },
+  {
+   "who": "wanda",
+   "where": "feast:herbs",
+   "en": "Mint and camomile! That'll put my stomach right.",
+   "pl": "Mięta i rumianek! To dobrze zrobi na mój żołądek.",
+   "id": "56ec830d55c6"
+  },
+  {
+   "who": "wanda",
+   "where": "code:critters.gd",
+   "en": "All five have a home now. I miss them a little! But that's how it should be.",
+   "pl": "Cała piątka ma już dom. Trochę za nimi tęsknię! Ale tak jest dobrze.",
+   "id": "784d297db70d"
+  },
+  {
+   "who": "weronika",
+   "where": "goodbye",
+   "en": "A piece of blue glass. Hold it up to the sun when it rains.",
+   "pl": "Kawałek niebieskiego szkła. Spójrz przez niego, kiedy pada.",
+   "id": "3167ee587cf6"
+  },
+  {
+   "who": "weronika",
+   "where": "code:sights.gd",
+   "en": "I mend old windows. This one's come to pieces, and every bit has only one place where it fits. Look at the drawing, and the colours will show you the way!",
+   "pl": "Naprawiam stare witraże. Ten się rozsypał, a każde szkiełko pasuje tylko w jedno miejsce. Patrz na rysunek, a kolory cię poprowadzą!",
+   "id": "a68e0fd96cf7"
+  },
+  {
+   "who": "wiktor",
+   "where": "people:gift",
+   "en": "Cyclists always have one with them. Here!",
+   "pl": "Każdy kolarz ma to ze sobą. Trzymaj!",
+   "id": "fbcda1e0c4f9"
+  },
+  {
+   "who": "wiktor",
+   "where": "code:dam.gd",
+   "en": "Nearly a kilometre, straight as a ruler! The red bicycles stand over there.",
+   "pl": "Prawie kilometr, prosto jak od linijki! Czerwone rowery stoją obok.",
+   "id": "5edd8ada6f1a"
+  },
+  {
+   "who": "wincenty",
+   "where": "goodbye",
+   "en": "Set your watch by my clock: it's time to come back!",
+   "pl": "Nastaw zegarek według mojego zegara: pora wracać!",
+   "id": "3dfe8c54e5d7"
+  },
+  {
+   "who": "wincenty",
+   "where": "code:castle.gd",
+   "en": "The tower had a clock with four faces once. The fire took it. So I've made this one, out of wood. It only goes if somebody sets it! Can you tell the time?",
+   "pl": "Na wieży był kiedyś zegar z czterema tarczami. Zabrał go pożar. Zrobiłem więc ten, z drewna. Chodzi tylko wtedy, kiedy ktoś go nastawi! Znasz się na zegarze?",
+   "id": "eab6fed81b3d"
+  },
+  {
+   "who": "wiola",
+   "where": "goodbye",
+   "en": "Shall I lift the whole train for you? Say the word, and you'll stay!",
+   "pl": "Podnieść ci ten pociąg dźwigiem? Jedno słowo i zostajesz!",
+   "id": "2f92f28527f0"
+  },
+  {
+   "who": "wiola",
+   "where": "code:sights.gd",
+   "en": "The whole monument's been apart for cleaning, and now it has to go back up! In 1973 they had thirty pieces, three tonnes of bronze. Will you take the levers?",
+   "pl": "Pomnik był rozebrany do czyszczenia, a teraz trzeba go złożyć! W 1973 roku było trzydzieści części, trzy tony brązu. Siadasz za sterami?",
+   "id": "e51f649e53ca"
+  },
+  {
+   "who": "zenek",
+   "where": "people:gift",
+   "en": "A real Silesian supper, for a real angler!",
+   "pl": "Prawdziwa śląska kolacja dla prawdziwego wędkarza!",
+   "id": "de7d8adbe7da"
+  },
+  {
+   "who": "zenek",
+   "where": "goodbye",
+   "en": "The big one's still in the canal. I'll leave it for you!",
+   "pl": "Ten największy dalej pływa w kanale. Zostawię go dla ciebie!",
+   "id": "78bbc3e35bc2"
+  },
+  {
+   "who": "zenek",
+   "where": "code:fishing.gd",
+   "en": "They're biting like mad today! Under fourteen you fish beside a grown-up with a fishing card. I've got one, so stay on my jetty.",
+   "pl": "Biorą dziś jak szalone! Do czternastego roku życia łowi się przy dorosłym z kartą wędkarską. Ja mam kartę, więc trzymaj się mojego pomostu.",
+   "id": "a182d4dfddbc"
+  },
+  {
+   "who": "zofia",
+   "where": "people:hi",
+   "en": "Good morning! I sit here for a moment every day after church.",
+   "pl": "Dzień dobry! Codziennie po kościele chwilę tu odpoczywam.",
+   "id": "403125ab952c"
+  },
+  {
+   "who": "zofia",
+   "where": "people:thanks",
+   "en": "Oh, still warm! My mother used to bake bread like this. Thank you, my dear.",
+   "pl": "Och, jeszcze ciepły! Taki chleb piekła moja mama. Dziękuję ci, kochanie.",
+   "id": "6d1a2cd59816"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:grandma",
+   "en": "For me? A heart with a cat on it! I'll put it next to my grandson's picture.",
+   "pl": "Dla mnie? Serduszko z kotem! Postawię je obok zdjęcia wnuka.",
+   "id": "4f88a2d1874f"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:easter:hello",
+   "en": "Tomorrow's Easter, and my hands aren't as steady as they were. Will you paint the eggs with me? And my basket's still half empty.",
+   "pl": "Jutro Wielkanoc, a moje ręce nie są już takie pewne. Pomalujesz ze mną pisanki? I koszyczek mam jeszcze w połowie pusty.",
+   "id": "8e213d8c0083"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:easter:end",
+   "en": "On Holy Saturday people all over Poland bring baskets to church: eggs for new life, bread, salt, sausage and a lamb. They're eaten on Easter morning. Wesołego Alleluja!",
+   "pl": "W Wielką Sobotę w całej Polsce święci się koszyczki: jajka na znak nowego życia, chleb, sól, kiełbasę i baranka. Zjada się je w wielkanocny poranek. Wesołego Alleluja!",
+   "id": "feb8dde5f374"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:harvest",
+   "en": "Kiss it if you drop it, my mother always said. Bread's holy.",
+   "pl": "Jak upadnie, to go pocałuj, mówiła moja mama. Chleb to świętość.",
+   "id": "babcd9a95c91"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:saints:hello",
+   "en": "Today we go to those who aren't with us any more. Your Grandpa Staszek lies in the cemetery in Ostróg, by the church. Here, take candles, one for him, and three for graves that nobody visits. The matches stay with me: we'll light them together.",
+   "pl": "Dziś idziemy do tych, których już z nami nie ma. Twój dziadek Staszek leży na cmentarzu na Ostrogu, przy kościele. Weź znicze: jeden dla niego i trzy na groby, których nikt nie odwiedza. Zapałki mam ja: zapalimy je razem.",
+   "id": "f6e3df7c0a9b"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:saints:end",
+   "en": "On 1 November the cemeteries of Poland shine with thousands of lights, and you can see the glow from far away. Whoever's remembered isn't quite gone.",
+   "pl": "1 listopada polskie cmentarze świecą tysiącami zniczy, a łunę widać z daleka. Kto żyje w naszej pamięci, ten tak zupełnie nie odszedł.",
+   "id": "c613f0f9356e"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:freedom",
+   "en": "White in the middle, red round it. My father wore one.",
+   "pl": "Biały w środku, czerwony dookoła. Mój ojciec też taki nosił.",
+   "id": "fb192af16314"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:eve:hello",
+   "en": "Tonight you've guests, and twelve dishes to put on the table! Nobody can do that alone. Everybody cooks one: go round and fetch them. And ask somebody who'd be alone tonight: there's always an empty place.",
+   "pl": "Dziś masz gości i dwanaście potraw do postawienia na stole! Nikt nie zrobi tego sam. Każdy gotuje jedną: przejdź się i je pozbieraj. I zaproś kogoś, kto byłby dziś samotny. Przy stole zawsze jest puste miejsce.",
+   "id": "d3b071ad58e1"
+  },
+  {
+   "who": "zofia",
+   "where": "feast:eve:end",
+   "en": "Hay under the tablecloth, because the Child lay on hay. Twelve dishes without meat, one for each apostle. An empty place for a stranger. And at midnight, they say, animals can talk. Wesołych Świąt!",
+   "pl": "Sianko pod obrusem, bo Dzieciątko leżało na sianie. Dwanaście potraw bez mięsa, jak dwunastu apostołów. Puste miejsce dla niespodziewanego gościa. A o północy, podobno, zwierzęta mówią ludzkim głosem. Wesołych Świąt!",
+   "id": "8cbeba1eaf23"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:snow",
+   "en": "So much snow by the church, and my back isn't what it was. Would you shovel five heaps aside for me?",
+   "pl": "Tyle śniegu przed kościołem, a plecy już nie te. Odgarniesz pięć kopczyków?",
+   "id": "d210bc15d17e"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:snow",
+   "en": "Now nobody will slip. What would I do without you!",
+   "pl": "Teraz nikt się nie pośliźnie. Co ja bym bez ciebie zrobiła!",
+   "id": "829c29f8d5fd"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:pansies",
+   "en": "Spring's here! I've put out five pots of earth and here are the pansies. Will you plant them with me?",
+   "pl": "Wiosna przyszła! Rozstawiłam pięć doniczek z ziemią, a tu są bratki. Posadzisz je?",
+   "id": "4e0f1e564af5"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:pansies",
+   "en": "Every pansy has a little face, have you noticed? Now five of them are smiling at the church.",
+   "pl": "Każdy bratek ma małą buzię, widzisz? Teraz pięć z nich uśmiecha się do kościoła.",
+   "id": "f7e4c4f245f7"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:flowers",
+   "en": "What heat! My flowers are hanging their heads. The can's full: will you water all six pots?",
+   "pl": "Ale upał! Moje kwiatki aż pospuszczały głowy. Konewka jest pełna. Podlejesz wszystkie sześć doniczek?",
+   "id": "4a231ddb3152"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:flowers",
+   "en": "See how they lift their heads? They're saying thank you.",
+   "pl": "Widzisz, jak podnoszą głowy? To znaczy: dziękujemy.",
+   "id": "af70996b07a8"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:lemonade",
+   "en": "With mint from the garden! Now I can stay for another hour.",
+   "pl": "Z miętą z ogródka! Teraz wytrzymam jeszcze godzinę.",
+   "id": "1e33b69a327f"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:placki",
+   "en": "In weather like this one makes potato pancakes. But what with? Would you fetch me potatoes from the food shop?",
+   "pl": "W taką pogodę robi się placki ziemniaczane. Tylko z czego? Przyniesiesz mi ziemniaki z delikatesów?",
+   "id": "a22a2455f5e1"
+  },
+  {
+   "who": "zofia",
+   "where": "wish:placki",
+   "en": "Just the right ones! The secret's in the grating: small holes, and don't cry.",
+   "pl": "Akurat takie, jak trzeba! Sekret tkwi w tarciu: małe oczka i żadnych łez.",
+   "id": "1e6a7933354e"
+  },
+  {
+   "who": "antek",
+   "where": "goodbye",
+   "en": "You're still it! Come back and catch me!",
+   "pl": "Dalej gonisz! Wróć i mnie złap!",
+   "id": "567b1185a317"
+  },
+  {
+   "who": "antek",
+   "where": "code:playground.gd",
+   "en": "You're it! Run after us and touch us. Get too close and we'll run like the wind, but nobody can do that for long.",
+   "pl": "Gonisz! Biegnij za nami i nas dotknij. Uciekamy szybko jak wiatr, ale nikt nie potrafi tak długo.",
+   "id": "365776c5e08d"
+  },
+  {
+   "who": "antek",
+   "where": "code:playground.gd",
+   "en": "Time! We got away. A tip: drive us into a corner, and wait until we're out of breath.",
+   "pl": "Koniec czasu! Udało nam się uciec. Rada: zagoń nas w róg i poczekaj, aż się zmęczymy.",
+   "id": "52fdc9a50ab7"
+  },
+  {
+   "who": "zuzia",
+   "where": "goodbye",
+   "en": "I'm leaving your stone in the sky. Nobody else may touch it!",
+   "pl": "Twój kamyk zostawiam na polu „niebo”. Nikt inny go nie ruszy!",
+   "id": "5bc2c0cdf093"
+  },
+  {
+   "who": "zuzia",
+   "where": "code:playground.gd",
+   "en": "One foot, two feet, and never into the square with the stone. I can do it with my eyes shut. Nearly. Which round?",
+   "pl": "Raz na jednej nodze, raz na dwóch i nigdy na pole z kamykiem. Umiem to z zamkniętymi oczami. No, prawie. Którą rundę wybierasz?",
+   "id": "0bec6e9d5870"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:marzanna",
+   "en": "Look, she's got a straw nose and a red scarf. Isn't she ugly? Lovely! Now take her to the jetty on the Oder.",
+   "pl": "Popatrz, ma słomiany nos i czerwoną chustkę. Prawda, że brzydka? Świetnie! A teraz zanieś ją na pomost nad Odrą.",
+   "id": "eefc139f1704"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:horses",
+   "en": "Now to the ranch by the bison farm: Pani Ruta and Kasztan are waiting for the procession on horseback!",
+   "pl": "A teraz na ranczu przy zagrodzie żubrów: pani Ruta i Kasztan czekają na procesję konną!",
+   "id": "f8e5cf083706"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:midsummer",
+   "en": "Pani Lila weaves a wreath, and the two of you wait for the evening.",
+   "pl": "Pani Lila plecie wianek i razem czekacie na wieczór.",
+   "id": "974867dae6e6"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:midsummer",
+   "en": "And now the fern flower! It shines somewhere in Park Roth.",
+   "pl": "A teraz kwiat paproci! Świeci gdzieś w Parku Roth.",
+   "id": "b837ae198d93"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:saints",
+   "en": "Towards evening the whole town walks to the cemeteries, quietly, with flowers and lights.",
+   "pl": "Pod wieczór całe miasto idzie na cmentarze, cicho, z kwiatami i światłami.",
+   "id": "8d9673bed830"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:saints",
+   "en": "Three graves without a light, in the cemetery in Ostróg. Then Grandpa's.",
+   "pl": "Trzy groby bez światła, na cmentarzu na Ostrogu. A potem grób dziadka.",
+   "id": "217e887f3ab0"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:wax",
+   "en": "Pani Lila lights candles and fetches the biggest key she's got.",
+   "pl": "Pani Lila zapala świece i przynosi największy klucz, jaki ma.",
+   "id": "39afa8790eea"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:nicholas:riddle",
+   "en": "For somebody who counts the ducks on the Oder.",
+   "pl": "Dla kogoś, kto liczy kaczki na Odrze.",
+   "id": "daf185228dd8"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:nicholas:riddle",
+   "en": "For somebody who has a tower for a neighbour, from 1574.",
+   "pl": "Dla kogoś, kto ma za sąsiadkę basztę z 1574 roku.",
+   "id": "486ce7dd25f4"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:nicholas:riddle",
+   "en": "For somebody whose best friend has a tail and steals doughnuts.",
+   "pl": "Dla kogoś, czyja najlepsza przyjaciółka ma ogon i podkrada pączki.",
+   "id": "2209ba377b82"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:nicholas:riddle",
+   "en": "For somebody who's waiting for Kuba and ping-pong.",
+   "pl": "Dla kogoś, kto czeka na Kubę i ping-ponga.",
+   "id": "4f1336a505e5"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:eve",
+   "en": "Me? At your table? The cats will manage for one evening. I'll put on my best scarf!",
+   "pl": "Ja? Przy twoim stole? Koty jeden wieczór wytrzymają. Założę najlepszą chustkę!",
+   "id": "1ac1c9f2ed85"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:eve",
+   "en": "It gets dark. The streets are empty, and there's a light in every window.",
+   "pl": "Robi się ciemno. Ulice pustoszeją, a w każdym oknie pali się światło.",
+   "id": "f1c459f7cd0a"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:eve",
+   "en": "Nobody eats until the first star's out. Go home and look out of your window!",
+   "pl": "Nikt nie siada do stołu, zanim nie wzejdzie pierwsza gwiazdka. Idź do domu i wyjrzyj przez okno!",
+   "id": "0a4b00b55b4b"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:newyear",
+   "en": "The band warms up, hot tea steams, and people come from every street.",
+   "pl": "Orkiestra się rozgrzewa, paruje gorąca herbata, a z każdej ulicy schodzą się ludzie.",
+   "id": "7d79e1fae8c2"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:newyear",
+   "en": "To the middle of the Rynek! It's nearly midnight!",
+   "pl": "Na środek Rynku! Zaraz północ!",
+   "id": "0c20b62abcd7"
+  },
+  {
+   "who": "narrator",
+   "where": "feast:parade",
+   "en": "To the Rynek! They're waiting for you.",
+   "pl": "Na Rynek! Czekają na ciebie.",
+   "id": "1615ee572bc1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide1",
+   "en": "Look at the lights at the top right. Red: wait.",
+   "pl": "Patrz na światła w prawym górnym rogu. Czerwone: czekaj.",
+   "id": "585280819250"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide1",
+   "en": "Green: push off at once!",
+   "pl": "Zielone: od razu się odepchnij!",
+   "id": "b39603f51d11"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide1",
+   "en": "Keep the yellow dot in the middle. If you touch the sides, you slow down.",
+   "pl": "Trzymaj żółtą kropkę pośrodku. Przy bokach zwalniasz.",
+   "id": "02d353b5fd51"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide1",
+   "en": "Get to the bottom before Nela.",
+   "pl": "Bądź na dole przed Nelą.",
+   "id": "30d62794b7b4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide2",
+   "en": "Red light: wait.",
+   "pl": "Czerwone światło: czekaj.",
+   "id": "1dd9007798c4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide2",
+   "en": "The bends push you outwards. Lean the other way, so that the yellow dot stays in the middle.",
+   "pl": "Na zakrętach wyrzuca cię na bok. Przechylaj się w drugą stronę, żeby żółta kropka została pośrodku.",
+   "id": "f2a5b49ad7ae"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide2",
+   "en": "Get to the bottom before Nela. She's quicker here!",
+   "pl": "Bądź na dole przed Nelą. Tutaj jest szybsza!",
+   "id": "d02e2729b335"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide3",
+   "en": "Green light: push off.",
+   "pl": "Zielone światło: odepchnij się.",
+   "id": "939e12e8c8ef"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide3",
+   "en": "Lean in the bends and don't touch the sides, so that you stay fast.",
+   "pl": "Na zakrętach balansuj i nie dotykaj boków, wtedy nie stracisz prędkości.",
+   "id": "a29d96a98a87"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide3",
+   "en": "At the bottom you fly up the wall opposite. The number shows how high.",
+   "pl": "Na dole wjedziesz na ścianę naprzeciwko. Liczba pokazuje, jak wysoko.",
+   "id": "c346cdffd91a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide3",
+   "en": "Get over the white line on the wall.",
+   "pl": "Przejedź nad białą kreską na ścianie.",
+   "id": "f057ab04ed70"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide4",
+   "en": "Stay in the middle.",
+   "pl": "Trzymaj się środka.",
+   "id": "aa37a34fdffc"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide4",
+   "en": "Nothing to win: it's just fun!",
+   "pl": "Tu nic się nie wygrywa: to czysta zabawa!",
+   "id": "e459fd85f5cf"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide5",
+   "en": "It winds round over the pool. Stay in the middle.",
+   "pl": "Zjeżdżalnia zakręca nad basenem. Trzymaj się środka.",
+   "id": "8f2408688f13"
+  },
+  {
+   "who": "narrator",
+   "where": "how:slide5",
+   "en": "Nothing to win: into the water with a splash!",
+   "pl": "Tu nic się nie wygrywa: na koniec chlup do wody!",
+   "id": "5fae93dba506"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive1",
+   "en": "Swim forward. A and D turn you.",
+   "pl": "Płyń przed siebie. A i D skręcają.",
+   "id": "d79fe4e858b8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive1",
+   "en": "Hold it to dive. Let go and you come up.",
+   "pl": "Przytrzymaj, żeby zanurkować. Puść, a wypłyniesz.",
+   "id": "f33a399ed6b5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive1",
+   "en": "Touch a ring and it's yours. The golden dot shows where the nearest one is.",
+   "pl": "Dotknij krążka, a będzie twój. Złota kropka pokazuje najbliższy.",
+   "id": "5a362caaecaf"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive1",
+   "en": "Come up for air before the blue bar runs out.",
+   "pl": "Wypłyń po powietrze, zanim skończy się niebieski pasek.",
+   "id": "49540aab85ca"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive1",
+   "en": "Fetch all five rings.",
+   "pl": "Wyłów wszystkie pięć krążków.",
+   "id": "9707663d5448"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive2",
+   "en": "Hold it to dive. Let go and you come up for air.",
+   "pl": "Przytrzymaj, żeby zanurkować. Puść, a wypłyniesz po powietrze.",
+   "id": "9f3b36c638fc"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive2",
+   "en": "Seven rings in 90 seconds.",
+   "pl": "Siedem krążków w 90 sekund.",
+   "id": "2c1aa306f4a9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive3",
+   "en": "Red, orange, yellow, green, light blue, dark blue, violet: in this order!",
+   "pl": "Czerwony, pomarańczowy, żółty, zielony, błękitny, granatowy, fioletowy: w tej kolejności!",
+   "id": "10b10eb056f6"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dive3",
+   "en": "The whole rainbow in two minutes.",
+   "pl": "Cała tęcza w dwie minuty.",
+   "id": "c096a4440e3a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swim",
+   "en": "The ball swings to and fro. When it touches A, press A. When it touches D, press D.",
+   "pl": "Kulka się kołysze. Gdy dotknie A, naciśnij A. Gdy dotknie D, naciśnij D.",
+   "id": "3d17f717f9d7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swim",
+   "en": "Breathe before the blue bar runs out. Without breath you're slow.",
+   "pl": "Weź oddech, zanim skończy się niebieski pasek. Bez oddechu płyniesz wolno.",
+   "id": "b1859dcb5813"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swim",
+   "en": "Touch the wall before the other swimmer.",
+   "pl": "Dotknij ściany przed drugim pływakiem.",
+   "id": "fe9bc5053b5e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf1",
+   "en": "Ride about on the wave.",
+   "pl": "Pływaj po fali.",
+   "id": "a737d6bc77a1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf1",
+   "en": "Catch golden stars (2 points) and ducks (1 point).",
+   "pl": "Łap złote gwiazdki (2 punkty) i kaczuszki (1 punkt).",
+   "id": "83c1b647cc5e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf1",
+   "en": "Keep away from the balls, or jump over them. They cost you 2 points.",
+   "pl": "Omijaj piłki albo je przeskakuj. Każda zabiera 2 punkty.",
+   "id": "216378e5c43c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf1",
+   "en": "10 points in 40 seconds.",
+   "pl": "10 punktów w 40 sekund.",
+   "id": "3cd90516d8b8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf2",
+   "en": "Ride about. Everything comes faster now!",
+   "pl": "Pływaj po fali. Teraz wszystko płynie szybciej!",
+   "id": "794c3411f9c0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf2",
+   "en": "Stars: 2 points. Ducks: 1 point.",
+   "pl": "Gwiazdki: 2 punkty. Kaczuszki: 1 punkt.",
+   "id": "13d21a464524"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf2",
+   "en": "Jump over the balls.",
+   "pl": "Przeskakuj piłki.",
+   "id": "f4b739673df0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf2",
+   "en": "18 points in 40 seconds.",
+   "pl": "18 punktów w 40 sekund.",
+   "id": "e62556787c7b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf3",
+   "en": "Jump...",
+   "pl": "Skocz...",
+   "id": "efc329420fb9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf3",
+   "en": "...and hold A or D in the air until you've gone right round. A whole turn is 5 points.",
+   "pl": "...i w powietrzu trzymaj A albo D, aż obrócisz się dookoła. Pełny obrót to 5 punktów.",
+   "id": "d6b670623487"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf3",
+   "en": "Let go in time: land facing forwards, or you fall in.",
+   "pl": "Puść w porę: wyląduj przodem, bo inaczej wpadniesz do wody.",
+   "id": "e3db55110aea"
+  },
+  {
+   "who": "narrator",
+   "where": "how:surf3",
+   "en": "26 points, with at least one whole turn.",
+   "pl": "26 punktów i co najmniej jeden pełny obrót.",
+   "id": "14aca3dec33c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:klasy",
+   "en": "A ring glides over the squares. Throw the stone when it's on the right one.",
+   "pl": "Kółko sunie po polach. Rzuć kamyk, gdy będzie na właściwym.",
+   "id": "4d8921a04161"
+  },
+  {
+   "who": "narrator",
+   "where": "how:klasy",
+   "en": "Then hop: 1 for one foot, 2 for two feet side by side.",
+   "pl": "Potem skacz: 1 to jedna noga, 2 to dwie nogi obok siebie.",
+   "id": "9817140268df"
+  },
+  {
+   "who": "narrator",
+   "where": "how:klasy",
+   "en": "Jump over the square with the stone. If it's in one of a pair, the other is for one foot.",
+   "pl": "Pole z kamykiem przeskocz. Jeśli leży w parze pól, na drugim stań na jednej nodze.",
+   "id": "622735cd5dfb"
+  },
+  {
+   "who": "narrator",
+   "where": "how:klasy",
+   "en": "To the sky and back with every stone. Three mistakes are too many.",
+   "pl": "Do nieba i z powrotem z każdym kamykiem. Trzy pomyłki to za dużo.",
+   "id": "342284e62448"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag",
+   "en": "You're it! Run after the children.",
+   "pl": "Gonisz! Biegnij za dziećmi.",
+   "id": "7210d9f77097"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag",
+   "en": "Close enough? You've touched them. They're caught.",
+   "pl": "Wystarczy podbiec blisko i już: berek!",
+   "id": "46b4ac91d7ad"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag",
+   "en": "They're quick, but they get out of breath. Drive them into a corner!",
+   "pl": "Są szybcy, ale się męczą. Zagoń ich w róg!",
+   "id": "0521550bf197"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag",
+   "en": "Catch them all before the time's up. The clock's at the top.",
+   "pl": "Złap wszystkich, zanim skończy się czas. Zegar jest na górze.",
+   "id": "a57035359790"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag3",
+   "en": "Run and touch them, as before. Whoever you touch has to stand still.",
+   "pl": "Biegnij i dotykaj, jak przedtem. Kogo dotkniesz, ten stoi.",
+   "id": "2c8005b648e3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag3",
+   "en": "But watch out: a friend can touch them, and they're free again!",
+   "pl": "Ale uwaga: ktoś z ekipy może go dotknąć i odczarować!",
+   "id": "173555c567fb"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag3",
+   "en": "Stay near the ones you've caught.",
+   "pl": "Trzymaj się blisko złapanych.",
+   "id": "1a3ac64f60b8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tag3",
+   "en": "All four standing still at the same time.",
+   "pl": "Cała czwórka stoi w tej samej chwili.",
+   "id": "5c1b69478e89"
+  },
+  {
+   "who": "narrator",
+   "where": "how:turnips",
+   "en": "Liczyrzepa counts his turnips one by one. You can do it quicker: how many in a row? How many rows?",
+   "pl": "Liczyrzepa liczy rzepy po jednej. Ty umiesz szybciej: ile jest w rzędzie? Ile jest rzędów?",
+   "id": "5b402417a5ab"
+  },
+  {
+   "who": "narrator",
+   "where": "how:turnips",
+   "en": "Choose the right number: the key, or a click.",
+   "pl": "Wybierz właściwą liczbę: klawiszem albo kliknięciem.",
+   "id": "4bc1c0ce7c2b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:turnips",
+   "en": "Every right answer takes Emma closer to Racibórz.",
+   "pl": "Każda dobra odpowiedź to kawałek drogi Emmy do Raciborza.",
+   "id": "917af4f27d76"
+  },
+  {
+   "who": "narrator",
+   "where": "how:turnips",
+   "en": "Three right answers out of four, before he's finished counting.",
+   "pl": "Trzy dobre odpowiedzi z czterech, zanim on skończy liczyć.",
+   "id": "1caa96dfa003"
+  },
+  {
+   "who": "narrator",
+   "where": "how:crane",
+   "en": "Move the hook over a piece.",
+   "pl": "Przesuń hak nad część.",
+   "id": "d04fe715b87d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:crane",
+   "en": "Lower it, and it picks the piece up. Then over the monument, and Space again.",
+   "pl": "Opuść hak, a podniesie część. Potem nad pomnik i znów spacja.",
+   "id": "f50e67d93e49"
+  },
+  {
+   "who": "narrator",
+   "where": "how:crane",
+   "en": "First what belongs at the bottom! And wait until the load has stopped swinging.",
+   "pl": "Najpierw to, co stoi na dole! I poczekaj, aż ładunek przestanie się kołysać.",
+   "id": "d64bd56537f5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:crane",
+   "en": "Put the whole monument together.",
+   "pl": "Złóż cały pomnik.",
+   "id": "7d93aa216b9f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:walls",
+   "en": "Eight pieces of the wall are left, all over the town. On each hangs a clay tile, with a little light over it.",
+   "pl": "W mieście zostało osiem kawałków muru. Na każdym wisi gliniana płytka, a nad nią świeci światełko.",
+   "id": "8d2c20e2e3e3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:walls",
+   "en": "Hold the button and rub the crayon over the paper, until you see what's on the tile. Or hold Space.",
+   "pl": "Przytrzymaj przycisk i pocieraj kredką po papierze, aż zobaczysz, co jest na płytce. Możesz też przytrzymać spację.",
+   "id": "77e98f702f12"
+  },
+  {
+   "who": "narrator",
+   "where": "how:walls",
+   "en": "Every piece you find turns red on your map. Pani Cecylia shows you the way to the next.",
+   "pl": "Każdy znaleziony kawałek zaznaczy się na mapie na czerwono. Pani Cecylia pokaże ci drogę do następnego.",
+   "id": "6674d95862e5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:walls",
+   "en": "3 pieces, 6 pieces, and then the whole ring on Pani Cecylia's old plan.",
+   "pl": "3 kawałki, 6 kawałków, a na koniec cały mur na starym planie pani Cecylii.",
+   "id": "42d0eff6d114"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ring",
+   "en": "Begin at the golden ring and click the next peg, and the next: the wall runs from peg to peg.",
+   "pl": "Zacznij od złotego kółka i klikaj kolejne kołki: mur biegnie od jednego do drugiego.",
+   "id": "d274ff115dd5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ring",
+   "en": "Go right round the town. The church has to be inside, the river outside.",
+   "pl": "Obejdź całe miasto dookoła. Kościół ma zostać w środku, a rzeka na zewnątrz.",
+   "id": "3d73c58b2a2b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ring",
+   "en": "Close the ring at the prison tower.",
+   "pl": "Zamknij krąg przy Baszcie Więziennej.",
+   "id": "1ff5d1bcc0c2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bricks",
+   "en": "Choose the next brick: with the keys, or click it. You lay from left to right, from the bottom up.",
+   "pl": "Wybierz następną cegłę: klawiszem albo kliknięciem. Murujesz od lewej do prawej, od dołu do góry.",
+   "id": "6cb45f9b1fd4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bricks",
+   "en": "Keep to the pattern at the top right. In the third level you're free, but no joint may stand above another.",
+   "pl": "Trzymaj się wzoru z prawego górnego rogu. Na trzecim poziomie układasz, jak chcesz, byle spoina nie stała nad spoiną.",
+   "id": "1441404a71a3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bricks",
+   "en": "Take the last one off again. A click on it does the same.",
+   "pl": "Zdejmij ostatnią cegłę. Możesz też na nią kliknąć.",
+   "id": "8c82f60a2608"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bricks",
+   "en": "Fill the hole before five bricks are broken.",
+   "pl": "Załataj dziurę, zanim stłucze się pięć cegieł.",
+   "id": "1762d68d3c59"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tower",
+   "en": "The light goes where your mouse goes. Look at everything in the room!",
+   "pl": "Światło idzie za myszą. Obejrzyj wszystko w izbie!",
+   "id": "f3470a263260"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tower",
+   "en": "Ready? Pan Baltazar goes down to try the door. When you look again, one thing's different.",
+   "pl": "Już wiesz? Pan Baltazar schodzi sprawdzić drzwi. Kiedy spojrzysz znowu, jedna rzecz będzie inaczej.",
+   "id": "6e76e63eab23"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tower",
+   "en": "Click the place where something's changed: gone, new, moved, or another colour.",
+   "pl": "Kliknij miejsce, w którym coś się zmieniło: zniknęło, doszło, przestawiło się albo ma inny kolor.",
+   "id": "15eac5cbd387"
+  },
+  {
+   "who": "narrator",
+   "where": "how:tower",
+   "en": "Find every change. You may be wrong three times.",
+   "pl": "Znajdź wszystkie zmiany. Możesz się pomylić trzy razy.",
+   "id": "665f7b85836f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dama",
+   "en": "Walk through the ruin. She's in one of the rooms, or behind a wall.",
+   "pl": "Chodź po ruinach. Jest w jednej z komnat albo za murem.",
+   "id": "59bdb85a8ac7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dama",
+   "en": "Watch your candle: the nearer she is, the bluer the flame. In the first level it leans towards her, too.",
+   "pl": "Obserwuj świecę: im bliżej Damy, tym bardziej niebieski płomień. Na pierwszym poziomie płomień pochyla się też w jej stronę.",
+   "id": "bf453342017b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dama",
+   "en": "Listen: she hums to herself. When you see her, look at her or go up to her.",
+   "pl": "Słuchaj: ona sobie nuci. Kiedy ją zobaczysz, spójrz na nią albo podejdź.",
+   "id": "b09ef35e64e9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:dama",
+   "en": "Find her before the candle burns down. In the third level she changes places.",
+   "pl": "Znajdź ją, zanim wypali się świeca. Na trzecim poziomie zmienia kryjówki.",
+   "id": "bb683e05a4f3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clock",
+   "en": "At the top it says what time it should be.",
+   "pl": "Na górze jest napisane, która ma być godzina.",
+   "id": "c4a8677dcedf"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clock",
+   "en": "Click on the dial: the long blue hand goes there. The red buttons turn the hours.",
+   "pl": "Kliknij tarczę: długa niebieska wskazówka stanie w tym miejscu. Czerwone przyciski przestawiają godziny.",
+   "id": "57b66686e965"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clock",
+   "en": "\"That's it!\" And the clock strikes if it's right.",
+   "pl": "„Gotowe!” Jeśli jest dobrze, zegar wybije godzinę.",
+   "id": "35c1197853b8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clock",
+   "en": "Five right times. You may be wrong twice.",
+   "pl": "Pięć dobrych godzin. Możesz się pomylić dwa razy.",
+   "id": "c9e0619b05ab"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bridge",
+   "en": "Click one ball, then the one next to it: there's a match between them. Click a match to take it off.",
+   "pl": "Kliknij jedną kulkę, a potem sąsiednią: połączy je zapałka. Kliknij zapałkę, żeby ją zdjąć.",
+   "id": "ebbbae124924"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bridge",
+   "en": "Make triangles! A square folds up, a triangle can't.",
+   "pl": "Buduj trójkąty! Kwadrat się złoży, a trójkąt nie.",
+   "id": "280a6e55d098"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bridge",
+   "en": "Press \"Drive!\" and watch: blue matches are being pulled, red ones pushed. The reddest or the bluest snaps first.",
+   "pl": "Naciśnij „Jedź!” i patrz: niebieskie zapałki są rozciągane, czerwone ściskane. Pierwsza pęka ta o najmocniejszym kolorze.",
+   "id": "e01ec754f2a4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bridge",
+   "en": "Get everybody to the other side. If it breaks, mend it and try again.",
+   "pl": "Przepraw wszystkich na drugą stronę. Jeśli most pęknie, popraw go i próbuj dalej.",
+   "id": "990a5e0f35ce"
+  },
+  {
+   "who": "narrator",
+   "where": "how:glass",
+   "en": "Click a piece in the box, then its place in the window.",
+   "pl": "Kliknij szkiełko w skrzynce, a potem jego miejsce w oknie.",
+   "id": "e6df727226bc"
+  },
+  {
+   "who": "narrator",
+   "where": "how:glass",
+   "en": "The drawing on the left shows what it was like. Look at colours and lines.",
+   "pl": "Rysunek po lewej pokazuje, jak okno wyglądało. Patrz na kolory i linie.",
+   "id": "331c0317bc75"
+  },
+  {
+   "who": "narrator",
+   "where": "how:glass",
+   "en": "Upside down? Turn it.",
+   "pl": "Leży do góry nogami? Obróć je.",
+   "id": "04d0069fa46e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:glass",
+   "en": "Make the window whole again, and the sun comes in.",
+   "pl": "Złóż całe okno i wpuść słońce do środka.",
+   "id": "68e63614639c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:finds",
+   "en": "Go for a walk among the blocks of flats, away from the big sights. Look into the yards!",
+   "pl": "Wybierz się na spacer między bloki, z dala od wielkich zabytków. Zaglądaj na podwórka!",
+   "id": "616f63a69264"
+  },
+  {
+   "who": "narrator",
+   "where": "how:finds",
+   "en": "Is something there? Try it out.",
+   "pl": "Coś tam stoi? Wypróbuj!",
+   "id": "740e4f0ff80e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:finds",
+   "en": "\"What now?\" shows you the way to one now and then.",
+   "pl": "„Co teraz?” czasem pokaże ci drogę do którejś.",
+   "id": "e00cc5c85f31"
+  },
+  {
+   "who": "narrator",
+   "where": "how:finds",
+   "en": "Stars for three, for six, and for all ten.",
+   "pl": "Gwiazdki za trzy, za sześć i za wszystkie dziesięć.",
+   "id": "bacae45199a7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hide",
+   "en": "Pani Olga says who she's looking for. Read it at the top.",
+   "pl": "Pani Olga mówi, kogo szuka. Przeczytaj na górze.",
+   "id": "88715098ad87"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hide",
+   "en": "Look round slowly, with the mouse or these keys. Along the reeds, and up as well!",
+   "pl": "Rozglądaj się powoli, myszą albo tymi klawiszami. Wzdłuż trzcin i w górę też!",
+   "id": "aa2c493e9ae7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hide",
+   "en": "Is the bird in the golden ring? Press, or click.",
+   "pl": "Ptak jest w złotym kółku? Naciśnij albo kliknij.",
+   "id": "67c4e1ae5d86"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hide",
+   "en": "Find nearly all of them.",
+   "pl": "Znajdź prawie wszystkie.",
+   "id": "8e139ae5ccdd"
+  },
+  {
+   "who": "narrator",
+   "where": "how:train",
+   "en": "Steam: off you go.",
+   "pl": "Para: ruszasz.",
+   "id": "c2405f5f8eb9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:train",
+   "en": "Brake early! Stop with the engine by the board with the halt's name. Too far? Hold S to go back.",
+   "pl": "Hamuj wcześnie! Stań parowozem przy tablicy z nazwą przystanku. Za daleko? Trzymaj S, żeby się cofnąć.",
+   "id": "e140d53ae418"
+  },
+  {
+   "who": "narrator",
+   "where": "how:train",
+   "en": "Whistle: after the board with the W, before the crossing.",
+   "pl": "Gwizd: za tablicą z literą W, przed przejazdem.",
+   "id": "d679057a053c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:train",
+   "en": "Once round, with a stop at Paproć and at Stanica, and back to Rudy.",
+   "pl": "Jedno okrążenie, postój w Paproci i w Stanicy, i z powrotem do Rud.",
+   "id": "a11e75ffba76"
+  },
+  {
+   "who": "narrator",
+   "where": "how:handcar",
+   "en": "Pump the lever: A, D, A, D. Steadily, all the way down each time.",
+   "pl": "Pompuj dźwignią: A, D, A, D. Równo i za każdym razem do samego dołu.",
+   "id": "0622c9644ae2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:handcar",
+   "en": "200 metres. Nothing to win, but your best time is kept.",
+   "pl": "200 metrów. Nic się nie wygrywa, ale najlepszy czas zostaje zapisany.",
+   "id": "44a62e34b48d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads1",
+   "en": "Go to the golden light at the edge of the pool.",
+   "pl": "Podejdź do złotego światła na brzegu basenu.",
+   "id": "51a3d7c67000"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads1",
+   "en": "Run and jump from pad to pad.",
+   "pl": "Biegnij i skacz z liścia na liść.",
+   "id": "361f8fbf8f82"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads1",
+   "en": "Fallen in? Swim to the side, climb out and begin again.",
+   "pl": "Plusk? Podpłyń do brzegu, wyjdź i zacznij od nowa.",
+   "id": "7cbe7fd053f4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads1",
+   "en": "Get right across to the other side.",
+   "pl": "Przejdź aż na drugą stronę.",
+   "id": "0116f89cbe4f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads2",
+   "en": "Jump from pad to pad.",
+   "pl": "Skacz z liścia na liść.",
+   "id": "a3b11ac7b4b4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads2",
+   "en": "Each one sinks after a second. Don't stop!",
+   "pl": "Każdy liść tonie po sekundzie. Nie zatrzymuj się!",
+   "id": "59610adef7e1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads3",
+   "en": "The pads move from side to side. Look where the next one is going.",
+   "pl": "Liście pływają na boki. Patrz, dokąd płynie następny.",
+   "id": "9c0746d71ee1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads3",
+   "en": "Jump when it's in front of you.",
+   "pl": "Skocz, gdy będzie przed tobą.",
+   "id": "4460447d4e81"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pads3",
+   "en": "Get across in 25 seconds.",
+   "pl": "Przejdź na drugą stronę w 25 sekund.",
+   "id": "3186bdcd3605"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo1",
+   "en": "Go in to the goats and sheep by the gap in the fence: follow the golden arrows.",
+   "pl": "Wejdź do kóz i owiec przez przejście w płocie: idź za złotymi strzałkami.",
+   "id": "1d24c9ce7dc1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo1",
+   "en": "Stand close to one and press F. Each of them eats only once.",
+   "pl": "Podejdź blisko i naciśnij F. Każde zwierzę je tylko raz.",
+   "id": "ff725939472e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo1",
+   "en": "No feed left? There's more in the red machine.",
+   "pl": "Karma się skończyła? Więcej jest w czerwonym automacie.",
+   "id": "d0e2aa09bfad"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo1",
+   "en": "Five animals fed.",
+   "pl": "Pięć nakarmionych zwierząt.",
+   "id": "9647602b9dbf"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo2",
+   "en": "Look for them in the grass round the pens. Walk: if you run, they hop away.",
+   "pl": "Szukaj ich w trawie wokół zagród. Idź powoli: gdy biegniesz, uciekają.",
+   "id": "e9560b29eb1c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo2",
+   "en": "Pick one up.",
+   "pl": "Podnieś królika.",
+   "id": "17ab137364d2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo2",
+   "en": "Carry it to the little house by the fence. Then the next one.",
+   "pl": "Zanieś go do domku przy płocie. Potem następny.",
+   "id": "c7373d12dca3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo2",
+   "en": "All three at home.",
+   "pl": "Wszystkie trzy w domku.",
+   "id": "d8c7005ee025"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo3",
+   "en": "You see an animal and three foods.",
+   "pl": "Widzisz zwierzę i trzy rodzaje jedzenia.",
+   "id": "9082985e7c75"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo3",
+   "en": "Click what it eats. Then you learn something about it.",
+   "pl": "Kliknij to, co ono je. Potem dowiesz się o nim czegoś ciekawego.",
+   "id": "5662cbf3c98c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:zoo3",
+   "en": "Five right answers out of six.",
+   "pl": "Pięć dobrych odpowiedzi z sześciu.",
+   "id": "22195ae03a1e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mushrooms",
+   "en": "Pick five mushrooms or more in the wood, any you like. In a real wood, only with a grown-up who knows them!",
+   "pl": "Zbierz w lesie co najmniej pięć grzybów, jakie chcesz. W prawdziwym lesie tylko z dorosłym, który się na nich zna!",
+   "id": "4934b02cc69a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mushrooms",
+   "en": "Bring them to Pani Hela.",
+   "pl": "Przynieś je pani Heli.",
+   "id": "069db7db8a81"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mushrooms",
+   "en": "Look at each one closely and decide: into the basket, or not?",
+   "pl": "Obejrzyj każdy dokładnie i zdecyduj: do koszyka czy nie?",
+   "id": "116b07013987"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mushrooms",
+   "en": "Know at least four out of five.",
+   "pl": "Rozpoznaj co najmniej cztery z pięciu.",
+   "id": "2fe53590b6fc"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze1",
+   "en": "Go in where the golden light is.",
+   "pl": "Wejdź tam, gdzie świeci złote światło.",
+   "id": "51f713c340cb"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze1",
+   "en": "Find the way to the middle. Tip: always keep one hand on the same hedge.",
+   "pl": "Znajdź drogę do środka. Podpowiedź: trzymaj się cały czas jednego żywopłotu.",
+   "id": "b8a8a2b3b320"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze1",
+   "en": "Reach the flag by the stone.",
+   "pl": "Dojdź do chorągiewki przy kamieniu.",
+   "id": "208eac9f4b60"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze2",
+   "en": "Three flags stand in dead ends. Look over the hedges from the platform first, if you like.",
+   "pl": "Trzy chorągiewki stoją w ślepych uliczkach. Możesz najpierw spojrzeć z platformy.",
+   "id": "edb5674e812e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze2",
+   "en": "Walk up to a flag, and it's yours.",
+   "pl": "Podejdź do chorągiewki, a będzie twoja.",
+   "id": "c4d3620699f0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze2",
+   "en": "All three flags.",
+   "pl": "Wszystkie trzy chorągiewki.",
+   "id": "953c5331d06b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze3",
+   "en": "In on this side, out on the other. The seconds are at the top.",
+   "pl": "Wejdź z tej strony, wyjdź z drugiej. Sekundy widać na górze.",
+   "id": "21c056636964"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze3",
+   "en": "You may run!",
+   "pl": "Możesz biec!",
+   "id": "a1edb48686a7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maze3",
+   "en": "Out in 90 seconds.",
+   "pl": "Wyjdź w 90 sekund.",
+   "id": "6589e77305f1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hedgehogs",
+   "en": "Gather 5 bundles of sticks and 3 heaps of leaves under the trees in the park.",
+   "pl": "Zbierz w parku pod drzewami 5 wiązek patyków i 3 kupki liści.",
+   "id": "c75804d4e556"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hedgehogs",
+   "en": "Then follow the golden arrows to a quiet corner.",
+   "pl": "Potem idź za złotymi strzałkami do cichego kąta.",
+   "id": "7faf3cf9278d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hedgehogs",
+   "en": "Build the house there. Come back after dark: somebody's moved in!",
+   "pl": "Zbuduj tam domek. Wróć po zmroku: ktoś się wprowadził!",
+   "id": "1284230a62b6"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hedgehogs",
+   "en": "A star for every house.",
+   "pl": "Gwiazdka za każdy domek.",
+   "id": "0c5adf499eea"
+  },
+  {
+   "who": "narrator",
+   "where": "how:strays",
+   "en": "Follow the golden arrows to the animal. Go the last bit slowly. A real stray dog? Don't touch it: call a grown-up.",
+   "pl": "Idź za złotymi strzałkami do zwierzaka. Na końcu podchodź powoli. Prawdziwego obcego psa nie dotykaj: zawołaj kogoś dorosłego.",
+   "id": "ebc27feb245d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:strays",
+   "en": "Give it some food. Then it trusts you, and follows.",
+   "pl": "Daj mu jeść. Wtedy ci zaufa i pójdzie za tobą.",
+   "id": "d6bb6cefd8d8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:strays",
+   "en": "Lead it back to Pani Magda.",
+   "pl": "Zaprowadź go do pani Magdy.",
+   "id": "6253594fd237"
+  },
+  {
+   "who": "narrator",
+   "where": "how:strays",
+   "en": "Stars for one, three and six animals.",
+   "pl": "Gwiazdki za jedno, trzy i sześć zwierząt.",
+   "id": "2c007ac62ac3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:accordion",
+   "en": "Coloured notes come towards you, each on its own path.",
+   "pl": "Kolorowe nuty płyną w twoją stronę, każda swoją ścieżką.",
+   "id": "99bc59fca559"
+  },
+  {
+   "who": "narrator",
+   "where": "how:accordion",
+   "en": "Press the number of the path when the note reaches the line.",
+   "pl": "Naciśnij numer ścieżki, gdy nuta dotrze do linii.",
+   "id": "4b3315f549b8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:accordion",
+   "en": "A wrong one does no harm: just go on.",
+   "pl": "Pomyłka nic nie szkodzi: graj dalej.",
+   "id": "6c20178fba11"
+  },
+  {
+   "who": "narrator",
+   "where": "how:accordion",
+   "en": "A star for every tune you've played well.",
+   "pl": "Gwiazdka za każdą dobrze zagraną melodię.",
+   "id": "6bd2456aef33"
+  },
+  {
+   "who": "narrator",
+   "where": "how:chess",
+   "en": "Click one of your pieces: you see where it may go.",
+   "pl": "Kliknij swoją figurę: zobaczysz, dokąd może iść.",
+   "id": "d6be2f7b6a70"
+  },
+  {
+   "who": "narrator",
+   "where": "how:chess",
+   "en": "Click where you want it.",
+   "pl": "Kliknij pole, na które ma pójść.",
+   "id": "7a7aebc8d2c8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:chess",
+   "en": "Not sure? Pan Bolek helps, and you can take a move back.",
+   "pl": "Nie wiesz, co zrobić? Pan Bolek podpowie, a ruch można cofnąć.",
+   "id": "25b0c94eab2d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:chess",
+   "en": "Beat him: a star for each of his three levels.",
+   "pl": "Wygraj: gwiazdka za każdy z trzech poziomów.",
+   "id": "3829f84f4bb8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:camera",
+   "en": "Lift the camera to your eye.",
+   "pl": "Podnieś aparat do oka.",
+   "id": "95871322883f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:camera",
+   "en": "Zoom, or use the wheel. A green frame means: a good picture!",
+   "pl": "Przybliżaj, także kółkiem myszy. Zielona ramka to znak: dobre zdjęcie!",
+   "id": "da5d8d0a7f5b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:camera",
+   "en": "Take it. Or click.",
+   "pl": "Zrób zdjęcie. Możesz też kliknąć.",
+   "id": "8161bab6502a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:camera",
+   "en": "Sell it to Pan Edek. Golden evening light pays more.",
+   "pl": "Sprzedaj je panu Edkowi. Za złote światło wieczoru płaci więcej.",
+   "id": "906d0fad428e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:camera",
+   "en": "Stars for 3, 8 and 15 different good pictures.",
+   "pl": "Gwiazdki za 3, 8 i 15 różnych dobrych zdjęć.",
+   "id": "c413478f2c68"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bread",
+   "en": "Follow the golden arrows to whoever's waiting.",
+   "pl": "Idź za złotymi strzałkami do osoby, która czeka.",
+   "id": "fcf183b4f21f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bread",
+   "en": "Give them the bread.",
+   "pl": "Podaj chleb.",
+   "id": "d187f0a836d4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bread",
+   "en": "While the bar at the top is red, the bread's warm, and you get 3 zł more. A bicycle is quicker!",
+   "pl": "Dopóki pasek na górze jest czerwony, chleb jest ciepły i dostajesz 3 zł więcej. Rowerem będzie szybciej!",
+   "id": "d5db6ec36295"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bread",
+   "en": "Stars for 3, 7 and 14 warm loaves.",
+   "pl": "Gwiazdki za 3, 7 i 14 ciepłych bochenków.",
+   "id": "04d065e5e09c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mirrors",
+   "en": "Click a mirror: it turns the other way.",
+   "pl": "Kliknij lusterko: ustawi się w drugą stronę.",
+   "id": "40ebbb737b5f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mirrors",
+   "en": "Follow the beam with your eyes: where does it go next?",
+   "pl": "Śledź promień wzrokiem: dokąd teraz poleci?",
+   "id": "9043af4bde5f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mirrors",
+   "en": "Stuck? \"A tip\" turns one mirror for you.",
+   "pl": "Nie wychodzi? „Podpowiedź” obróci jedno lusterko.",
+   "id": "36de5b20d67e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:mirrors",
+   "en": "Every beam ends in the lamp of its colour.",
+   "pl": "Każdy promień trafia w lampkę w swoim kolorze.",
+   "id": "91fe5378afb1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:circuit",
+   "en": "Click a piece of wire: it turns.",
+   "pl": "Kliknij kawałek przewodu: obróci się.",
+   "id": "05796936c07c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:circuit",
+   "en": "Yellow means: there's current in it. Start at the battery.",
+   "pl": "Żółty przewód ma prąd. Zacznij od baterii.",
+   "id": "a710cedc7daf"
+  },
+  {
+   "who": "narrator",
+   "where": "how:circuit",
+   "en": "From the second level on no end may stay loose.",
+   "pl": "Od drugiego poziomu żaden koniec nie może zostać luźny.",
+   "id": "cdd46f0e5aa8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:circuit",
+   "en": "All the lamps are on.",
+   "pl": "Wszystkie żarówki świecą.",
+   "id": "d8caa4923f95"
+  },
+  {
+   "who": "narrator",
+   "where": "how:balance",
+   "en": "On the left lies something. How heavy is it?",
+   "pl": "Po lewej coś leży. Ile to waży?",
+   "id": "44bbfb519cf7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:balance",
+   "en": "Click a weight: it goes onto the scales. Again: off, or to the other side.",
+   "pl": "Kliknij odważnik: trafi na wagę. Jeszcze raz: zejdzie albo przejdzie na drugą stronę.",
+   "id": "24a7bb36cd64"
+  },
+  {
+   "who": "narrator",
+   "where": "how:balance",
+   "en": "Too heavy on the right? Take a smaller one.",
+   "pl": "Za ciężko po prawej? Weź mniejszy.",
+   "id": "5c6891c54157"
+  },
+  {
+   "who": "narrator",
+   "where": "how:balance",
+   "en": "Weigh three things.",
+   "pl": "Zważ trzy rzeczy.",
+   "id": "27f0ef9eadad"
+  },
+  {
+   "who": "narrator",
+   "where": "how:memory",
+   "en": "Watch: the owls light up one after another.",
+   "pl": "Patrz: sowy zapalają się jedna po drugiej.",
+   "id": "a32cbe05d0f8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:memory",
+   "en": "Then click them in the same order.",
+   "pl": "Potem kliknij je w tej samej kolejności.",
+   "id": "7e4946eb241d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:memory",
+   "en": "Each time there's one more. You've three hearts.",
+   "pl": "Za każdym razem jest o jedną więcej. Masz trzy serca.",
+   "id": "bf65cb66eb23"
+  },
+  {
+   "who": "narrator",
+   "where": "how:memory",
+   "en": "Remember 4, then 6, then 6 backwards.",
+   "pl": "Zapamiętaj 4, potem 6, a na koniec 6 od końca.",
+   "id": "5ba8f6f43399"
+  },
+  {
+   "who": "narrator",
+   "where": "how:react",
+   "en": "Click a light as soon as it goes on.",
+   "pl": "Kliknij światło, gdy tylko się zapali.",
+   "id": "448b785409c3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:react",
+   "en": "At the top it says which colour counts. The wrong one costs a point.",
+   "pl": "U góry jest napisane, który kolor się liczy. Zły zabiera punkt.",
+   "id": "fc7cb4b77b16"
+  },
+  {
+   "who": "narrator",
+   "where": "how:react",
+   "en": "Enough points in 25 seconds.",
+   "pl": "Zdobądź dość punktów w 25 sekund.",
+   "id": "9204198b00d2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:valves",
+   "en": "Click a piece: it turns, and the channel leads somewhere else.",
+   "pl": "Kliknij element: obróci się i kanał poprowadzi gdzie indziej.",
+   "id": "7f4ecbaa8703"
+  },
+  {
+   "who": "narrator",
+   "where": "how:valves",
+   "en": "Blue means: there's water in it. Start at the river, on the left.",
+   "pl": "Niebieski kanał ma wodę. Zacznij od rzeki, po lewej.",
+   "id": "11f449025234"
+  },
+  {
+   "who": "narrator",
+   "where": "how:valves",
+   "en": "Where drops come out, it leaks: lead that end on, or shut it off.",
+   "pl": "Tam, gdzie lecą krople, przecieka: poprowadź kanał dalej albo go zamknij.",
+   "id": "08ffac0ba9a0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:valves",
+   "en": "Every field has water, and nothing leaks.",
+   "pl": "Każde pole ma wodę i nic nie przecieka.",
+   "id": "753c5971a693"
+  },
+  {
+   "who": "narrator",
+   "where": "how:flood",
+   "en": "At the bottom you see how much water is coming. The red line is now.",
+   "pl": "Na dole widzisz, ile wody nadchodzi. Czerwona kreska to teraz.",
+   "id": "cbddc4facd27"
+  },
+  {
+   "who": "narrator",
+   "where": "how:flood",
+   "en": "Open the gates (W) or shut them (S). Or click the arrows.",
+   "pl": "Otwieraj zasuwy (W) albo je zamykaj (S). Możesz też klikać strzałki.",
+   "id": "02f70c3319e7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:flood",
+   "en": "Too far open: the town's flooded. Too far shut: the basin overflows.",
+   "pl": "Za szeroko: zaleje miasto. Za wąsko: zbiornik się przeleje.",
+   "id": "231f57ed9b09"
+  },
+  {
+   "who": "narrator",
+   "where": "how:flood",
+   "en": "Neither the town nor the basin goes over the red line.",
+   "pl": "Ani miasto, ani zbiornik nie przekracza czerwonej linii.",
+   "id": "bf0cc6feead0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:birds",
+   "en": "Read at the top what to count.",
+   "pl": "Przeczytaj u góry, co masz policzyć.",
+   "id": "b47e0e6387a5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:birds",
+   "en": "Watch: the birds fly past only once.",
+   "pl": "Patrz: ptaki przelecą tylko raz.",
+   "id": "a88c5d72f683"
+  },
+  {
+   "who": "narrator",
+   "where": "how:birds",
+   "en": "Choose the right number. A click will do, too.",
+   "pl": "Wybierz dobrą liczbę. Możesz też kliknąć.",
+   "id": "71b5f64b9a3c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:birds",
+   "en": "Three right answers out of four.",
+   "pl": "Trzy dobre odpowiedzi z czterech.",
+   "id": "ec718b2fed8a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ride",
+   "en": "Take one of the red bicycles from the rack.",
+   "pl": "Weź czerwony rower ze stojaka.",
+   "id": "d5cdf28c5a14"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ride",
+   "en": "Ride through the gates, one after another. Shift: faster.",
+   "pl": "Przejeżdżaj przez bramki, po kolei. Shift: szybciej.",
+   "id": "ba2403cfc9cf"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ride",
+   "en": "Steer. The time starts at the first gate.",
+   "pl": "Skręcaj. Czas rusza przy pierwszej bramce.",
+   "id": "f01991ff7080"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ride",
+   "en": "All ten gates in time.",
+   "pl": "Wszystkie dziesięć bramek na czas.",
+   "id": "c157055ff2c8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:party",
+   "en": "Find what the recipe needs: shops sell some of it, neighbours give the rest for a riddle. The line at the top counts.",
+   "pl": "Zdobądź składniki: część kupisz w sklepach, resztę dadzą sąsiedzi za rozwiązanie zagadki. Licznik jest u góry.",
+   "id": "de1e61ccc0a0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:party",
+   "en": "Talk to three people in the town and invite them.",
+   "pl": "Porozmawiaj z trzema osobami w mieście i zaproś je.",
+   "id": "f7ab3c01b754"
+  },
+  {
+   "who": "narrator",
+   "where": "how:party",
+   "en": "Cook at your stove, then ask everybody to the table.",
+   "pl": "Ugotuj obiad w swojej kuchni i poproś wszystkich do stołu.",
+   "id": "585dd23cc27f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:party",
+   "en": "Lost? \"What now?\" always says what's next.",
+   "pl": "Nie wiesz, co dalej? „Co teraz?” zawsze podpowie.",
+   "id": "6cd0495c2da1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:party",
+   "en": "Listen to the stories: two of three questions right.",
+   "pl": "Słuchaj opowieści: dwie dobre odpowiedzi z trzech.",
+   "id": "be983ad21070"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao1",
+   "en": "Click a card with the same suit (♥) or the same value (7) as the one in the middle. Those that fit stand higher.",
+   "pl": "Kliknij kartę w tym samym kolorze (♥) albo o tej samej wartości (7) co karta na środku. Pasujące stoją wyżej.",
+   "id": "36d71de1e47f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao1",
+   "en": "Nothing fits? Take a card from the pack.",
+   "pl": "Nic nie pasuje? Weź kartę z talii.",
+   "id": "f52bc9df469a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao1",
+   "en": "Only one card left? Quick: call \"Makao!\"",
+   "pl": "Została jedna karta? Szybko: zawołaj „Makao!”",
+   "id": "bf2263d4035e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao1",
+   "en": "Get rid of all your cards first.",
+   "pl": "Pozbądź się wszystkich kart przed innymi.",
+   "id": "5f8fdde72b01"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao2",
+   "en": "A 2 or a 3: the next player takes two or three cards, unless they add a 2 or 3 of the same suit or the same value.",
+   "pl": "2 albo 3: następny gracz bierze dwie lub trzy karty, chyba że dołoży 2 lub 3 w tym samym kolorze albo o tej samej wartości.",
+   "id": "a8f28ae49e4b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao2",
+   "en": "A 4: the next one misses a turn.",
+   "pl": "4: następny traci kolejkę.",
+   "id": "6c5742807268"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao2",
+   "en": "One card left: \"Makao!\"",
+   "pl": "Ostatnia karta: „Makao!”",
+   "id": "79df1e5ac7ee"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao3",
+   "en": "J: you ask for a value, 5 to 10. Everybody has to play it, or take a card.",
+   "pl": "J: żądasz wartości od 5 do 10. Każdy musi ją zagrać albo wziąć kartę.",
+   "id": "f1be6a2c666a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao3",
+   "en": "A: you change the suit.",
+   "pl": "A: zmieniasz kolor.",
+   "id": "03e759513e1a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:makao3",
+   "en": "2, 3 and 4 work as before.",
+   "pl": "2, 3 i 4 działają jak wcześniej.",
+   "id": "c5772142fd24"
+  },
+  {
+   "who": "narrator",
+   "where": "how:signs",
+   "en": "Look at the first sign, and find it in the key on the right. The key says which letter it is.",
+   "pl": "Popatrz na pierwszy znak i znajdź go w kluczu po prawej. Klucz mówi, jaka to litera.",
+   "id": "631491bd2c1b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:signs",
+   "en": "Click the letter at the bottom, or type it.",
+   "pl": "Kliknij literę na dole albo naciśnij ją na klawiaturze.",
+   "id": "d294a6eb7309"
+  },
+  {
+   "who": "narrator",
+   "where": "how:signs",
+   "en": "A red ? means: that part of the key's worn away. Guess!",
+   "pl": "Czerwony ? to starta część klucza. Zgadnij!",
+   "id": "eb414919595d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:signs",
+   "en": "Read two messages.",
+   "pl": "Odczytaj dwie wiadomości.",
+   "id": "f8ee7a089cc5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:vase",
+   "en": "Click a piece: now it's in your hand.",
+   "pl": "Kliknij kawałek: masz go w ręce.",
+   "id": "e68723b57463"
+  },
+  {
+   "who": "narrator",
+   "where": "how:vase",
+   "en": "Click where it belongs. The painted bands help you.",
+   "pl": "Kliknij miejsce, do którego pasuje. Pomogą ci malowane paski.",
+   "id": "b8138b99df16"
+  },
+  {
+   "who": "narrator",
+   "where": "how:vase",
+   "en": "On the third level pieces may be turned: R turns them.",
+   "pl": "Na trzecim poziomie kawałki bywają obrócone: R je obraca.",
+   "id": "44e2c2488644"
+  },
+  {
+   "who": "narrator",
+   "where": "how:vase",
+   "en": "The whole vase, without a hole.",
+   "pl": "Cała waza, bez żadnej dziury.",
+   "id": "52c9ac63b1db"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake1",
+   "en": "Watch what the needle draws.",
+   "pl": "Patrz, co rysuje igła.",
+   "id": "813e2f1ea542"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake1",
+   "en": "What was it? Under each answer it says what its line looks like.",
+   "pl": "Co to było? Pod każdą odpowiedzią jest opis, jak wygląda taka linia.",
+   "id": "4cedb23e4aa7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake2",
+   "en": "First comes a small tremor, later the great one. Red lines mark both.",
+   "pl": "Najpierw przychodzi małe drżenie, potem wielkie. Oba są zaznaczone na czerwono.",
+   "id": "8bf06aba0414"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake2",
+   "en": "Count the seconds between them, and times 8.",
+   "pl": "Policz sekundy między nimi i pomnóż przez 8.",
+   "id": "c5977070186d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake2",
+   "en": "Click so many kilometres.",
+   "pl": "Kliknij tyle kilometrów.",
+   "id": "fddc59b49ec0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake3",
+   "en": "Three stations each know how far away it was.",
+   "pl": "Trzy stacje wiedzą, jak daleko od nich to było.",
+   "id": "625466f151a2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake3",
+   "en": "Click the map. On the right you see how far your place is from each.",
+   "pl": "Kliknij mapę. Po prawej zobaczysz, jak daleko jest stamtąd do każdej stacji.",
+   "id": "4895c12e9d6e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake3",
+   "en": "Too far? Move nearer. When all three fit, you've found it.",
+   "pl": "Za daleko? Przesuń się bliżej. Gdy wszystkie trzy się zgadzają, masz to!",
+   "id": "60d90fdbf7c9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quake3",
+   "en": "Two out of three, with nine tries each.",
+   "pl": "Dwa z trzech, na każde masz dziewięć prób.",
+   "id": "8945fff21c8c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hay",
+   "en": "Follow the golden arrows to the shed and take an armful of hay.",
+   "pl": "Idź za złotymi strzałkami do szopy i weź naręcze siana.",
+   "id": "2129f7f178eb"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hay",
+   "en": "Carry it to a hatch in the fence and push it through.",
+   "pl": "Zanieś je do klapy w ogrodzeniu i wepchnij do środka.",
+   "id": "258916be0611"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hay",
+   "en": "Three racks, so go three times. Then watch them eat!",
+   "pl": "Są trzy paśniki, więc idź trzy razy. A potem patrz, jak jedzą!",
+   "id": "a70d8a36c933"
+  },
+  {
+   "who": "narrator",
+   "where": "how:hay",
+   "en": "Hay in all three racks.",
+   "pl": "Siano we wszystkich trzech paśnikach.",
+   "id": "4762f63a7f27"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jugs",
+   "en": "Click a bucket, then another one: the water's poured over until one's empty or the other's full.",
+   "pl": "Kliknij wiadro, a potem drugie: woda przelewa się, aż jedno będzie puste albo drugie pełne.",
+   "id": "1cb252332d01"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jugs",
+   "en": "The tap fills a bucket, the drain empties it.",
+   "pl": "Kran napełnia wiadro, odpływ je opróżnia.",
+   "id": "9030d0960df9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jugs",
+   "en": "Stuck? \"A tip\" makes the next move for you.",
+   "pl": "Nie wychodzi? „Podpowiedź” zrobi następny ruch za ciebie.",
+   "id": "0b93ed0721d5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jugs",
+   "en": "Exactly so many litres in one bucket.",
+   "pl": "Dokładnie tyle litrów w jednym wiadrze.",
+   "id": "f02b44a5b542"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order1",
+   "en": "Pani Dorota asks you something.",
+   "pl": "Pani Dorota o coś pyta.",
+   "id": "a312d473e9b0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order1",
+   "en": "Click the most polite answer.",
+   "pl": "Kliknij najgrzeczniejszą odpowiedź.",
+   "id": "4ff931345cab"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order1",
+   "en": "Four right out of five.",
+   "pl": "Cztery dobre odpowiedzi z pięciu.",
+   "id": "0db34b55c328"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order2",
+   "en": "Read at the top what your family would like, and how much money you have.",
+   "pl": "Przeczytaj u góry, na co rodzina ma ochotę i ile masz pieniędzy.",
+   "id": "7dd46e389b68"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order2",
+   "en": "+ and – choose how many of each.",
+   "pl": "Plusem i minusem wybierz, ile czego zamawiasz.",
+   "id": "dc0e7230f2c0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order2",
+   "en": "Watch the sum, then click \"Order!\"",
+   "pl": "Pilnuj sumy i kliknij „Zamawiam!”",
+   "id": "905a1480cb98"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order2",
+   "en": "Two right out of three.",
+   "pl": "Dwa dobre zamówienia z trzech.",
+   "id": "7df0613b1f7d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order3",
+   "en": "Each line says how many, and how much one costs. Multiply, then add up.",
+   "pl": "W każdej linijce jest liczba i cena za sztukę. Pomnóż, a potem dodaj.",
+   "id": "119c4f9216a7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order3",
+   "en": "Is the sum at the bottom right, or is there a mistake?",
+   "pl": "Czy suma na dole się zgadza, czy jest błąd?",
+   "id": "442d37eb468c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:order3",
+   "en": "Two right out of three.",
+   "pl": "Dwa dobre rachunki z trzech.",
+   "id": "02189a329ea3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:fish",
+   "en": "Click a bait, then a place in the water. Each fish has its own favourite, and its own depth.",
+   "pl": "Kliknij przynętę, a potem miejsce w wodzie. Każda ryba ma swój przysmak i swoją głębokość.",
+   "id": "a3be74f9a4fb"
+  },
+  {
+   "who": "narrator",
+   "where": "how:fish",
+   "en": "The float dips a little: wait. It goes right under: Space!",
+   "pl": "Spławik tylko drga: czekaj. Znika pod wodą: Spacja!",
+   "id": "18cb0c92619d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:fish",
+   "en": "Hold Space to reel in. When it pulls, let go, or the line breaks.",
+   "pl": "Trzymaj Spację i zwijaj. Gdy ryba ciągnie, puść, bo żyłka pęknie.",
+   "id": "a252dc1aa32a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:fish",
+   "en": "Measure it. Too short? Back it goes, to grow.",
+   "pl": "Zmierz ją. Za krótka? Wraca do wody, żeby urosła.",
+   "id": "08c36389d02d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:fish",
+   "en": "Stars for 2, 5 and all 10 kinds of fish.",
+   "pl": "Gwiazdki za 2, 5 i wszystkie 10 gatunków ryb.",
+   "id": "16c70dc3f798"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cats",
+   "en": "Buy cat food in the food shop on the Rynek.",
+   "pl": "Kup karmę dla kotów w delikatesach przy Rynku.",
+   "id": "a7fb15b726bd"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cats",
+   "en": "Go up to a cat slowly and feed it. Don't run!",
+   "pl": "Podejdź powoli do kota i go nakarm. Nie biegnij!",
+   "id": "cb98f4fd4ae7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cats",
+   "en": "After its second meal it trusts you.",
+   "pl": "Po drugim posiłku ci zaufa.",
+   "id": "73788f65e7f2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cats",
+   "en": "Then take it to Pani Magda: it follows you.",
+   "pl": "Wtedy zaprowadź go do pani Magdy: pójdzie za tobą.",
+   "id": "ec7f59731c97"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cats",
+   "en": "Stars for 1, 3 and all 5 cats.",
+   "pl": "Gwiazdki za 1, 3 i wszystkie 5 kotów.",
+   "id": "9f608c595e0d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street",
+   "en": "Four people have no home. Talk to them: each has a game of their own. Outside the game, talk to strangers only with a grown-up beside you.",
+   "pl": "Cztery osoby nie mają domu. Porozmawiaj z nimi: każda ma swoją własną grę. Poza grą rozmawiaj z nieznajomymi tylko przy kimś dorosłym.",
+   "id": "37018fd750c2"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street",
+   "en": "Each game you win is a heart ♥. Every time it gets a little harder.",
+   "pl": "Każda wygrana to serduszko ♥. Za każdym razem jest trochę trudniej.",
+   "id": "98e6183f8e65"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street",
+   "en": "Three hearts: now they trust you. Tell them to go to St James's church.",
+   "pl": "Trzy serduszka: ta osoba już ci ufa. Powiedz jej o kościele św. Jakuba: tam jej pomogą.",
+   "id": "23777957e099"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street",
+   "en": "Sleep, and look for the same person the next day. You'll be surprised!",
+   "pl": "Prześpij się i następnego dnia poszukaj tej samej osoby. Zdziwisz się!",
+   "id": "46f5899908a0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street",
+   "en": "Stars for helping 1, 2 and all 4 people.",
+   "pl": "Gwiazdki za pomoc 1, 2 i wszystkim 4 osobom.",
+   "id": "a56f1ac49e03"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_cups",
+   "en": "See which cup the ball is under.",
+   "pl": "Zobacz, pod którym kubkiem jest kulka.",
+   "id": "2523d99ef311"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_cups",
+   "en": "The cups change places. Keep your eyes on that one!",
+   "pl": "Kubki zamieniają się miejscami. Pilnuj tego jednego!",
+   "id": "b52fa193cd4e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_cups",
+   "en": "Click the cup with the ball.",
+   "pl": "Kliknij kubek z kulką.",
+   "id": "847c2834c548"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_cups",
+   "en": "Two right out of three: a heart.",
+   "pl": "Dwa razy dobrze z trzech: serduszko.",
+   "id": "86345212cd85"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_nim",
+   "en": "Take one or a few, whatever the buttons say.",
+   "pl": "Weź jedną albo kilka, tyle, ile pozwalają przyciski.",
+   "id": "44cdaaaa0f08"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_nim",
+   "en": "Then Pan Zbyszek takes some. And so on.",
+   "pl": "Potem bierze pan Zbyszek. I tak na zmianę.",
+   "id": "29d278da2518"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_nim",
+   "en": "Take the last one: a heart.",
+   "pl": "Weź ostatnią: serduszko.",
+   "id": "0778f4c32dfc"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_fib",
+   "en": "Read all three. Two are true, even if they sound mad.",
+   "pl": "Przeczytaj wszystkie trzy. Dwa są prawdziwe, nawet jeśli brzmią dziwnie.",
+   "id": "bf5f68ae2963"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_fib",
+   "en": "Choose the one that's made up. A click will do, too.",
+   "pl": "Wybierz to zmyślone. Możesz też kliknąć.",
+   "id": "25bf9c6e1f06"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_fib",
+   "en": "Three right out of four: a heart.",
+   "pl": "Trzy razy dobrze z czterech: serduszko.",
+   "id": "e679bb4a490d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_caps",
+   "en": "The arrow swings. Press when it points at the target.",
+   "pl": "Strzałka się kołysze. Naciśnij, gdy celuje w tarczę.",
+   "id": "9646a37a2693"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_caps",
+   "en": "The bar goes up and down: that's how hard. Press again.",
+   "pl": "Pasek rośnie i maleje: to siła. Naciśnij jeszcze raz.",
+   "id": "19660980dc10"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_caps",
+   "en": "Nearer the middle: more points. You've five caps.",
+   "pl": "Bliżej środka jest więcej punktów. Masz pięć kapsli.",
+   "id": "8a34af950735"
+  },
+  {
+   "who": "narrator",
+   "where": "how:street_caps",
+   "en": "Enough points: a heart.",
+   "pl": "Dość punktów: serduszko.",
+   "id": "c1527f1b7cb8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch1",
+   "en": "Go in by the gate and get on Kasztan.",
+   "pl": "Wejdź przez bramę i wsiądź na Kasztana.",
+   "id": "c7e020b5cd53"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch1",
+   "en": "Ride to the golden arrow, and right round the barrel.",
+   "pl": "Jedź do złotej strzałki i objedź beczkę dookoła.",
+   "id": "06d98dfbde1a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch1",
+   "en": "Then the next number. The last one's a gate: ride through.",
+   "pl": "Potem następny numer. Na końcu jest bramka: przejedź przez nią.",
+   "id": "b36f5bca1d26"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch1",
+   "en": "Three barrels and the gate, as slowly as you like.",
+   "pl": "Trzy beczki i bramka, bez pośpiechu.",
+   "id": "b5293e495f3e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch2",
+   "en": "Choose a thing on the left and click a square. Again: it turns. Right button: it's gone.",
+   "pl": "Wybierz rzecz po lewej i kliknij pole. Drugie kliknięcie ją obraca, prawy przycisk usuwa.",
+   "id": "66550e2aa98d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch2",
+   "en": "\"Ride!\" when you've put down six things, two of them jumps.",
+   "pl": "„Jedziemy!”, gdy ustawisz sześć rzeczy, w tym dwie do skakania.",
+   "id": "7011cc4aff60"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch2",
+   "en": "Jump shortly before the fence, at a good pace.",
+   "pl": "Skacz tuż przed przeszkodą, w dobrym tempie.",
+   "id": "b0646bc53413"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch2",
+   "en": "Round the whole track, with no more than two knocked down.",
+   "pl": "Przejedź cały tor, najwyżej z dwiema zrzutkami.",
+   "id": "4fe193c567cd"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch3",
+   "en": "Lay out nine things or more, four of them jumps.",
+   "pl": "Ustaw co najmniej dziewięć rzeczy, w tym cztery do skakania.",
+   "id": "5f6adf19ad22"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch3",
+   "en": "Gallop on the straights, slow down for the bends.",
+   "pl": "Na prostej galopuj, przed zakrętem zwolnij.",
+   "id": "6a020dfa5d39"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch3",
+   "en": "Don't knock anything down!",
+   "pl": "Niczego nie zrzuć!",
+   "id": "2b64992e6fd8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:ranch3",
+   "en": "Clean, before the seconds run out.",
+   "pl": "Bez zrzutki, zanim skończy się czas.",
+   "id": "da0ceb1b5a68"
+  },
+  {
+   "who": "narrator",
+   "where": "how:feasts",
+   "en": "In the morning you hear if there's a feast today, and who needs a hand.",
+   "pl": "Rano dowiesz się, czy dziś jest święto i kto potrzebuje pomocy.",
+   "id": "ec0aad7fce16"
+  },
+  {
+   "who": "narrator",
+   "where": "how:feasts",
+   "en": "Follow the golden arrows and talk to them. The green line at the top says what to do next.",
+   "pl": "Idź za złotymi strzałkami i porozmawiaj z tą osobą. Zielona linijka u góry mówi, co dalej.",
+   "id": "b74d47bc7b79"
+  },
+  {
+   "who": "narrator",
+   "where": "how:feasts",
+   "en": "Missed one? It comes round again next year.",
+   "pl": "Coś cię ominęło? Wróci za rok.",
+   "id": "79c3cd434e5f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:feasts",
+   "en": "Stars for 4, 10 and 18 different feasts.",
+   "pl": "Gwiazdki za 4, 10 i 18 różnych świąt.",
+   "id": "d965baffb3d0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:sky",
+   "en": "Look at the little picture at the top right.",
+   "pl": "Popatrz na mały obrazek w prawym górnym rogu.",
+   "id": "838e640c3219"
+  },
+  {
+   "who": "narrator",
+   "where": "how:sky",
+   "en": "Find the same stars in the sky and click them in the order of the numbers.",
+   "pl": "Znajdź te same gwiazdy na niebie i klikaj je w kolejności numerów.",
+   "id": "74e04f0624de"
+  },
+  {
+   "who": "narrator",
+   "where": "how:sky",
+   "en": "\"A tip\" shows you the next one.",
+   "pl": "„Podpowiedź” pokaże następną.",
+   "id": "de80c76f9e4e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:sky",
+   "en": "The whole constellation.",
+   "pl": "Cały gwiazdozbiór.",
+   "id": "391731d0c3fb"
+  },
+  {
+   "who": "narrator",
+   "where": "how:icefish",
+   "en": "Only ever go on the ice with a grown-up who has measured it! Pan Zenek says: 22 cm, that'll hold.",
+   "pl": "Na lód wchodzi się tylko z dorosłym, który sprawdził, jak gruby jest lód! Pan Zenek mówi: 22 cm, wytrzyma.",
+   "id": "39fa16eaefd7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:icefish",
+   "en": "Choose a bait and click how deep. It goes straight down through the hole.",
+   "pl": "Wybierz przynętę i kliknij, jak głęboko. Opadnie prosto w dół przez przerębel.",
+   "id": "c8b5ed549c73"
+  },
+  {
+   "who": "narrator",
+   "where": "how:icefish",
+   "en": "Fish are sleepy in the cold. Move the bait up and down to wake them.",
+   "pl": "W zimnie ryby są ospałe. Ruszaj przynętą w górę i w dół, żeby je obudzić.",
+   "id": "b7ecc66107df"
+  },
+  {
+   "who": "narrator",
+   "where": "how:icefish",
+   "en": "The rest is as in summer: strike, reel, measure.",
+   "pl": "Reszta jak latem: zacinaj, zwijaj, mierz.",
+   "id": "a2921ef4686f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:icefish",
+   "en": "They count for your fish book, too.",
+   "pl": "Te ryby też trafiają do książki ryb.",
+   "id": "744b82d5bf61"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pong",
+   "en": "Move your bat with the mouse, or with A and D. It hits by itself if it's where the ball comes.",
+   "pl": "Ruszaj rakietką myszką albo A i D. Odbija sama, jeśli jest tam, gdzie leci piłka.",
+   "id": "548689d10aa0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pong",
+   "en": "Take the ball with the left side of the bat, and it flies left. With the right side: right.",
+   "pl": "Odbij lewą stroną rakietki, a piłka poleci w lewo. Prawą: w prawo.",
+   "id": "eb823125d55a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pong",
+   "en": "Press just before you hit: a smash! Space also serves.",
+   "pl": "Naciśnij tuż przed odbiciem: ścięcie! Spacją też serwujesz.",
+   "id": "4cc08ae65d16"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pong",
+   "en": "First to 5, 7 or 11, two points ahead.",
+   "pl": "Kto pierwszy zdobędzie 5, 7 albo 11 punktów, z przewagą dwóch.",
+   "id": "e5cf16205d6e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pierogi",
+   "en": "Cut rounds out of the dough. Close together! Click one again to put it back.",
+   "pl": "Wycinaj krążki z ciasta. Ciasno! Kliknij krążek drugi raz, żeby go odłożyć.",
+   "id": "02232a6fd482"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pierogi",
+   "en": "Then close them: press when the thumb is on a red mark. All the marks, and it's shut.",
+   "pl": "Potem zlepiaj: naciskaj, gdy kciuk jest na czerwonej kresce. Wszystkie kreski i gotowe.",
+   "id": "e23854c32518"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pierogi",
+   "en": "Pani Róża makes hers at the same time. The red bar shows how far she is.",
+   "pl": "Pani Róża lepi w tym samym czasie. Czerwony pasek pokazuje, ile już ma.",
+   "id": "951d2605c0f3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pierogi",
+   "en": "Be done before Pani Róża.",
+   "pl": "Skończ przed panią Różą.",
+   "id": "0882c8e91dc0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jars",
+   "en": "Pani Jadzia throws, you catch: move the basket with the mouse, or with A and D.",
+   "pl": "Pani Jadzia rzuca, ty łapiesz: ruszaj koszykiem myszką albo A i D.",
+   "id": "58b57df2b8e8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jars",
+   "en": "Only what's ripe and whole! A brown, rotten one spoils the jar, and it has to be filled again.",
+   "pl": "Tylko dojrzałe i całe! Brązowe, zgniłe psuje słoik i trzeba go napełnić od nowa.",
+   "id": "b34d76091929"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jars",
+   "en": "Then work out how much sugar or salt is needed, and choose the right number.",
+   "pl": "Na koniec policz, ile trzeba cukru albo soli, i wybierz dobrą liczbę.",
+   "id": "8ff11c50a550"
+  },
+  {
+   "who": "narrator",
+   "where": "how:jars",
+   "en": "All the jars full. Some are for you: you can swap them at the market.",
+   "pl": "Wszystkie słoiki pełne. Część jest dla ciebie: wymienisz je na targu.",
+   "id": "c04c537760d7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:van",
+   "en": "Click a piece of furniture, then slide it with the mouse or the arrow keys.",
+   "pl": "Kliknij mebel, a potem przesuń go myszką albo strzałkami.",
+   "id": "0474096ded08"
+  },
+  {
+   "who": "narrator",
+   "where": "how:van",
+   "en": "Everything slides only along its own length. Nothing goes over anything else.",
+   "pl": "Każdy mebel jeździ tylko wzdłuż siebie. Nic nie przeskakuje.",
+   "id": "1979cdfbd09d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:van",
+   "en": "The red wardrobe out of the door.",
+   "pl": "Czerwona szafa za drzwiami.",
+   "id": "cf27fd97d57d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clothes",
+   "en": "Click what you'd like to buy. It'll hang in your wardrobe at home.",
+   "pl": "Kliknij, co chcesz kupić. Będzie wisiało w twojej szafie.",
+   "id": "a1fe10f34c29"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clothes",
+   "en": "Change at home, at the wardrobe by the door. There's a mirror too.",
+   "pl": "Przebierasz się w domu, przy szafie koło drzwi. Jest tam też lustro.",
+   "id": "07ad4259f255"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clothes",
+   "en": "In winter wear something warm, or you'll get cold and slow. In a folk costume people have something nice to say!",
+   "pl": "Zimą noś coś ciepłego, bo zmarzniesz i zwolnisz. A w stroju ludowym każdy powie ci coś miłego!",
+   "id": "71b528592cc1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:clothes",
+   "en": "Look good, and stay warm.",
+   "pl": "Wyglądaj pięknie i nie marznij.",
+   "id": "1ac02f0ace43"
+  },
+  {
+   "who": "narrator",
+   "where": "how:decor",
+   "en": "Click a thing to buy it. It's brought to your flat.",
+   "pl": "Kliknij rzecz, żeby ją kupić. Sama trafi do twojego mieszkania.",
+   "id": "189cbba80338"
+  },
+  {
+   "who": "narrator",
+   "where": "how:decor",
+   "en": "At home open the chest by the door, and click \"Move things in the flat\".",
+   "pl": "W domu otwórz skrzynię przy drzwiach i kliknij „Urządź mieszkanie”.",
+   "id": "ab3c62bdfa4b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:decor",
+   "en": "Click a thing, then a golden place on the plan.",
+   "pl": "Kliknij rzecz, a potem złote miejsce na planie.",
+   "id": "1c6f4c0ad14e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:decor",
+   "en": "A flat that looks like yours.",
+   "pl": "Mieszkanie po twojemu.",
+   "id": "61c7574a7aca"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swap",
+   "en": "Pan Alojzy doesn't want money. He wants jars, and pierogi!",
+   "pl": "Pan Alojzy nie chce pieniędzy. Chce słoików i pierogów!",
+   "id": "b506fe5719b6"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swap",
+   "en": "Jars you make with Pani Jadzia by Park Roth, pierogi with Pani Róża behind the Rynek.",
+   "pl": "Słoiki robisz z panią Jadzią koło Parku Roth, a pierogi z panią Różą za Rynkiem.",
+   "id": "fd94268c99ea"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swap",
+   "en": "Click what you'd like. B shows what's in your pantry.",
+   "pl": "Kliknij, co chcesz dostać. Klawisz B pokaże, co masz w spiżarni.",
+   "id": "83e4cbb03880"
+  },
+  {
+   "who": "narrator",
+   "where": "how:swap",
+   "en": "Old things for your flat, and something new to eat every day.",
+   "pl": "Starocie do mieszkania i codziennie coś nowego do jedzenia.",
+   "id": "6dd27f6c2852"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maluch",
+   "en": "Get in, and later out again. It stays where you leave it; in the morning it's back in its yard.",
+   "pl": "Wsiadasz, a potem wysiadasz. Zostaje tam, gdzie zaparkujesz, a rano wraca na podwórko.",
+   "id": "d45ae5cdfd1d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maluch",
+   "en": "Drive and steer. S brakes and backs up. Shift: a little faster.",
+   "pl": "Jedziesz i skręcasz. S hamuje i cofa. Shift: trochę szybciej.",
+   "id": "1acb3d5424ea"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maluch",
+   "en": "Honk! It stops for people by itself. On the Rynek go as slowly as a walker.",
+   "pl": "Trąb! Przed ludźmi zatrzyma się sam. Na Rynku jedź powoli jak pieszy.",
+   "id": "b86a8c4bbedc"
+  },
+  {
+   "who": "narrator",
+   "where": "how:maluch",
+   "en": "Anywhere in the town, with your things on the roof.",
+   "pl": "Gdzie chcesz w mieście, z walizką na dachu.",
+   "id": "d3e45f54068f"
+  },
+  {
+   "who": "narrator",
+   "where": "how:donut",
+   "en": "Hold Space while a doughnut is under the nozzle: the jam runs in. The mouse button will do, too.",
+   "pl": "Trzymaj Spację, gdy pączek stoi pod rurką: nadzienie płynie do środka. Możesz też trzymać przycisk myszy.",
+   "id": "bcc7456a0a53"
+  },
+  {
+   "who": "narrator",
+   "where": "how:donut",
+   "en": "Let go when the jam reaches the green line on the right.",
+   "pl": "Puść, gdy nadzienie dojdzie do zielonej kreski po prawej.",
+   "id": "b8d872597323"
+  },
+  {
+   "who": "narrator",
+   "where": "how:donut",
+   "en": "Seven good ones out of ten.",
+   "pl": "Siedem udanych pączków z dziesięciu.",
+   "id": "cecb9710ad92"
+  },
+  {
+   "who": "narrator",
+   "where": "how:egg",
+   "en": "Click a colour at the bottom.",
+   "pl": "Kliknij kolor na dole.",
+   "id": "1383e6b18a70"
+  },
+  {
+   "who": "narrator",
+   "where": "how:egg",
+   "en": "Then click the squares on the egg. A wrong one? Just paint over it.",
+   "pl": "Potem klikaj pola na jajku. Pomyłka? Po prostu zamaluj pole jeszcze raz.",
+   "id": "ed6009636f53"
+  },
+  {
+   "who": "narrator",
+   "where": "how:egg",
+   "en": "The first egg you copy. The other two you finish like in a mirror.",
+   "pl": "Pierwsze jajko przerysuj. Dwa następne dokończ jak w lustrze.",
+   "id": "4191d3c71b41"
+  },
+  {
+   "who": "narrator",
+   "where": "how:egg",
+   "en": "Three eggs.",
+   "pl": "Trzy pisanki.",
+   "id": "339633725eaa"
+  },
+  {
+   "who": "narrator",
+   "where": "how:splash",
+   "en": "Click whoever pops up with a blue bucket.",
+   "pl": "Klikaj każdego, kto wyskoczy z niebieskim wiaderkiem.",
+   "id": "f7c9906829ce"
+  },
+  {
+   "who": "narrator",
+   "where": "how:splash",
+   "en": "But not Grandma in her purple hat! She costs you two.",
+   "pl": "Ale nie babcię w fioletowym kapeluszu! Za nią tracisz dwa punkty.",
+   "id": "8377a2e55f59"
+  },
+  {
+   "who": "narrator",
+   "where": "how:splash",
+   "en": "Enough wet heads in 40 seconds.",
+   "pl": "Dość mokrych głów w 40 sekund.",
+   "id": "c27b9273b89b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:timeline",
+   "en": "Click what happened first. Then the next thing, up to today.",
+   "pl": "Kliknij to, co było najpierw. Potem następne, aż do dziś.",
+   "id": "0d69e4f8f9b7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:timeline",
+   "en": "A wrong one costs a heart. You've four.",
+   "pl": "Pomyłka zabiera serce. Masz cztery.",
+   "id": "2860527c20d4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:timeline",
+   "en": "Everything in the right order.",
+   "pl": "Wszystko we właściwej kolejności.",
+   "id": "ac5fd37c23cd"
+  },
+  {
+   "who": "narrator",
+   "where": "how:wax",
+   "en": "Look at the shadow on the wall. What is it like?",
+   "pl": "Popatrz na cień na ścianie. Co przypomina?",
+   "id": "d67ac72de3dd"
+  },
+  {
+   "who": "narrator",
+   "where": "how:wax",
+   "en": "Choose an answer. A click will do, too.",
+   "pl": "Wybierz odpowiedź. Możesz też kliknąć.",
+   "id": "87c5320d70b5"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pack",
+   "en": "Click a sack, then a square on the wagon.",
+   "pl": "Kliknij worek, a potem pole na wozie.",
+   "id": "380dc986b9ea"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pack",
+   "en": "In the wrong place? Click it, and put it somewhere else.",
+   "pl": "Leży w złym miejscu? Kliknij go i połóż gdzie indziej.",
+   "id": "ef7903557906"
+  },
+  {
+   "who": "narrator",
+   "where": "how:pack",
+   "en": "Everything on the wagon, without a gap.",
+   "pl": "Wszystko na wozie, bez żadnej dziury.",
+   "id": "f786af733d61"
+  },
+  {
+   "who": "narrator",
+   "where": "how:firststar",
+   "en": "Look at the evening sky. Somewhere a star is slowly beginning to shine.",
+   "pl": "Popatrz na wieczorne niebo. Gdzieś powoli zapala się gwiazda.",
+   "id": "d4ecc00a55de"
+  },
+  {
+   "who": "narrator",
+   "where": "how:firststar",
+   "en": "Found it? Click it!",
+   "pl": "Widzisz ją? Kliknij!",
+   "id": "d1eb341ea941"
+  },
+  {
+   "who": "narrator",
+   "where": "how:firststar",
+   "en": "Then Christmas Eve supper can begin.",
+   "pl": "Wtedy można zacząć wieczerzę.",
+   "id": "71c1cd596a04"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cook",
+   "en": "Measure with + and –. The recipe may be for more people, or fewer: work out how much four need.",
+   "pl": "Odmierzaj plusem i minusem. Przepis bywa na inną liczbę osób: policz, ile trzeba dla czterech.",
+   "id": "9cf77c18efe9"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cook",
+   "en": "Work the dough: A, D, A, D, when the ball touches the letter.",
+   "pl": "Pracuj rękami: A, D, A, D, gdy kulka dotyka litery.",
+   "id": "62119bd17607"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cook",
+   "en": "A bigger flame, a smaller flame: keep the arrow in the green.",
+   "pl": "Większy ogień, mniejszy ogień: trzymaj strzałkę na zielonym.",
+   "id": "1479cec077a6"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cook",
+   "en": "Turn it over when it's golden. Three times!",
+   "pl": "Obróć, gdy się zarumieni. Trzy razy!",
+   "id": "5a9b5a4d25ae"
+  },
+  {
+   "who": "narrator",
+   "where": "how:cook",
+   "en": "Dinner for four.",
+   "pl": "Obiad dla czterech osób.",
+   "id": "f8a8d2aef855"
+  },
+  {
+   "who": "narrator",
+   "where": "how:seat",
+   "en": "Click a person at the bottom, then a chair.",
+   "pl": "Kliknij osobę na dole, a potem krzesło.",
+   "id": "c8838337d6f7"
+  },
+  {
+   "who": "narrator",
+   "where": "how:seat",
+   "en": "Read their wishes on the right. Green: it's so. Red: not yet.",
+   "pl": "Po prawej czytaj życzenia. Zielone: zgadza się. Czerwone: jeszcze nie.",
+   "id": "14e70651c6a4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:seat",
+   "en": "Somebody has to move? Click their chair, then another one.",
+   "pl": "Ktoś ma się przesiąść? Kliknij jego krzesło, a potem inne.",
+   "id": "40db64a80251"
+  },
+  {
+   "who": "narrator",
+   "where": "how:seat",
+   "en": "Every wish is green.",
+   "pl": "Wszystkie życzenia na zielono.",
+   "id": "11d3ef4e3e10"
+  },
+  {
+   "who": "narrator",
+   "where": "how:letters",
+   "en": "Look at the picture and say the word out loud.",
+   "pl": "Popatrz na obrazek i powiedz słowo na głos.",
+   "id": "4aa6adac82f3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:letters",
+   "en": "Choose the letters that are missing. A click will do, too.",
+   "pl": "Wybierz litery, których brakuje. Możesz też kliknąć.",
+   "id": "1caf810795a6"
+  },
+  {
+   "who": "narrator",
+   "where": "how:letters",
+   "en": "On the hardest level click the shaken letters in the right order. A click on the word takes the last one back.",
+   "pl": "Na najtrudniejszym poziomie klikaj rozsypane litery po kolei. Kliknięcie w słowo cofa ostatnią.",
+   "id": "716317d8c859"
+  },
+  {
+   "who": "narrator",
+   "where": "how:letters",
+   "en": "All the words but one.",
+   "pl": "Wszystkie słowa. Pomylić się można tylko raz.",
+   "id": "ffed9f10ce8d"
+  },
+  {
+   "who": "narrator",
+   "where": "how:piano",
+   "en": "Pan Fryderyk plays. Watch the keys and listen.",
+   "pl": "Pan Fryderyk gra. Patrz na klawisze i słuchaj.",
+   "id": "de1313674cb0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:piano",
+   "en": "Then play the same: keys 1 to 8, or click.",
+   "pl": "Potem zagraj to samo: klawisze od 1 do 8 albo kliknięcie.",
+   "id": "7f87f4338ce0"
+  },
+  {
+   "who": "narrator",
+   "where": "how:piano",
+   "en": "You've four hearts. A wrong note costs one, and he plays it again.",
+   "pl": "Masz cztery serca. Zła nuta zabiera jedno, a on gra jeszcze raz.",
+   "id": "8c2d91f7b047"
+  },
+  {
+   "who": "narrator",
+   "where": "how:piano",
+   "en": "Play the whole tune.",
+   "pl": "Zagraj całą melodię.",
+   "id": "fb6e7e067bda"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quiz",
+   "en": "Read the question and choose an answer: the number, or a click.",
+   "pl": "Przeczytaj pytanie i wybierz odpowiedź: numerem albo kliknięciem.",
+   "id": "815297f605a8"
+  },
+  {
+   "who": "narrator",
+   "where": "how:quiz",
+   "en": "The signs with a golden star all over the town know the answers.",
+   "pl": "Odpowiedzi znają tablice ze złotą gwiazdą w całym mieście.",
+   "id": "e76ab321a259"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bees",
+   "en": "Watch the bee in the middle: along the straight line she waggles.",
+   "pl": "Patrz na pszczołę w środku: na prostej kręci odwłokiem.",
+   "id": "9f29825a5d8e"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bees",
+   "en": "Straight up means \"towards the sun\". As far as she leans to the side, so far from the sun lie the flowers.",
+   "pl": "Prosto w górę znaczy „w stronę słońca”. O ile odchyla się w bok, o tyle w bok od słońca leżą kwiaty.",
+   "id": "669100ef7c6a"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bees",
+   "en": "Click the flowers she means.",
+   "pl": "Kliknij kwiaty, o których mówi.",
+   "id": "d265b32e3455"
+  },
+  {
+   "who": "narrator",
+   "where": "how:bees",
+   "en": "Four right out of five.",
+   "pl": "Cztery dobre z pięciu.",
+   "id": "91ec58c5d097"
+  },
+  {
+   "who": "narrator",
+   "where": "how:garden",
+   "en": "In spring stand by an empty bed and sow something: radishes, carrots, strawberries...",
+   "pl": "Wiosną stań przy pustej grządce i coś posiej: rzodkiewki, marchewki, truskawki...",
+   "id": "a00fe776af31"
+  },
+  {
+   "who": "narrator",
+   "where": "how:garden",
+   "en": "Fill the can at the blue barrel, and water each bed once a day.",
+   "pl": "Napełnij konewkę w niebieskiej beczce i podlewaj każdą grządkę raz dziennie.",
+   "id": "5093db5c3fb4"
+  },
+  {
+   "who": "narrator",
+   "where": "how:garden",
+   "en": "When it's ripe, pick it and take it to Pani Bronia at the yard market off ul. Długa.",
+   "pl": "Gdy dojrzeje, zbierz i zanieś pani Broni na targ w podwórku przy ulicy Długiej.",
+   "id": "a28436cd1685"
+  },
+  {
+   "who": "narrator",
+   "where": "how:garden",
+   "en": "Stars for 3, 8 and 15 crates.",
+   "pl": "Gwiazdki za 3, 8 i 15 skrzynek.",
+   "id": "bc87f5ec2cb1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:stamps",
+   "en": "At a sign with a golden star, hear what happened there. You get a stamp!",
+   "pl": "Przy tablicy ze złotą gwiazdą posłuchaj, co się tam wydarzyło. Dostaniesz znaczek!",
+   "id": "831220c7d57c"
+  },
+  {
+   "who": "narrator",
+   "where": "how:stamps",
+   "en": "Famous Poles and Polish things come from your friends' games.",
+   "pl": "Znaczki ze sławnymi Polakami i polskimi rzeczami zdobywasz w grach przyjaciół.",
+   "id": "d854ee66bc7b"
+  },
+  {
+   "who": "narrator",
+   "where": "how:stamps",
+   "en": "The book shows which are missing, and how to get them.",
+   "pl": "Klaser pokazuje, czego brakuje i jak to zdobyć.",
+   "id": "974236d6eed3"
+  },
+  {
+   "who": "narrator",
+   "where": "how:stamps",
+   "en": "All of them: a very big surprise!",
+   "pl": "Wszystkie: wielka niespodzianka!",
+   "id": "6d3ab8dd35e1"
+  },
+  {
+   "who": "narrator",
+   "where": "how:book",
+   "en": "Open the book: it says where each animal lives.",
+   "pl": "Otwórz atlas: podpowie, gdzie mieszka każde zwierzę.",
+   "id": "b9f97a81e459"
+  },
+  {
+   "who": "narrator",
+   "where": "how:book",
+   "en": "Go there and look at it for a moment. Don't run!",
+   "pl": "Idź tam i chwilę na nie popatrz. Nie biegnij!",
+   "id": "cc71696f5afa"
+  },
+  {
+   "who": "narrator",
+   "where": "how:book",
+   "en": "Stars for 5, 10 and all 21 animals.",
+   "pl": "Gwiazdki za 5, 10 i wszystkie 21 zwierząt.",
+   "id": "2954857ead46"
+  },
+  {
+   "who": "narrator",
+   "where": "arrival",
+   "en": "1 January, one minute past midnight. The whole town's dancing on the Rynek!",
+   "pl": "1 stycznia, minuta po północy. Na Rynku tańczy całe miasto!",
+   "id": "612ee13bbe18"
+  },
+  {
+   "who": "narrator",
+   "where": "arrival",
+   "en": "And you've just got off the last train of the old year, with one suitcase, one key and a letter waiting for you.",
+   "pl": "A ty prosto z ostatniego pociągu starego roku: jedna walizka, jeden klucz i list, który już czeka.",
+   "id": "b80a63444b55"
+  },
+  {
+   "who": "narrator",
+   "where": "arrival",
+   "en": "The key's from Grandma. It fits a door here, on the west side of the Rynek. Let's go home!",
+   "pl": "Klucz jest od babci. Pasuje do drzwi tutaj, po zachodniej stronie Rynku. Chodź do domu!",
+   "id": "2df1553da42b"
+  }
+ ]
+}

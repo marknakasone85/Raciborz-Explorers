@@ -287,7 +287,7 @@ The owner played it, and found the bicycle that couldn't be got on beside somebo
 People who know the town are trying the game: what they miss goes in here. "Any kind of museum, monument... this is mainly for kids to explore, so any creative games attached to that would be really nice." Every place gets something to *do*, never only a sign to read.
 
 **Built:**
-- **The playground in Park Roth** (`playground.gd`): the swing you push off on in time, the slide, the roundabout, a sandpit with something new in it every day; Zuzia's hopscotch and Antek's tag, three stars each. The real park has one; how ours looks is made up. *Which real playground ours should be like is still open: AT moves all of it.*
+- **The playground in Park Roth** (`playground.gd`): since 31 December 2026 where the real one is, and after photos of it: islands of sand ringed with logs, two towers with a hanging bridge, three slides, the little house with the red roof, a swing, a seesaw, a roundabout, a sandpit with something new in it every day; Zuzia's hopscotch and Antek's tag, three stars each.
 - **The legend of the Turnip Counter** (`theatre.gd`): Pan Gustaw's puppets in the old open-air theatre: how Emma got away to Racibor. Count quicker than Liczyrzepa: rows times columns.
 
 - **The story round it all** *(asked)*: one minute past midnight on New Year's Day you come with a suitcase and a key; Grandma's letter gives you the flat and a year. After next New Year's Eve three pages sum it up (what you did, whom you met, what you know now), and you can take the morning train: everybody you've made friends with waves from the platform. You go home happy, and the key stays in your pocket.
@@ -305,6 +305,8 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 
 - **Faces and bodies like real people's** *(asked, 27 December 2026)*: the heads of the big game (MakeHuman, CC0), mixed into 31 of our own: friendlier, with six children's heads, six young ones for you, grandmas with buns and grandpas without hair. They blink, and their mouths move when they talk to you. Arms and legs bend in one piece. Siostra Maria has a habit and a veil, and each of the Three Kings his own colour and face.
 
+- **The Rynek as it is now**, after photographs *(31 December 2026)*: the column with its statues, round seats, the young trees in their rows, the sandstone building by St James's. T-shirts in summer, coats in winter. More recorded sounds: children playing, ducks, frogs, crickets, a dog, cats, pigeons, bees, a bicycle bell, ping-pong.
+- **Voices from Racibórz** *(asked, 31 December 2026)*: a script to print, for people in the town; the game plays whatever has been recorded.
 - **More time, and other wishes in every season** *(asked, 30 December 2026)*: free days between the dates of the calendar, save points, a start at any month; two neighbours a day who'd like something (snow to shovel, pansies to plant, snails to carry off the path, chestnuts to gather...); a map you can zoom into, which tells what there is to do once you've been there; recorded birds, bells, steps, animals and a steam engine from the big game.
 
 - **Not so blocky** *(asked, 28 December 2026)*: windows that lie back in the walls with rooms behind them, real balconies, cornices, gutters and flower boxes, warmer shade, heaped clouds, footprints in the snow, puddles to jump into after a rainy night. Learnt from the owner's [Hold the Line](https://github.com/marknakasone85/Hold-the-Line).
@@ -318,3 +320,8 @@ People who know the town are trying the game: what they miss goes in here. "Any 
 | **Tworków's castle** (off the map) | A hide-and-seek for the White Lady, who only wants to play | a ruin since the fire of 1931, with a rebuilt clock tower |
 
 **Next:** nothing fixed. The best ideas now come from the people in the town. More small surprises whenever somebody in the town has an idea: a line in SPOTS or GNOME of `finds.gd`, a `_make_x`, a line in DO and ALL.
+
+## After 0.9.9 *(ideas, 31 December 2026)*
+- **The round winter dome on the Rynek**, to go into and eat pierogi: the big game is building it (its `scripts/christmas.gd` `_dome()`, `scripts/pierogi.gd`, in its 0.9.25 or 0.9.26). Take it over when it's out: middle at x -6.8, z -38.6, wall 4.55 m from it, the door on the north side, the column seen through the south window. Made-up name and menu, as everywhere. Check that nobody's place and no stall is in the way (`tests/openmap.gd`), and give it something to do.
+- **Real hands** from the big game (`data/hands.bin`, `scripts/hands.gd` `real()`), hands on the steering wheel (`wheel.gd`), reins when riding (`saddle.gd`): for the Maluch, the ranch and everything you hold.
+- Its carousel, New Year's Eve and the houses built since 2017.

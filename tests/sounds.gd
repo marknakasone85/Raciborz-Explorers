@@ -7,10 +7,12 @@ func _ready() -> void:
 	var bad := 0
 	for i in 200:
 		await get_tree().create_timer(0.2).timeout
-		if S.LIST.keys().all(func(k: String) -> bool: return range(S.LIST[k][0]).all(func(v: int) -> bool: return Sfx._have.has("%s%d" % [k, v]))):
+		if S.LIST.keys().all(func(k: String) -> bool: return range(int(Sfx._many.get(k, 0))).all(func(v: int) -> bool: return Sfx._have.has("%s%d" % [k, v]))):
 			break
 	for k: String in S.LIST:
-		for v in S.LIST[k][0]:
+		if k in S.OPTIONAL:
+			continue
+		for v in Sfx._many[k]:
 			var w: AudioStream = Sfx._have.get("%s%d" % [k, v])
 			if w == null or w.get_length() < 0.05:
 				bad += 1

@@ -3,6 +3,8 @@ extends Node
 var town: Node3D
 func _ready() -> void:
 	await get_tree().create_timer(1.5).timeout
+	town.life.day = int(Settings.arg("day", "14"))
+	await get_tree().create_timer(1.0).timeout
 	town.life.minute = 600.0
 	town.life.paint_sky()
 	town.life.set_process(false)

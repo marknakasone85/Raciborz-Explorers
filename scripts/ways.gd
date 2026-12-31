@@ -193,7 +193,7 @@ func _make(pics: Array[Image], cars: Array, shut: Array) -> void:
 
 ## Something solid that no picture shows (tests/roads.gd found them: its "stuck at", and the square ahead of it)
 ## Places full of small things (the column, seats, huts at Christmas, the piece of town wall, the cemetery): there every square is felt for with the hand, once everything stands: whatever's solid within 1.2 m of its middle shuts it
-const FEEL := {"centre": [Rect2(-30, -36, 66, 96), Rect2(4, 300, 48, 32), Rect2(234, -720, 34, 34), Rect2(-76, 610, 42, 56), Rect2(43, 14, 26, 24), Rect2(-110, 60, 32, 32), Rect2(-122, 762, 23, 20), Rect2(-171, 720, 22, 22), Rect2(-37, -362, 14, 12), Rect2(-704, -478, 21, 20), Rect2(58, -636, 20, 20), Rect2(98, -138, 38, 18), Rect2(138, -70, 26, 50), Rect2(120, 242, 44, 36), Rect2(-194, 220, 26, 22), Rect2(-218, -268, 14, 48), Rect2(-206, -264, 64, 24)], "east": [], "north": [], "south": []}
+const FEEL := {"centre": [Rect2(-30, -36, 66, 96), Rect2(4, 300, 48, 32), Rect2(234, -720, 34, 34), Rect2(-76, 610, 42, 56), Rect2(43, 14, 26, 24), Rect2(-110, 60, 32, 32), Rect2(-122, 762, 23, 20), Rect2(-272, 654, 40, 36), Rect2(-37, -362, 14, 12), Rect2(-704, -478, 21, 20), Rect2(58, -636, 20, 20), Rect2(98, -138, 38, 18), Rect2(138, -70, 26, 50), Rect2(120, 242, 44, 36), Rect2(-194, 220, 26, 22), Rect2(-218, -268, 14, 48), Rect2(-206, -264, 64, 24)], "east": [], "north": [], "south": []}
 var _felt: Array = []
 func _feel_first() -> void:
 	await get_tree().physics_frame
@@ -215,7 +215,7 @@ func feel() -> void:
 		q.exclude = [town.walker.get_rid()]
 	var space := town.get_world_3d().direct_space_state
 	for r: Rect2 in FEEL[town.map]:
-		y.radius = 1.2 if r.size.x > 60.0 else (1.0 if r.position.y < -600.0 or r.position.y > 700.0 or r.position.y < -400.0 else (1.2 if r.size.x < 40.0 and r.position.y < 100.0 else 1.55))          # (the piece of town wall runs between two squares; the cemetery's paths are narrow, and its wall lies on their middles)
+		y.radius = 1.2 if r.size.x > 60.0 else (1.0 if r.position.y < -600.0 or r.position.y > 650.0 or r.position.y < -400.0 else (1.2 if r.size.x < 40.0 and r.position.y < 100.0 else 1.55))          # (the piece of town wall runs between two squares; the cemetery's paths are narrow, and its wall lies on their middles)
 		var a := cell(r.position.x, r.position.y)
 		var b := cell(r.end.x, r.end.y)
 		for i in range(a.x, b.x + 1):

@@ -22,7 +22,7 @@ const LIST := {
 	"The station": [["renata"], [["Trains to look at. Your ticket home waits here, but only when you want it.", "Można popatrzeć na pociągi. Tu czeka twój bilet do domu, ale dopiero wtedy, gdy zechcesz."]]],
 	"The prison tower": [["kazik", "baltazar", "cecylia"], [["Eight pieces of the old wall to find.", "Do znalezienia: osiem kawałków starego muru."]]],
 	"Park Roth": [["bolek", "lila"], [["Feed the ducks, pigeons and fish.", "Nakarm kaczki, gołębie i ryby."], ["Build houses for the hedgehogs.", "Zbuduj domki dla jeży."]]],
-	"The playground": [["zuzia", "antek"], [["Swing as high as you can, slide, and spin on the roundabout.", "Huśtaj się jak najwyżej, zjeżdżaj i kręć się na karuzeli."]]],
+	"The playground": [["zuzia", "antek"], [["Swing as high as you can, try all three slides, the seesaw and the roundabout.", "Huśtaj się jak najwyżej, wypróbuj trzy zjeżdżalnie, huśtawkę wagową i karuzelę."]]],
 	"The old hospital": [["wanda", "heniek", "zbyszek", "lucyna"], [["Feed the cats that live here.", "Nakarm koty, które tu mieszkają."]]],
 	"The allotments": [["antoni"], [["Sow in spring, water in summer, pick in autumn.", "Wiosną siej, latem podlewaj, jesienią zbieraj."]]],
 	"The Strzecha culture house": [["teofil"], []],
