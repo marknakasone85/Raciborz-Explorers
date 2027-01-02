@@ -41,6 +41,11 @@ You arrive one minute past midnight on New Year's Day, with a suitcase and a key
 - **Things of your own:** clothes and folk costumes, furniture, a bicycle, a little red car, an allotment to sow in spring and harvest in summer.
 - **Play together** on the same Wi-Fi: up to four in one town.
 
+## Jak uruchomić
+**Mac:** rozpakuj, otwórz, a za pierwszym razem wejdź w Ustawienia systemowe > Prywatność i ochrona > Otwórz mimo to (gra nie jest podpisana przez Apple).
+**Windows:** rozpakuj, uruchom `RaciborzExplorers.exe`, potem *Więcej informacji > Uruchom mimo to*. **Linux:** rozpakuj i uruchom plik `.x86_64`.
+Pierwsze uruchomienie trwa około minuty.
+
 ## To start it
 **Mac:** unzip, open it, and the first time go to System Settings > Privacy & Security > Open Anyway (it isn't signed by Apple). Allow *Local Network* if you want to play together.
 **Windows:** unzip, start `RaciborzExplorers.exe`; if Windows warns you, choose *More info > Run anyway*. **Linux:** unzip and start the `.x86_64` file.
